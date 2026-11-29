@@ -8,7 +8,8 @@ tempo - so moving a marker and re-running moves the picture.
     uv run --with numpy --with pyyaml python swirl.py [--audio mix.wav] [--seconds 20] [--out out/x.mp4]
 
 Picture: 1440 x 1080 (4:3, the projector - lights/xxxmas/README.md), 30 fps.
-Colours: JAX-A001 only. Mid tones are the section colour mixed toward Night.
+Colours: JAX-A001 only. A lit band is the section's swatch colour exactly, a dark band is Night exactly;
+the only in-between values are band edges, the pupil, and the fades between sections.
 """
 import argparse, json, os, subprocess, sys
 from multiprocessing import Pool
@@ -28,6 +29,7 @@ KIND = {
     "chant":  dict(arms=8,  wind=22.0, turn=0.25,  stray=0.16),
     "outro":  dict(arms=20, wind=16.0, turn=0.25,  stray=0.24),
 }
+FADE_DOWN, FADE_UP = 2.0, 1.0                         # beats: down at the tail of a section, up at the head of the next
 M = {}
 
 
@@ -57,28 +59,26 @@ def spiral(cx, cy, arms, wind, phase):
 def frame(t):
     m = load(); bar = m["bar"]; beat = bar / 4
     secs = m["sections"]
-    cur = None
-    for s in secs:
+    cur, end = None, m["dur"]
+    for i, s in enumerate(secs):
         if t >= s["at"]:
-            cur = s
-    if cur is None:                                   # before the intro: the intro's picture coming up out of Night
-        cur, level = secs[0], max(0.0, 1 - (secs[0]["at"] - t) / bar) ** 2
+            cur, end = s, (secs[i + 1]["at"] if i + 1 < len(secs) else m["dur"])
+    if cur is None:                                   # before the first section: Night
+        cur, level = secs[0], 0.0
     else:
-        level = min(1.0, max(0.0, (m["dur"] - t) / bar))          # the last bar goes down to Night
+        # Jax, 2026-11-28: nothing pulses with the music. A section fades DOWN to Night at its tail
+        # (FADE_DOWN beats) and the next one comes UP in its own colour (FADE_UP beats).
+        up = min(1.0, (t - cur["at"]) / (FADE_UP * beat))
+        down = min(1.0, max(0.0, (end - t) / (FADE_DOWN * beat)))
+        level = min(up, down)
     k = KIND[cur["kind"]]
-    since = t - cur["at"]                             # seconds into this section
     turns = t / bar * k["turn"]                       # the spirals turn in time with the bars
     # the second spiral strays on a slow circle, once every eight bars: the moire crawls
     ang = 2 * np.pi * t / (8 * bar)
     a, r = spiral(0.0, 0.0, k["arms"], k["wind"], 2 * np.pi * turns * k["arms"] / 4)
     b, _ = spiral(k["stray"] * np.cos(ang), k["stray"] * np.sin(ang), k["arms"] + 1, -k["wind"] * 0.92, -2 * np.pi * turns * k["arms"] / 6)
     v = a * b + (1 - a) * (1 - b)                     # where the two agree: the moire
-    # the kick on the bar line when the colour changes (one beat), and a small lift on every beat
-    kick = max(0.0, 1 - since / beat) if since >= 0 else 0.0
-    pulse = 0.85 + 0.15 * np.exp(-((t % beat) / beat) * 4)
-    v = np.clip(v * (pulse + 0.5 * kick), 0, 1)
     v *= np.clip((r - 0.05) / 0.12, 0, 1)             # a Night pupil in the middle, where the bands get too fine
-    v *= np.clip(1.25 - r * 0.42, 0, 1)               # and the corners fall away
     v = (v * level)[..., None]
     return np.clip((NIGHT + (cur["rgb"] - NIGHT) * v) * 255, 0, 255).astype(np.uint8)
 
