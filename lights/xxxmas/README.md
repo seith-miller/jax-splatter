@@ -135,6 +135,36 @@ First number: Ricky's Hand.
 - Which fixtures are which: handles are the home inventory in
   lighting-console's `rig.yaml` (`parL`, `parR`, `tbarA1`…, `fog`).
 
+## Tech rehearsal: running a number on the real rig
+
+```bash
+./run.sh --check          # is the USB-DMX cable seen? is a console already up?
+./run.sh                  # Ricky's Hand: video fullscreen, lights following
+./run.sh rickys_hand --from 60 --window
+```
+
+[run_number.py](run_number.py) plays the working video and sends every look
+change and fog hit to the console as the video reaches it. Space pauses,
+the arrow keys seek, and the lights follow. On the way out the lights go
+dark and the fog stops.
+
+**Proven:** the console driving DMX over the cable (Interzone MULTIPASS,
+2026-09-19); the runner against the console with no hardware (2026-11-28:
+right channels, right beats, locked to the player's position).
+
+**Not proven - do these with the lights plugged in, before the run:**
+
+| | What | How |
+|---|---|---|
+| 1 | The cable is seen | `./run.sh --check` prints a `/dev/tty.usbserial…` port |
+| 2 | Each light answers its address | open http://127.0.0.1:8730 and raise one fixture at a time. The patch is lighting-console's `rig.yaml`: `parL` 31, `parR` 52 (8-channel RGBW); T-bar pixels 61, 66, 71, 74; fog 91 |
+| 3 | Which unit is `parR` | never identified: the rig file says "which physical light is this?" It must be the stage LEFT up light |
+| 4 | The up lights are in 8-channel RGBW mode, program channel at 0 | on the units' menus; any other mode means wrong colours at the same address |
+| 5 | The T-bar pars' pixel addresses | `rig.yaml` has 61/66/71/74; at MULTIPASS the same units answered 61/64/71/74 |
+| 6 | The fog machine | address 91 is provisional and its channel map has never been checked; the fog hit may do nothing, or the wrong thing, until it is walked |
+| 7 | Colour | no fixture here has a colour correction yet, so swatch colours will be approximate (the pars' red is orange) |
+| 8 | `LATENCY` | lights against picture, by eye |
+
 ## Run it
 
 ```bash
