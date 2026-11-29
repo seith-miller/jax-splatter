@@ -1,0 +1,36 @@
+# The Green Lantern, 497 W 3rd St, Lexington KY. Cap 150.
+#
+# NOT MEASURED. Every number below is a working guess so the XXXmas diagram
+# has a room to sit in. Pace the stage, note the ceiling, fix the numbers,
+# set measured: true. Feet; origin at the centre of the stage's front edge,
+# +X stage left, +Y upstage, +Z up.
+venue: green-lantern
+title: The Green Lantern
+units: ft
+measured: false
+notes: >
+  All guessed 2026-11-28: stage 14 x 10 ft, 18 in high; room 22 ft wide,
+  10.5 ft ceiling. Played: Dildozer 2026-10-24 (nothing was written down).
+
+room:
+  width: 22             # GUESS
+  upstage: 10.2         # GUESS - the back wall is just behind the stage
+  downstage: 30         # GUESS - how far the floor runs toward the bar
+  height: 10.5          # GUESS - decides how high the T-bar can crank
+
+riser: {width: 14, depth: 10, height: 1.5}     # GUESS
+
+# The picture is OURS, not the room's: the pull-down screen hanging from our
+# T-bar, 1.5 ft off the back wall. The Epson EX3210 is 4:3 (800 x 600), so
+# the picture is 4:3 - see ../README.md "The picture".
+screen:
+  width: 5.5            # what is left of a 6 ft screen once the keystone has squared it
+  aspect: 1.3333        # 4:3, the projector's native shape
+  x: 0
+  above_deck: 3.0       # bottom edge: over the crowd's sightline to a standing performer's waist
+  inset: 1.5            # off the back wall: the T-bar's legs need the room
+
+audience:
+  at: [0, -11, 5.6]     # an eye in the crowd, three or four rows back
+  pitch: -2
+  lens: 22
