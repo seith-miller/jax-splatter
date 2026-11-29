@@ -8,8 +8,7 @@ first_beat: 0.0
 
 sections:
   - {name: "top", at: 0.0, look: dark}
-  - {name: "INTRO", at: 5.333, look: screen-G}
-  - {name: "INTRO tail", at: 20.0, look: dark}
+  - {name: "INTRO", at: 5.333, look: dark}
   - {name: "RIFF", at: 21.333, look: screen-C}
   - {name: "RIFF tail", at: 30.667, look: dark}
   - {name: "V1", at: 32.0, look: screen-F-sl}
@@ -30,8 +29,7 @@ sections:
   - {name: "CH1 hook bar 32", at: 82.667, look: screen-A-hook}
   - {name: "CH1", at: 83.747, look: screen-A}
   - {name: "CH1 tail", at: 84.0, look: dark}
-  - {name: "CHANT", at: 85.333, look: screen-D}
-  - {name: "CHANT tail", at: 116.0, look: dark}
+  - {name: "CHANT", at: 85.333, look: dark}
   - {name: "V2", at: 117.333, look: screen-F-sr}
   - {name: "V2 hook bar 48", at: 125.333, look: screen-F-sr-hook}
   - {name: "V2", at: 126.413, look: screen-F-sr}
@@ -59,4 +57,6 @@ sections:
   - {name: "TAG", at: 218.667, look: screen-A}
   - {name: "TAG tail", at: 225.334, look: dark}
 
-cues: []
+cues:
+  - {name: fog, at: 0.0, dur: 3.0}
+  - {name: fog, at: 218.667, dur: 2.0}
