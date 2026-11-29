@@ -45,28 +45,44 @@ cues:
   - {name: fog, at: 0.0,     dur: 3.0}     # in the blackout at the top
   - {name: fog, at: 218.667, dur: 2.0}     # the TAG, bar 83
 
-# Every "Ricky's hand" - where the hand hits the screen. Each lands on beat 1
-# and lasts about 1.6 beats (1.08 s). Measured off the reference vocal stem
-# on this grid (phrase onsets, 2026-11-28): one at the end of each four-bar
-# verse unit, two at the end of each four-bar chorus unit.
-#   measured: true   the phrase is clean in the stem
-#   measured: false  the pattern says it is there, but the choir or the outro
-#                    shouting covers it in the stem - confirm against Jax's vocal
-# Jax's own vocal take replaces all of this when it is tracked.
+# Every "Ricky's hand" - where the hand hits the screen and the T-bar comes on.
+# 24 of them, as the chart has it: two at the end of every four-bar unit, on
+# beat 1 of its third and fourth bars - verses and choruses alike - and two in
+# the tag. Each lasts about 1.6 beats (1.08 s).
+# How these were found (2026-11-28): the lyric sheet lined up against the
+# reference vocal stem, section by section (video/rickys-hand/tools/align_hooks.py),
+# cross-checked against the vocal's phrase onsets. An earlier pass had only
+# one per verse unit: the first of each pair runs straight on from the line
+# before it, so it never showed up as a phrase of its own.
+#   measured: true   the alignment put it within a 16th of this beat
+#   measured: false  pattern only: the choir (CH2, bars 63-68) and the shouting
+#                    (TAG) defeat the alignment there. The TAG pair is the
+#                    least sure thing in this file.
+# These are the REFERENCE singer's timings. Jax's ear, and then Jax's own
+# vocal take, overrule all of it: move them in the HOOKS MIDI track
+# (JS_rickys-hand/aligned/21 HOOKS midi.mid) or here.
 hooks:
-  - {bar: 16, at: 40.0,    section: V1,  measured: true}
-  - {bar: 20, at: 50.667,  section: V1,  measured: true}
-  - {bar: 24, at: 61.333,  section: V1,  measured: true}
-  - {bar: 27, at: 69.333,  section: CH1, measured: true}
-  - {bar: 28, at: 72.0,    section: CH1, measured: true}
-  - {bar: 31, at: 80.0,    section: CH1, measured: true}
-  - {bar: 32, at: 82.667,  section: CH1, measured: true}
-  - {bar: 48, at: 125.333, section: V2,  measured: true}
-  - {bar: 52, at: 136.0,   section: V2,  measured: true}
-  - {bar: 56, at: 146.667, section: V2,  measured: true}
+  - {bar: 15, at: 37.333, section: V1, measured: true}
+  - {bar: 16, at: 40.0, section: V1, measured: true}
+  - {bar: 19, at: 48.0, section: V1, measured: true}
+  - {bar: 20, at: 50.667, section: V1, measured: true}
+  - {bar: 23, at: 58.667, section: V1, measured: true}
+  - {bar: 24, at: 61.333, section: V1, measured: true}
+  - {bar: 27, at: 69.333, section: CH1, measured: true}
+  - {bar: 28, at: 72.0, section: CH1, measured: true}
+  - {bar: 31, at: 80.0, section: CH1, measured: true}
+  - {bar: 32, at: 82.667, section: CH1, measured: true}
+  - {bar: 47, at: 122.667, section: V2, measured: true}
+  - {bar: 48, at: 125.333, section: V2, measured: true}
+  - {bar: 51, at: 133.333, section: V2, measured: true}
+  - {bar: 52, at: 136.0, section: V2, measured: true}
+  - {bar: 55, at: 144.0, section: V2, measured: true}
+  - {bar: 56, at: 146.667, section: V2, measured: true}
   - {bar: 59, at: 154.667, section: CH2, measured: true}
   - {bar: 60, at: 157.333, section: CH2, measured: true}
   - {bar: 63, at: 165.333, section: CH2, measured: false}
-  - {bar: 64, at: 168.0,   section: CH2, measured: false}
-  - {bar: 67, at: 176.0,   section: CH2, measured: false}
+  - {bar: 64, at: 168.0, section: CH2, measured: false}
+  - {bar: 67, at: 176.0, section: CH2, measured: false}
   - {bar: 68, at: 178.667, section: CH2, measured: false}
+  - {bar: 84, at: 221.333, section: TAG, measured: false}
+  - {bar: 85, at: 224.0, section: TAG, measured: false}
