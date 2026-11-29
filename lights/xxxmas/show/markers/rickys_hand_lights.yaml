@@ -12,10 +12,16 @@ sections:
   - {name: "RIFF", at: 21.333, look: screen-C}
   - {name: "RIFF tail", at: 30.667, look: dark}
   - {name: "V1", at: 32.0, look: screen-F-sl}
+  - {name: "V1 hook bar 15", at: 37.333, look: screen-F-sl-hook}
+  - {name: "V1", at: 38.413, look: screen-F-sl}
   - {name: "V1 hook bar 16", at: 40.0, look: screen-F-sl-hook}
   - {name: "V1", at: 41.08, look: screen-F-sl}
+  - {name: "V1 hook bar 19", at: 48.0, look: screen-F-sl-hook}
+  - {name: "V1", at: 49.08, look: screen-F-sl}
   - {name: "V1 hook bar 20", at: 50.667, look: screen-F-sl-hook}
   - {name: "V1", at: 51.747, look: screen-F-sl}
+  - {name: "V1 hook bar 23", at: 58.667, look: screen-F-sl-hook}
+  - {name: "V1", at: 59.747, look: screen-F-sl}
   - {name: "V1 hook bar 24", at: 61.333, look: screen-F-sl-hook}
   - {name: "V1", at: 62.413, look: screen-F-sl}
   - {name: "V1 tail", at: 62.667, look: dark}
@@ -56,10 +62,16 @@ sections:
   - {name: "CH1 tail", at: 84.0, look: dark}
   - {name: "CHANT", at: 85.333, look: dark}
   - {name: "V2", at: 117.333, look: screen-F-sr}
+  - {name: "V2 hook bar 47", at: 122.667, look: screen-F-sr-hook}
+  - {name: "V2", at: 123.747, look: screen-F-sr}
   - {name: "V2 hook bar 48", at: 125.333, look: screen-F-sr-hook}
   - {name: "V2", at: 126.413, look: screen-F-sr}
+  - {name: "V2 hook bar 51", at: 133.333, look: screen-F-sr-hook}
+  - {name: "V2", at: 134.413, look: screen-F-sr}
   - {name: "V2 hook bar 52", at: 136.0, look: screen-F-sr-hook}
   - {name: "V2", at: 137.08, look: screen-F-sr}
+  - {name: "V2 hook bar 55", at: 144.0, look: screen-F-sr-hook}
+  - {name: "V2", at: 145.08, look: screen-F-sr}
   - {name: "V2 hook bar 56", at: 146.667, look: screen-F-sr-hook}
   - {name: "V2", at: 147.747, look: screen-F-sr}
   - {name: "V2 tail", at: 148.0, look: dark}
@@ -121,6 +133,10 @@ sections:
   - {name: "OUTRO", at: 181.333, look: screen-G}
   - {name: "OUTRO tail", at: 217.334, look: dark}
   - {name: "TAG", at: 218.667, look: screen-A}
+  - {name: "TAG hook bar 84", at: 221.333, look: screen-A-hook}
+  - {name: "TAG", at: 222.413, look: screen-A}
+  - {name: "TAG hook bar 85", at: 224.0, look: screen-A-hook}
+  - {name: "TAG", at: 225.08, look: screen-A}
   - {name: "TAG tail", at: 225.334, look: dark}
 
 cues:
