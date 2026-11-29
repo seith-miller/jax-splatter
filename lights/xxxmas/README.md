@@ -138,6 +138,7 @@ First number: Ricky's Hand.
 ## Tech rehearsal: running a number on the real rig
 
 ```bash
+./lights.sh               # the dashboard: console on the cable, its page in the browser
 ./run.sh --check          # is the USB-DMX cable seen? is a console already up?
 ./run.sh                  # Ricky's Hand: video fullscreen, lights following
 ./run.sh rickys_hand --from 60 --window
