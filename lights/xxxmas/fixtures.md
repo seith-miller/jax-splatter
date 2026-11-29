@@ -13,9 +13,9 @@ Walked 2026-11-29, in the room, by Jax's eye.
 | T-bar par, stage right | upstage right | | 61 | two RGB halves | not walked yet; pink on both halves at 61 + 64 | R, G, B, R, G, B |
 | T-bar par, stage left | upstage left | | 71 | two RGB halves | not walked yet; pink on both halves at 71 + 74 | R, G, B, R, G, B |
 | Fog machine | downstage right box | | 91 | 8-ch (unknown map) | not walked yet | fog, R, G, B, ?, ?, ?, ? |
-| Backup 1 | spare | A001 | 1 | ? | walking now | ? |
+| Backup 1 | **STRUCK** - not in the show | A001 | 1 | 4-channel, no dimmer (as found) | ch 1 red, ch 2 green, ch 3 blue, ch 4 white; ch 5 and ch 6 nothing, alone or over red; 7-8 not answered | R, G, B, W |
 | Backup 2 | spare | A011 | 11 | ? | not walked yet | ? |
 
 ## Open
 
-- One backup, moved to 51, showed GREEN when sent dimmer + red. Layout or menu item not yet identified.
+- Backup 1 does not match the up lights: sent the 8-channel layout it shows green for red (ch 2) and white for blue (ch 4). Its channel-mode menu item was not found, so it was struck rather than re-moded. To bring it back: find the 8-channel mode, or patch it as a 4-channel RGBW unit.
