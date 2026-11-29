@@ -32,7 +32,7 @@ if [ -z "$up" ]; then
   for _ in 1 2 3 4 5 6 7 8 9 10; do curl -s -m 1 "$CONSOLE/api/health" >/dev/null && break; sleep 0.5; done
   curl -s -m 1 "$CONSOLE/api/health" >/dev/null || { echo "the console did not start - see /tmp/xxxmas-console.log"; tail -5 /tmp/xxxmas-console.log; exit 1; }
 elif [ -n "$port" ] && echo "$up" | grep -q dummy; then
-  echo "!! a console is already up WITHOUT hardware (probably the Blender pre-visualization). Quit it, then run this again."
+  echo "!! a console is already up WITHOUT hardware. Run ./lights.sh (it restarts the console on the cable), then this again."
   exit 1
 fi
 track=${1:-rickys_hand}; [ $# -gt 0 ] && shift
