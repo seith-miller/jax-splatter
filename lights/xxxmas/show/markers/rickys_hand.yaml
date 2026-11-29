@@ -14,19 +14,23 @@ first_beat: 0.0                  # the grid starts at bar 1; the band is in at b
 
 # `color` is the section's swatch letter (palettes/jax.json, JAX-A001): one
 # colour per KIND of section, Jax 2026-11-28 - the video is that colour and the
-# lights follow it. Which colour goes with which kind is a first proposal.
-#   intro G Deep Blue · riff F Electric Blue · verse D Slime · chorus A Splatter Pink
-#   chant C Leeloo Orange · outro B Blood Red · tag A (it is the chorus again)
+# lights follow it. RULE (Jax): neighbouring sections are dramatically different
+# colours, so every time the picture comes back up it has changed. The swatch
+# has three families - warm (A pink, B red, C orange), green (D, E), blue (F, G)
+# - and no two neighbours share one. Smallest hue step in this order: 93 degrees.
+#   intro G Deep Blue · riff C Leeloo Orange · verse F Electric Blue
+#   chorus A Splatter Pink · chant D Slime · outro G Deep Blue · tag A (the chorus again)
+# Which colour goes with which kind is a proposal. Blood Red and Slime Ink are unused.
 # `look` is the nearest existing look, so the number runs in the room. Not ratified.
 sections:
   - {name: INTRO, kind: intro,  bar: 3,  at: 5.333,   color: G, look: moody}      # timpani and cymbals, chord hits on beat 3
-  - {name: RIFF,  kind: riff,   bar: 9,  at: 21.333,  color: F, look: moody}      # band in
-  - {name: V1,    kind: verse,  bar: 13, at: 32.0,    color: D, look: slime}
+  - {name: RIFF,  kind: riff,   bar: 9,  at: 21.333,  color: C, look: frenetic}   # band in
+  - {name: V1,    kind: verse,  bar: 13, at: 32.0,    color: F, look: moody}
   - {name: CH1,   kind: chorus, bar: 25, at: 64.0,    color: A, look: pink}
-  - {name: CHANT, kind: chant,  bar: 33, at: 85.333,  color: C, look: frenetic}
-  - {name: V2,    kind: verse,  bar: 45, at: 117.333, color: D, look: slime}
+  - {name: CHANT, kind: chant,  bar: 33, at: 85.333,  color: D, look: slime}
+  - {name: V2,    kind: verse,  bar: 45, at: 117.333, color: F, look: moody}
   - {name: CH2,   kind: chorus, bar: 57, at: 149.333, color: A, look: pink}       # choir line from 62
-  - {name: OUTRO, kind: outro,  bar: 69, at: 181.333, color: B, look: frenetic}
+  - {name: OUTRO, kind: outro,  bar: 69, at: 181.333, color: G, look: moody}
   - {name: TAG,   kind: chorus, bar: 83, at: 218.667, color: A, look: pink}
 
 cues: []                         # blackouts and fog: none placed yet
