@@ -12,17 +12,22 @@ duration: 226.667                # bar 86 (END)
 bpm: 90
 first_beat: 0.0                  # the grid starts at bar 1; the band is in at bar 9 (21.333 s)
 
-# `look` is a first guess per section, to have something in the room. Not ratified.
+# `color` is the section's swatch letter (palettes/jax.json, JAX-A001): one
+# colour per KIND of section, Jax 2026-11-28 - the video is that colour and the
+# lights follow it. Which colour goes with which kind is a first proposal.
+#   intro G Deep Blue · riff F Electric Blue · verse D Slime · chorus A Splatter Pink
+#   chant C Leeloo Orange · outro B Blood Red · tag A (it is the chorus again)
+# `look` is the nearest existing look, so the number runs in the room. Not ratified.
 sections:
-  - {name: INTRO, bar: 3,  at: 5.333,   look: moody}      # timpani and cymbals, chord hits on beat 3
-  - {name: RIFF,  bar: 9,  at: 21.333,  look: split}      # band in
-  - {name: V1,    bar: 13, at: 32.0,    look: moody}
-  - {name: CH1,   bar: 25, at: 64.0,    look: frenetic}
-  - {name: CHANT, bar: 33, at: 85.333,  look: pink}
-  - {name: V2,    bar: 45, at: 117.333, look: moody}
-  - {name: CH2,   bar: 57, at: 149.333, look: frenetic}   # choir line from 62
-  - {name: OUTRO, bar: 69, at: 181.333, look: split}
-  - {name: TAG,   bar: 83, at: 218.667, look: frenetic}
+  - {name: INTRO, kind: intro,  bar: 3,  at: 5.333,   color: G, look: moody}      # timpani and cymbals, chord hits on beat 3
+  - {name: RIFF,  kind: riff,   bar: 9,  at: 21.333,  color: F, look: moody}      # band in
+  - {name: V1,    kind: verse,  bar: 13, at: 32.0,    color: D, look: slime}
+  - {name: CH1,   kind: chorus, bar: 25, at: 64.0,    color: A, look: pink}
+  - {name: CHANT, kind: chant,  bar: 33, at: 85.333,  color: C, look: frenetic}
+  - {name: V2,    kind: verse,  bar: 45, at: 117.333, color: D, look: slime}
+  - {name: CH2,   kind: chorus, bar: 57, at: 149.333, color: A, look: pink}       # choir line from 62
+  - {name: OUTRO, kind: outro,  bar: 69, at: 181.333, color: B, look: frenetic}
+  - {name: TAG,   kind: chorus, bar: 83, at: 218.667, color: A, look: pink}
 
 cues: []                         # blackouts and fog: none placed yet
 
