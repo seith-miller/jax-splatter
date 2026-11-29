@@ -34,7 +34,7 @@ patch:
     profile: happy-tube-pixel
     mode: rgb-3
     mode_confirmed: false
-    address: 66
+    address: 64       # second half follows the first directly, as on the stage-left par (71/74)
   - name: T-bar stage left / pixel 1
     handle: tbarB1
     profile: happy-tube-pixel
@@ -46,7 +46,7 @@ patch:
     profile: happy-tube-pixel
     mode: rgb-3
     mode_confirmed: false
-    address: 74       # does not follow the other par's 61/66 - the entry to doubt first
+    address: 74
 
   - name: Fog Machine
     handle: fog
