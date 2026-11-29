@@ -17,8 +17,18 @@ WALL=${WALL:-$HOME/Code/jax-splatter-promo/video/xxxmas/cards/xxxmas-event-4x3.m
 mode=${1:-still}; [ $# -gt 0 ] && shift
 
 if [ "$mode" = live ]; then
-  WALL="$WALL" exec "$LC/rehearse.sh" --rig "$LC/rig.yaml" --show "$HERE/show" \
-    --venues "$HERE/venues" --stages "$HERE/stages"
+  CONSOLE=http://127.0.0.1:8730
+  if ! curl -s -m 1 "$CONSOLE/api/health" >/dev/null; then      # start the console on this show, and stop it when Blender quits
+    python3 "$LC/mixer/server.py" --rig "$LC/rig.yaml" --show "$HERE/show" --venues "$HERE/venues" --stages "$HERE/stages" &
+    pid=$!; trap 'kill $pid 2>/dev/null' EXIT INT TERM
+    for _ in 1 2 3 4 5 6 7 8 9 10; do curl -s -m 1 "$CONSOLE/api/health" >/dev/null && break; sleep 0.5; done
+  else
+    echo "a console is already up on $CONSOLE - using it (it may be on another show)"
+  fi
+  # put the Green Lantern up, so Blender opens on it
+  curl -s -m 3 -X PUT -H 'Content-Type: application/json' -d '{"stage": "green-lantern-xxxmas"}' "$CONSOLE/api/twin" >/dev/null || true
+  WALL="$WALL" "$LC/rehearse.sh"
+  exit 0
 fi
 
 mkdir -p "$HERE/out"
