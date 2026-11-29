@@ -23,6 +23,17 @@ HERE = Path(__file__).resolve().parent
 SHOW = HERE / "show"
 CONSOLE = os.environ.get("CONSOLE", "http://127.0.0.1:8730")
 LATENCY = float(os.environ.get("LATENCY", "0.05"))     # seconds the lights are sent ahead of the picture
+AUDIO = os.environ.get("AUDIO", "DDJ-FLX4")            # the sound card the music goes to, if it is plugged in
+
+
+def sound_card():
+    """The controller, if it is plugged in. Its master out is channels 1-2 and its headphones are 3-4,
+    so the stereo mix is sent to both pairs; otherwise the Mac's own output gets plain stereo."""
+    try:
+        names = subprocess.run(["SwitchAudioSource", "-a", "-t", "output"], capture_output=True, text=True, timeout=3).stdout.splitlines()
+    except Exception:
+        names = []
+    return AUDIO if AUDIO in names else None
 
 
 def call(method, path, body):
@@ -94,8 +105,14 @@ def main():
     if not a.no_video:
         video = Path(a.video) if a.video else sorted((HERE / ".." / ".." / "video" / a.track.replace("_", "-") / "out").glob("*PREPROD-v*.mp4"))[-1]
         print(f"video:   {video.name}")
-        cmd = ["ffplay", "-hide_banner", "-autoexit", "-stats", "-ss", str(a.start)] + ([] if a.window else ["-fs"]) + (["-volume", "0"] if a.mute else []) + [str(video)]
-        proc = subprocess.Popen(cmd, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL)
+        card, env = sound_card(), dict(os.environ)
+        print(f"sound:   {card + ' (master out + headphones)' if card else 'the Mac default output - ' + AUDIO + ' is not plugged in'}")
+        route = []
+        if card:
+            env["SDL_AUDIO_DEVICE_NAME"] = card
+            route = ["-af", "pan=4c|c0=c0|c1=c1|c2=c0|c3=c1"]
+        cmd = ["ffplay", "-hide_banner", "-autoexit", "-stats", "-ss", str(a.start)] + ([] if a.window else ["-fs"]) + (["-volume", "0"] if a.mute else []) + route + [str(video)]
+        proc = subprocess.Popen(cmd, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL, env=env)
         clock.playing = clock.ready = False             # nothing fires until the player reports in
         threading.Thread(target=watch, args=(proc, clock), daemon=True).start()
 
