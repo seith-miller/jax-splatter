@@ -1,0 +1,53 @@
+# Ricky's Hand (Jax Splatter; cover of Fad Gadget 1980 / Ministry 2024).
+# The ONLY source of this number's structure for video and lights.
+#
+# Sections are the cue markers in the Bitwig project, read 2026-11-28
+# (JS_rickys-hand.bwproject; they match record-producer-hq's chart v4).
+# 90 BPM, 4/4: one bar = 2.6667 s, and bar n starts at (n - 1) x 2.6667 s.
+# Times assume the bounce starts at bar 1. There is no bounce of Jax's mix
+# yet; when there is, check `duration` and the first hit against it.
+track: rickys_hand
+version: 0                       # nothing built from this yet
+duration: 226.667                # bar 86 (END)
+bpm: 90
+first_beat: 0.0                  # the grid starts at bar 1; the band is in at bar 9 (21.333 s)
+
+# `look` is a first guess per section, to have something in the room. Not ratified.
+sections:
+  - {name: INTRO, bar: 3,  at: 5.333,   look: moody}      # timpani and cymbals, chord hits on beat 3
+  - {name: RIFF,  bar: 9,  at: 21.333,  look: split}      # band in
+  - {name: V1,    bar: 13, at: 32.0,    look: moody}
+  - {name: CH1,   bar: 25, at: 64.0,    look: frenetic}
+  - {name: CHANT, bar: 33, at: 85.333,  look: pink}
+  - {name: V2,    bar: 45, at: 117.333, look: moody}
+  - {name: CH2,   bar: 57, at: 149.333, look: frenetic}   # choir line from 62
+  - {name: OUTRO, bar: 69, at: 181.333, look: split}
+  - {name: TAG,   bar: 83, at: 218.667, look: frenetic}
+
+cues: []                         # blackouts and fog: none placed yet
+
+# Every "Ricky's hand" - where the hand hits the screen. Each lands on beat 1
+# and lasts about 1.6 beats (1.08 s). Measured off the reference vocal stem
+# on this grid (phrase onsets, 2026-11-28): one at the end of each four-bar
+# verse unit, two at the end of each four-bar chorus unit.
+#   measured: true   the phrase is clean in the stem
+#   measured: false  the pattern says it is there, but the choir or the outro
+#                    shouting covers it in the stem - confirm against Jax's vocal
+# Jax's own vocal take replaces all of this when it is tracked.
+hooks:
+  - {bar: 16, at: 40.0,    section: V1,  measured: true}
+  - {bar: 20, at: 50.667,  section: V1,  measured: true}
+  - {bar: 24, at: 61.333,  section: V1,  measured: true}
+  - {bar: 27, at: 69.333,  section: CH1, measured: true}
+  - {bar: 28, at: 72.0,    section: CH1, measured: true}
+  - {bar: 31, at: 80.0,    section: CH1, measured: true}
+  - {bar: 32, at: 82.667,  section: CH1, measured: true}
+  - {bar: 48, at: 125.333, section: V2,  measured: true}
+  - {bar: 52, at: 136.0,   section: V2,  measured: true}
+  - {bar: 56, at: 146.667, section: V2,  measured: true}
+  - {bar: 59, at: 154.667, section: CH2, measured: true}
+  - {bar: 60, at: 157.333, section: CH2, measured: true}
+  - {bar: 63, at: 165.333, section: CH2, measured: false}
+  - {bar: 64, at: 168.0,   section: CH2, measured: false}
+  - {bar: 67, at: 176.0,   section: CH2, measured: false}
+  - {bar: 68, at: 178.667, section: CH2, measured: false}
