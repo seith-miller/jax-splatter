@@ -1,0 +1,56 @@
+# XXXmas at the Green Lantern, Sat 2026-12-19 - the rig as Jax described it
+# 2026-11-28:
+#   - two lighting boxes on the deck at the downstage corners
+#       stage LEFT box:  the projector, and an up light
+#       stage RIGHT box: the fog machine, and an up light
+#   - the up lights never point at the screen
+#   - the screen hangs from a T-bar upstage centre, with two lights on the
+#     crossbar
+# Handles are lighting-console's rig.yaml (the home inventory). Feet from the
+# centre of the stage's front edge: +X stage left, +Y upstage, z from the FLOOR
+# (the deck is at 1.5). Aim: pan 0 toward the audience, +90 stage left, 180
+# upstage; tilt 0 level, +90 straight up.
+stage: green-lantern-xxxmas
+title: XXXmas - two downstage boxes, screen on the T-bar
+venue: green-lantern
+units: ft
+
+mounts:
+  # the boxes: 22 x 14 x 9 in (lights/stage-boxes.md), long side across the stage
+  boxR: {kind: table, at: [-5.0, 1.0], size: [1.83, 1.17], height: 0.75}
+  boxL: {kind: table, at: [ 5.0, 1.0], size: [1.83, 1.17], height: 0.75}
+  # crossbar just over the top of the picture (deck 1.5 + 3.0 + 4.1); the screen hangs from it
+  tbar: {kind: tbar, at: [0, 8.7], height: 8.9, span: 6.0}
+
+fixtures:
+  # THE UP LIGHTS - one per box, firing ACROSS the stage, never upstage.
+  # Pan 100 / -100 is ten degrees upstage of straight across: the two beams
+  # cross on the downstage strip (about 2 ft back from the edge) and what
+  # goes past the performer lands on the far side wall, not on the screen.
+  # In each box the up light sits at the ONSTAGE end: at the offstage end its
+  # beam fires straight into the fog machine or the projector beside it (the
+  # first render showed exactly that).
+  # Beam angle 45 is a GUESS for the 24-LED wash; measure it - a wider beam
+  # needs the pan pulled back toward 90.
+  parL: {mount: boxR, at: [-4.4, 1.0, 2.1], aim: {pan: 100,  tilt: 38}, body: can, beam: {angle: 45, power: 150}}
+  parR: {mount: boxL, at: [ 4.4, 1.0, 2.1], aim: {pan: -100, tilt: 38}, body: can, beam: {angle: 45, power: 150}}
+  # THE T-BAR PAIR - on the ends of the crossbar, in front of the screen,
+  # pointing downstage and down: backlight on the performer, beams in the
+  # fog, nothing on the screen (it is behind them). Toed in 12 degrees so
+  # they cross at centre; tilt -38 lands their centres on the front edge of
+  # the stage, below the crowd's eyes. Each par is two pixels.
+  tbarA1: {mount: tbar, at: [-2.75, 8.5, 8.75], aim: {pan: 12,  tilt: -38}, body: head, beam: {angle: 35}}
+  tbarA2: {mount: tbar, at: [-2.55, 8.5, 8.75], aim: {pan: 12,  tilt: -38}, body: none, beam: {angle: 35}}
+  tbarB1: {mount: tbar, at: [ 2.75, 8.5, 8.75], aim: {pan: -12, tilt: -38}, body: head, beam: {angle: 35}}
+  tbarB2: {mount: tbar, at: [ 2.55, 8.5, 8.75], aim: {pan: -12, tilt: -38}, body: none, beam: {angle: 35}}
+  # THE FOG - in the stage right box, straight up through the grate; its own light fires up the plume
+  fog: {mount: boxR, at: [-5.5, 1.0, 2.1], aim: {pan: 0, tilt: 90}, body: fog, beam: {angle: 75}}
+
+dressing:
+  performers:
+    - {label: jax, at: [0, 3.0], dress: "#EA3E86"}
+  mic: {at: [0, 2.2]}
+  # The EX3210 at the offstage end of the stage left box: 9.4 ft from the
+  # middle of the screen, turned 35 degrees toward centre. Zoom wide. See ../README.md for what
+  # this costs in keystone and where the picture really lands.
+  projector: {at: [5.5, 1.0, 1.95], yaw: 35}
