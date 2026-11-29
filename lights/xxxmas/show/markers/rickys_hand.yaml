@@ -22,18 +22,26 @@ first_beat: 0.0                  # the grid starts at bar 1; the band is in at b
 #   chorus A Splatter Pink · chant D Slime · outro G Deep Blue · tag A (the chorus again)
 # Which colour goes with which kind is a proposal. Blood Red and Slime Ink are unused.
 # `look` is the nearest existing look, so the number runs in the room. Not ratified.
+# `ups: off` (Jax, 2026-11-28): no up lights in this section - the intro and the
+# chant play with the stage dark and only the picture.
 sections:
-  - {name: INTRO, kind: intro,  bar: 3,  at: 5.333,   color: G, look: moody}      # timpani and cymbals, chord hits on beat 3
+  - {name: INTRO, kind: intro,  bar: 3,  at: 5.333,   color: G, look: dark, ups: off}      # timpani and cymbals, chord hits on beat 3
   - {name: RIFF,  kind: riff,   bar: 9,  at: 21.333,  color: C, look: frenetic}   # band in
   - {name: V1,    kind: verse,  bar: 13, at: 32.0,    color: F, look: moody}
   - {name: CH1,   kind: chorus, bar: 25, at: 64.0,    color: A, look: pink}
-  - {name: CHANT, kind: chant,  bar: 33, at: 85.333,  color: D, look: slime}
+  - {name: CHANT, kind: chant,  bar: 33, at: 85.333,  color: D, look: dark, ups: off}
   - {name: V2,    kind: verse,  bar: 45, at: 117.333, color: F, look: moody}
   - {name: CH2,   kind: chorus, bar: 57, at: 149.333, color: A, look: pink}       # choir line from 62
   - {name: OUTRO, kind: outro,  bar: 69, at: 181.333, color: G, look: moody}
   - {name: TAG,   kind: chorus, bar: 83, at: 218.667, color: A, look: pink}
 
-cues: []                         # blackouts and fog: none placed yet
+# Fog (Jax, 2026-11-28). The top of the number is a blackout - picture and
+# lights both out for bars 1-2 - and the fog is hit there, to put haze in the
+# room before anything comes up. It is hit again at the TAG. The lengths
+# (3 s and 2 s) are guesses; set them with the machine in the room.
+cues:
+  - {name: fog, at: 0.0,     dur: 3.0}     # in the blackout at the top
+  - {name: fog, at: 218.667, dur: 2.0}     # the TAG, bar 83
 
 # Every "Ricky's hand" - where the hand hits the screen. Each lands on beat 1
 # and lasts about 1.6 beats (1.08 s). Measured off the reference vocal stem

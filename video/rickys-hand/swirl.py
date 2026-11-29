@@ -32,7 +32,7 @@ KIND = {
 sys.path.insert(0, os.path.join(HERE, ".."))
 import preprod  # noqa: E402  (the standard pre-production overlay, ../preprod.py)
 FONT = preprod.FONT
-VERSION, DATE, NOTE = "v3", "2026-11-28", ""          # stamped on the pre-production band; --note says what the audio is
+VERSION, DATE, NOTE = "v5", "2026-11-28", ""          # stamped on the pre-production band; --note says what the audio is
 HOOK_LEN = 1.08                                       # seconds a "Ricky's hand" lasts (1.6 beats, measured)
 LABELS = False                                        # --labels: burn the cue names in (a working copy, not the show file)
 LAB = {}
@@ -54,6 +54,7 @@ def load():
     if os.path.exists(lights):
         show = yaml.safe_load(open(os.path.join(SHOW, "looks.yaml")))
         M["lights"] = sorted(yaml.safe_load(open(lights))["sections"], key=lambda s: s["at"])
+        M["cues"] = m.get("cues") or []
         M["looks"] = {n: {role: (tuple(int(hexof(pal[v["color"]])[i:i + 2], 16) for i in (1, 3, 5)) if v["level"] > 0 else None)
                           for role, v in look.items() if isinstance(v, dict)} for n, look in show["looks"].items()}
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -95,7 +96,8 @@ def labels(img, t, cur, started):
         for s in m["lights"]:
             if t >= s["at"]:
                 look = s["look"]
-        preprod.rig_panel(img, m["looks"][look], look)
+        fog = any(c["name"] == "fog" and 0 <= t - c["at"] < c["dur"] for c in m["cues"])
+        preprod.rig_panel(img, dict(m["looks"][look], fogging=fog), (look, fog))
     preprod.slate(img, t, "RICKY'S HAND", VERSION, DATE, NOTE, m["bpm"])
 
 
