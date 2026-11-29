@@ -45,3 +45,26 @@ def slate(img, t, title, version, date, note, bpm, beats_per_bar=4):
     ImageDraw.Draw(c).text((pad, pad + (h - 2 * pad - size) / 2 - size * 0.06 - 3), clock, font=f, fill=ONE_SHEET)
     band[3:, W - cw:] = np.asarray(c).astype(np.float32) / 255
     img[H - h:] = band
+
+
+def rig_panel(img, state, key):
+    """The lights, top right: a little plan of the XXXmas rig as the audience sees it. `state` maps upSR, upSL and
+    back (the T-bar pair) to an RGB tuple 0..255 when lit, or None when out. `key` names the state, for the cache."""
+    H, W = img.shape[:2]; pw, ph = int(W * 0.21), int(H * 0.20); m = int(H * 0.05)
+    k = ("rig", W, H, key)
+    if k not in _static:
+        im = Image.new("RGB", (pw, ph), NIGHT); d = ImageDraw.Draw(im)
+        f = ImageFont.truetype(FONT, int(ph * 0.17)); small = ImageFont.truetype(FONT, int(ph * 0.13))
+        d.rectangle([0, 0, pw - 1, ph - 1], outline=ONE_SHEET, width=2)
+        d.text((10, 4), "LIGHTS", font=f, fill=ONE_SHEET)
+        r = int(ph * 0.11)
+        spots = {"back": [(pw * 0.36, ph * 0.40), (pw * 0.64, ph * 0.40)], "upSR": [(pw * 0.16, ph * 0.74)], "upSL": [(pw * 0.84, ph * 0.74)]}
+        for role, pts in spots.items():
+            for x, y in pts:
+                c = state.get(role)
+                d.ellipse([x - r, y - r, x + r, y + r], fill=c if c else NIGHT, outline=ONE_SHEET if c else (69, 76, 92), width=2)
+        d.text((pw * 0.5, ph * 0.13), "T-BAR", font=small, fill=ONE_SHEET, anchor="ma")
+        d.text((pw * 0.16, ph * 0.87), "UP SR", font=small, fill=ONE_SHEET, anchor="ma")
+        d.text((pw * 0.84, ph * 0.87), "UP SL", font=small, fill=ONE_SHEET, anchor="ma")
+        _static[k] = np.asarray(im).astype(np.float32) / 255
+    img[m:m + ph, W - m - pw:W - m] = _static[k]

@@ -4,13 +4,15 @@
 #   F Electric Blue   G Deep Blue     N Night           S Smog Indigo
 #   W One-Sheet (the only white)
 #
-#   ups   - the two up lights in the downstage boxes, crossing the front strip:
-#           the only light on Jax's face
+#   upSL  - the up light in the stage LEFT box (with the projector)
+#   upSR  - the up light in the stage RIGHT box (with the fog machine)
+#           Between them, the only light on Jax's face. Two roles, so one
+#           side can play alone.
 #   back  - the two pars on the T-bar, over the screen, pointing downstage:
 #           backlight and beams
 #   fog   - the fog machine's own light, up its plume
 #
-# The picture comes first: any look that plays under video keeps `ups` at or
+# The picture comes first: any look that plays under video keeps the up lights at or
 # under 0.6. Site aesthetic (docs/decisions.md D7): black + blue moody,
 # black + red frenetic; Splatter Pink is the signature.
 #
@@ -18,47 +20,79 @@
 # None of these is ratified; Jax's eye in the pre-visualization decides.
 
 roles:
-  ups:  [parL, parR]
+  upSL: [parR]         # the handle is the home rig's name; the light is stage LEFT
+  upSR: [parL]
   back: [tbarA1, tbarA2, tbarB1, tbarB2]
   fog:  [fog]
 
 looks:
   dark:                # everything out: only the picture
-    ups:  {color: N, level: 0.0, motion: hold}
+    upSL: {color: N, level: 0.0, motion: hold}
+    upSR: {color: N, level: 0.0, motion: hold}
     back: {color: N, level: 0.0, motion: hold}
     fog:  {color: N, level: 0.0, motion: hold}
 
   picture:             # video carries it: a low pink on Jax, the rest out
-    ups:  {color: A, level: 0.35, motion: hold}
+    upSL: {color: A, level: 0.35, motion: hold}
+    upSR: {color: A, level: 0.35, motion: hold}
     back: {color: N, level: 0.0, motion: hold}
     fog:  {color: N, level: 0.0, motion: hold}
 
   pink:                # the signature: pink face, pink beams
-    ups:  {color: A, level: 0.6, motion: hold}
+    upSL: {color: A, level: 0.6, motion: hold}
+    upSR: {color: A, level: 0.6, motion: hold}
     back: {color: A, level: 1.0, motion: hold}
     fog:  {color: A, level: 0.8, motion: hold}
 
   moody:               # black + blue: deep blue beams, electric blue on Jax
-    ups:  {color: F, level: 0.45, motion: hold}
+    upSL: {color: F, level: 0.45, motion: hold}
+    upSR: {color: F, level: 0.45, motion: hold}
     back: {color: G, level: 1.0, motion: hold}
     fog:  {color: G, level: 0.7, motion: hold}
 
   frenetic:            # black + red: blood red beams on the beat, orange underneath
-    ups:  {color: C, level: 0.6, motion: hold}
+    upSL: {color: C, level: 0.6, motion: hold}
+    upSR: {color: C, level: 0.6, motion: hold}
     back: {color: B, level: 1.0, motion: alternate}
     fog:  {color: B, level: 1.0, motion: pulse}
 
   slime:               # the green one
-    ups:  {color: D, level: 0.5, motion: hold}
+    upSL: {color: D, level: 0.5, motion: hold}
+    upSR: {color: D, level: 0.5, motion: hold}
     back: {color: E, level: 1.0, motion: hold}
     fog:  {color: D, level: 0.9, motion: hold}
 
   split:               # pink against blue: Jax pink from below, blue from behind
-    ups:  {color: A, level: 0.6, motion: hold}
+    upSL: {color: A, level: 0.6, motion: hold}
+    upSR: {color: A, level: 0.6, motion: hold}
     back: {color: F, level: 1.0, motion: hold}
     fog:  {color: G, level: 0.6, motion: hold}
 
   talk:                # between numbers: the one white, so a face reads
-    ups:  {color: W, level: 0.7, motion: hold}
+    upSL: {color: W, level: 0.7, motion: hold}
+    upSR: {color: W, level: 0.7, motion: hold}
     back: {color: S, level: 0.3, motion: hold}
     fog:  {color: N, level: 0.0, motion: hold}
+
+  # ---- looks that answer the SCREEN (Jax, 2026-11-28) -------------------------
+  # Named for the colour the screen is showing. Two rules:
+  #   1. the up lights are the swatch colour nearest the screen colour's
+  #      COMPLEMENT (by hue; light_cues.py computes it and checks these):
+  #        screen G Deep Blue     -> C Leeloo Orange
+  #        screen C Leeloo Orange -> F Electric Blue
+  #        screen F Electric Blue -> C Leeloo Orange
+  #        screen A Splatter Pink -> D Slime
+  #        screen D Slime         -> A Splatter Pink
+  #   2. the T-bar pair is OUT, except on a `-hook` look, where it comes on in
+  #      the screen's own colour.
+  # `-sl` / `-sr`: only the stage left / stage right up light.
+
+  screen-G:            {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-C:            {upSL: {color: F, level: 0.6, motion: hold}, upSR: {color: F, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-D:            {upSL: {color: A, level: 0.6, motion: hold}, upSR: {color: A, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A:            {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-hook:       {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sl:         {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sl-hook:    {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sr:         {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sr-hook:    {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}

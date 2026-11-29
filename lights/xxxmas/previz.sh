@@ -7,6 +7,7 @@
 #   previz.sh top [look]           the same, looking straight down: where the beams land
 #
 #   WALL=/path/loop.mp4            what plays on the screen (default: the XXXmas event loop, 4:3)
+#   FRAME=2088                     which frame of it the still shows (default 90)
 #   LIGHTING_CONSOLE=~/Code/lighting-console
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -42,6 +43,6 @@ video=(); [ -n "$WALL" ] && video=(--video "$WALL")
 for look in "${looks[@]}"; do
   LIGHTING_CONSOLE="$LC" "$BLENDER" --background --python "$HERE/previz.py" -- \
     --twin "$tmp/twin.json" --looks "$tmp/looks.json" --palette "$HERE/show/palettes/jax.json" \
-    --look "$look" "${video[@]}" --view "$view" --render "$HERE/out/$look$suffix.png" 2>&1 | grep -E "rendered|Error|error|Traceback" || true
+    --look "$look" "${video[@]}" --frame "${FRAME:-90}" --view "$view" --render "$HERE/out/$look$suffix.png" 2>&1 | grep -E "rendered|Error|error|Traceback" || true
 done
 rm -rf "$tmp"

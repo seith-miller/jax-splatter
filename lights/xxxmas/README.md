@@ -67,7 +67,7 @@ Which box is on which side is my choice, not Jax's; swap freely.
 
 ### The lighting design
 
-Three roles ([show/looks.yaml](show/looks.yaml)):
+Roles ([show/looks.yaml](show/looks.yaml)); the up lights are two roles, `upSL` and `upSR`, so one side can play alone:
 
 - **ups** — the two up lights. They fire **across** the stage (ten degrees
   upstage of straight across, tilted up 38°) and cross on the downstage
@@ -89,6 +89,25 @@ Eight starting looks — `dark`, `picture`, `pink`, `moody`, `frenetic`,
 `slime`, `split`, `talk` — are in the file. None is ratified.
 
 ![the eight looks](out/all-looks.png)
+
+### Lighting a number: the rules (Jax, 2026-11-28)
+
+The lighting for a number is **derived from its markers**, not drawn by
+hand. [light_cues.py](light_cues.py) applies four rules and writes the
+timeline (`show/markers/<track>_lights.yaml`, generated, never edited):
+
+1. **Up lights are the complement of the screen**: the swatch colour
+   nearest the complement of what the picture is showing.
+2. **Verses alternate sides, stage left first**: verse 1 is the stage left
+   up light alone, verse 2 the stage right alone. Other sections use both.
+3. **The T-bar pair is out, except on the hook**: while the title line is
+   sung it comes on in the screen's own colour.
+4. **Nothing pulses with the music.** A section goes dark over its last two
+   beats; the next comes up on its bar line.
+
+First number: Ricky's Hand.
+
+![Ricky's Hand, six moments](out/rickys-hand-lights.png)
 
 ## 4. What the pre-visualization already shows
 
