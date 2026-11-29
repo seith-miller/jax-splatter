@@ -27,7 +27,7 @@ if [ -n "$up" ]; then
   fi
 fi
 if [ -z "$up" ]; then
-  nohup python3 "$LC/mixer/server.py" --rig "$HERE/rig.yaml" --show "$HERE/show" --venues "$HERE/venues" --stages "$HERE/stages" \
+  nohup uv run -q --with pyserial --with pyyaml python3 "$LC/mixer/server.py" --rig "$HERE/rig.yaml" --show "$HERE/show" --venues "$HERE/venues" --stages "$HERE/stages" \
     --driver "$want" > /tmp/xxxmas-console.log 2>&1 &
   for _ in 1 2 3 4 5 6 7 8 9 10; do curl -s -m 1 "$CONSOLE/api/health" >/dev/null && break; sleep 0.5; done
   curl -s -m 1 "$CONSOLE/api/health" >/dev/null || { echo "the console did not start:"; tail -5 /tmp/xxxmas-console.log; exit 1; }
