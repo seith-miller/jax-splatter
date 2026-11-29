@@ -92,6 +92,10 @@ looks:
   screen-D:            {upSL: {color: A, level: 0.6, motion: hold}, upSR: {color: A, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-A:            {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-A-hook:       {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sl:         {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sl-hook:    {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sr:         {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sr-hook:    {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-F-sl:         {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-F-sl-hook:    {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-F-sr:         {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}

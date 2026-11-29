@@ -19,15 +19,40 @@ sections:
   - {name: "V1 hook bar 24", at: 61.333, look: screen-F-sl-hook}
   - {name: "V1", at: 62.413, look: screen-F-sl}
   - {name: "V1 tail", at: 62.667, look: dark}
-  - {name: "CH1", at: 64.0, look: screen-A}
-  - {name: "CH1 hook bar 27", at: 69.333, look: screen-A-hook}
-  - {name: "CH1", at: 70.413, look: screen-A}
-  - {name: "CH1 hook bar 28", at: 72.0, look: screen-A-hook}
-  - {name: "CH1", at: 73.08, look: screen-A}
-  - {name: "CH1 hook bar 31", at: 80.0, look: screen-A-hook}
-  - {name: "CH1", at: 81.08, look: screen-A}
-  - {name: "CH1 hook bar 32", at: 82.667, look: screen-A-hook}
-  - {name: "CH1", at: 83.747, look: screen-A}
+  - {name: "CH1", at: 64.0, look: screen-A-sl}
+  - {name: "CH1", at: 64.667, look: screen-A-sr}
+  - {name: "CH1", at: 65.333, look: screen-A-sl}
+  - {name: "CH1", at: 66.0, look: screen-A-sr}
+  - {name: "CH1", at: 66.667, look: screen-A-sl}
+  - {name: "CH1", at: 67.333, look: screen-A-sr}
+  - {name: "CH1", at: 68.0, look: screen-A-sl}
+  - {name: "CH1", at: 68.667, look: screen-A-sr}
+  - {name: "CH1", at: 69.333, look: screen-A-sl-hook}
+  - {name: "CH1", at: 70.0, look: screen-A-sr-hook}
+  - {name: "CH1", at: 70.413, look: screen-A-sr}
+  - {name: "CH1", at: 70.667, look: screen-A-sl}
+  - {name: "CH1", at: 71.333, look: screen-A-sr}
+  - {name: "CH1", at: 72.0, look: screen-A-sl-hook}
+  - {name: "CH1", at: 72.667, look: screen-A-sr-hook}
+  - {name: "CH1", at: 73.08, look: screen-A-sr}
+  - {name: "CH1", at: 73.333, look: screen-A-sl}
+  - {name: "CH1", at: 74.0, look: screen-A-sr}
+  - {name: "CH1", at: 74.667, look: screen-A-sl}
+  - {name: "CH1", at: 75.333, look: screen-A-sr}
+  - {name: "CH1", at: 76.0, look: screen-A-sl}
+  - {name: "CH1", at: 76.667, look: screen-A-sr}
+  - {name: "CH1", at: 77.333, look: screen-A-sl}
+  - {name: "CH1", at: 78.0, look: screen-A-sr}
+  - {name: "CH1", at: 78.667, look: screen-A-sl}
+  - {name: "CH1", at: 79.333, look: screen-A-sr}
+  - {name: "CH1", at: 80.0, look: screen-A-sl-hook}
+  - {name: "CH1", at: 80.667, look: screen-A-sr-hook}
+  - {name: "CH1", at: 81.08, look: screen-A-sr}
+  - {name: "CH1", at: 81.333, look: screen-A-sl}
+  - {name: "CH1", at: 82.0, look: screen-A-sr}
+  - {name: "CH1", at: 82.667, look: screen-A-sl-hook}
+  - {name: "CH1", at: 83.333, look: screen-A-sr-hook}
+  - {name: "CH1", at: 83.747, look: screen-A-sr}
   - {name: "CH1 tail", at: 84.0, look: dark}
   - {name: "CHANT", at: 85.333, look: dark}
   - {name: "V2", at: 117.333, look: screen-F-sr}
@@ -38,19 +63,60 @@ sections:
   - {name: "V2 hook bar 56", at: 146.667, look: screen-F-sr-hook}
   - {name: "V2", at: 147.747, look: screen-F-sr}
   - {name: "V2 tail", at: 148.0, look: dark}
-  - {name: "CH2", at: 149.333, look: screen-A}
-  - {name: "CH2 hook bar 59", at: 154.667, look: screen-A-hook}
-  - {name: "CH2", at: 155.747, look: screen-A}
-  - {name: "CH2 hook bar 60", at: 157.333, look: screen-A-hook}
-  - {name: "CH2", at: 158.413, look: screen-A}
-  - {name: "CH2 hook bar 63", at: 165.333, look: screen-A-hook}
-  - {name: "CH2", at: 166.413, look: screen-A}
-  - {name: "CH2 hook bar 64", at: 168.0, look: screen-A-hook}
-  - {name: "CH2", at: 169.08, look: screen-A}
-  - {name: "CH2 hook bar 67", at: 176.0, look: screen-A-hook}
-  - {name: "CH2", at: 177.08, look: screen-A}
-  - {name: "CH2 hook bar 68", at: 178.667, look: screen-A-hook}
-  - {name: "CH2", at: 179.747, look: screen-A}
+  - {name: "CH2", at: 149.333, look: screen-A-sl}
+  - {name: "CH2", at: 150.0, look: screen-A-sr}
+  - {name: "CH2", at: 150.666, look: screen-A-sl}
+  - {name: "CH2", at: 151.333, look: screen-A-sr}
+  - {name: "CH2", at: 152.0, look: screen-A-sl}
+  - {name: "CH2", at: 152.666, look: screen-A-sr}
+  - {name: "CH2", at: 153.333, look: screen-A-sl}
+  - {name: "CH2", at: 154.0, look: screen-A-sr}
+  - {name: "CH2", at: 154.666, look: screen-A-sl}
+  - {name: "CH2", at: 154.667, look: screen-A-sl-hook}
+  - {name: "CH2", at: 155.333, look: screen-A-sr-hook}
+  - {name: "CH2", at: 155.747, look: screen-A-sr}
+  - {name: "CH2", at: 156.0, look: screen-A-sl}
+  - {name: "CH2", at: 156.666, look: screen-A-sr}
+  - {name: "CH2", at: 157.333, look: screen-A-sl-hook}
+  - {name: "CH2", at: 158.0, look: screen-A-sr-hook}
+  - {name: "CH2", at: 158.413, look: screen-A-sr}
+  - {name: "CH2", at: 158.666, look: screen-A-sl}
+  - {name: "CH2", at: 159.333, look: screen-A-sr}
+  - {name: "CH2", at: 160.0, look: screen-A-sl}
+  - {name: "CH2", at: 160.666, look: screen-A-sr}
+  - {name: "CH2", at: 161.333, look: screen-A-sl}
+  - {name: "CH2", at: 162.0, look: screen-A-sr}
+  - {name: "CH2", at: 162.666, look: screen-A-sl}
+  - {name: "CH2", at: 163.333, look: screen-A-sr}
+  - {name: "CH2", at: 164.0, look: screen-A-sl}
+  - {name: "CH2", at: 164.666, look: screen-A-sr}
+  - {name: "CH2", at: 165.333, look: screen-A-sl-hook}
+  - {name: "CH2", at: 166.0, look: screen-A-sr-hook}
+  - {name: "CH2", at: 166.413, look: screen-A-sr}
+  - {name: "CH2", at: 166.666, look: screen-A-sl}
+  - {name: "CH2", at: 167.333, look: screen-A-sr}
+  - {name: "CH2", at: 168.0, look: screen-A-sl-hook}
+  - {name: "CH2", at: 168.666, look: screen-A-sr-hook}
+  - {name: "CH2", at: 169.08, look: screen-A-sr}
+  - {name: "CH2", at: 169.333, look: screen-A-sl}
+  - {name: "CH2", at: 170.0, look: screen-A-sr}
+  - {name: "CH2", at: 170.666, look: screen-A-sl}
+  - {name: "CH2", at: 171.333, look: screen-A-sr}
+  - {name: "CH2", at: 172.0, look: screen-A-sl}
+  - {name: "CH2", at: 172.666, look: screen-A-sr}
+  - {name: "CH2", at: 173.333, look: screen-A-sl}
+  - {name: "CH2", at: 174.0, look: screen-A-sr}
+  - {name: "CH2", at: 174.666, look: screen-A-sl}
+  - {name: "CH2", at: 175.333, look: screen-A-sr}
+  - {name: "CH2", at: 176.0, look: screen-A-sl-hook}
+  - {name: "CH2", at: 176.666, look: screen-A-sr-hook}
+  - {name: "CH2", at: 177.08, look: screen-A-sr}
+  - {name: "CH2", at: 177.333, look: screen-A-sl}
+  - {name: "CH2", at: 178.0, look: screen-A-sr}
+  - {name: "CH2", at: 178.666, look: screen-A-sl}
+  - {name: "CH2", at: 178.667, look: screen-A-sl-hook}
+  - {name: "CH2", at: 179.333, look: screen-A-sr-hook}
+  - {name: "CH2", at: 179.747, look: screen-A-sr}
   - {name: "CH2 tail", at: 180.0, look: dark}
   - {name: "OUTRO", at: 181.333, look: screen-G}
   - {name: "OUTRO tail", at: 217.334, look: dark}

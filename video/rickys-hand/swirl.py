@@ -32,7 +32,7 @@ KIND = {
 sys.path.insert(0, os.path.join(HERE, ".."))
 import preprod  # noqa: E402  (the standard pre-production overlay, ../preprod.py)
 FONT = preprod.FONT
-VERSION, DATE, NOTE = "v5", "2026-11-28", ""          # stamped on the pre-production band; --note says what the audio is
+VERSION, DATE, NOTE = "v6", "2026-11-28", ""          # stamped on the pre-production band; --note says what the audio is
 HOOK_LEN = 1.08                                       # seconds a "Ricky's hand" lasts (1.6 beats, measured)
 LABELS = False                                        # --labels: burn the cue names in (a working copy, not the show file)
 LAB = {}
