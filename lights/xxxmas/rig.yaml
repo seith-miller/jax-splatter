@@ -1,0 +1,56 @@
+# The XXXmas patch: the fixtures this show carries, at the addresses on their own displays.
+# Read off the fixtures by Jax, 2026-11-29. Passed to the console INSTEAD of lighting-console's
+# home rig.yaml, so nothing else in the home rig can land on these channels.
+# The models (what each channel means) still come from lighting-console/fixtures/.
+#
+# Handles are the home rig's names, so the stage and the looks do not change.
+# Modes are NOT confirmed on any unit's menu yet - only the start addresses are.
+
+universe: 1
+
+patch:
+  - name: Up light, stage left          # downstage left
+    handle: parR
+    profile: amazon-rgbw-par
+    mode: rgbw-8
+    mode_confirmed: false
+    address: 21       # ch 21-28
+  - name: Up light, stage right         # downstage right
+    handle: parL
+    profile: amazon-rgbw-par
+    mode: rgbw-8
+    mode_confirmed: false
+    address: 51       # ch 51-58
+
+  # T-bar pars in pixel mode: one fixture is two 3-channel halves.
+  - name: T-bar stage right / pixel 1
+    handle: tbarA1
+    profile: happy-tube-pixel
+    mode: rgb-3
+    mode_confirmed: false
+    address: 61
+  - name: T-bar stage right / pixel 2
+    handle: tbarA2
+    profile: happy-tube-pixel
+    mode: rgb-3
+    mode_confirmed: false
+    address: 66
+  - name: T-bar stage left / pixel 1
+    handle: tbarB1
+    profile: happy-tube-pixel
+    mode: rgb-3
+    mode_confirmed: false
+    address: 71
+  - name: T-bar stage left / pixel 2
+    handle: tbarB2
+    profile: happy-tube-pixel
+    mode: rgb-3
+    mode_confirmed: false
+    address: 74       # does not follow the other par's 61/66 - the entry to doubt first
+
+  - name: Fog Machine
+    handle: fog
+    profile: fog-machine
+    mode: ch-8
+    mode_confirmed: false
+    address: 91       # ch 91-98; channel map unverified

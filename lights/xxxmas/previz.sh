@@ -20,7 +20,7 @@ mode=${1:-still}; [ $# -gt 0 ] && shift
 if [ "$mode" = live ]; then
   CONSOLE=http://127.0.0.1:8730
   if ! curl -s -m 1 "$CONSOLE/api/health" >/dev/null; then      # start the console on this show, and stop it when Blender quits
-    python3 "$LC/mixer/server.py" --rig "$LC/rig.yaml" --show "$HERE/show" --venues "$HERE/venues" --stages "$HERE/stages" &
+    python3 "$LC/mixer/server.py" --rig "$HERE/rig.yaml" --show "$HERE/show" --venues "$HERE/venues" --stages "$HERE/stages" &
     pid=$!; trap 'kill $pid 2>/dev/null' EXIT INT TERM
     for _ in 1 2 3 4 5 6 7 8 9 10; do curl -s -m 1 "$CONSOLE/api/health" >/dev/null && break; sleep 0.5; done
   else
@@ -34,7 +34,7 @@ fi
 
 mkdir -p "$HERE/out"
 tmp=$(mktemp -d)
-python3 "$LC/mixer/stages.py" --rig "$LC/rig.yaml" --venues "$HERE/venues" --stages "$HERE/stages" \
+python3 "$LC/mixer/stages.py" --rig "$HERE/rig.yaml" --venues "$HERE/venues" --stages "$HERE/stages" \
   --stage green-lantern-xxxmas > "$tmp/twin.json"
 python3 -c "import yaml,json,sys; json.dump(yaml.safe_load(open('$HERE/show/looks.yaml')), open('$tmp/looks.json','w'))"
 looks=("$@"); [ ${#looks[@]} -gt 0 ] || looks=($(python3 -c "import json; print(' '.join(json.load(open('$tmp/looks.json'))['looks']))"))

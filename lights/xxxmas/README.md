@@ -158,7 +158,7 @@ right channels, right beats, locked to the player's position).
 | | What | How |
 |---|---|---|
 | 1 | The cable is seen | `./run.sh --check` prints a `/dev/tty.usbserial…` port |
-| 2 | Each light answers its address | open http://127.0.0.1:8730 and raise one fixture at a time. The patch is lighting-console's `rig.yaml`: `parL` 31, `parR` 52 (8-channel RGBW); T-bar pixels 61, 66, 71, 74; fog 91 |
+| 2 | Each light answers its address | open http://127.0.0.1:8730 and raise one fixture at a time. The patch is this show's own [rig.yaml](rig.yaml), read off the fixtures 2026-11-29: up light stage left 21, stage right 51 (8-channel RGBW); T-bar stage right 61 (+66), stage left 71 (+74); fog 91 |
 | 3 | Which unit is `parR` | never identified: the rig file says "which physical light is this?" It must be the stage LEFT up light |
 | 4 | The up lights are in 8-channel RGBW mode, program channel at 0 | on the units' menus; any other mode means wrong colours at the same address |
 | 5 | The T-bar pars' pixel addresses | `rig.yaml` has 61/66/71/74; at MULTIPASS the same units answered 61/64/71/74 |
