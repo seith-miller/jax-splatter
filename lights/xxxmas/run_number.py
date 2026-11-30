@@ -13,10 +13,10 @@
 run.sh is the way to call it: it makes sure a console is up, on the cable if there is one.
 
 Following Bitwig: the runner asks the Bitwig Bridge where the transport is ten times a second and runs its
-own clock between answers. Lights follow that clock directly. The picture is a silent ffplay started at the
-right place when Bitwig plays, stopped when it stops, and restarted if Bitwig jumps or the two drift apart;
-VIDEO_LEAD is how far ahead the player is started to cover its start-up time, and the runner corrects it
-once from what it measures.
+own clock between answers. Lights follow that clock directly. The picture is a silent mpv that stays open
+for the whole number: paused on its frame while Bitwig is stopped, seeked exactly when Bitwig starts or
+jumps, and then held on the transport by nudging its speed a few percent - so the screen never drops to
+the desktop and never restarts. (Without mpv it falls back to restarting ffplay, which is rough.)
 
 How it stays in time: the video is played by ffplay, which reports where it is in the file several times a
 second. Every look change and fog hit in show/markers/<track>_lights.yaml fires when the video gets there -
@@ -25,7 +25,7 @@ earlier to cover the cable and the fixtures; set it by eye in the room.
 
 On the way out - end of the number, q in the player, or Ctrl-C here - the lights go dark and the fog stops.
 """
-import argparse, json, os, re, subprocess, sys, threading, time, urllib.request
+import argparse, json, os, re, shlex, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request
 from pathlib import Path
 
 import yaml
@@ -116,6 +116,80 @@ class BitwigClock:
                 self.jumped += 1
             self.pos, self.stamp, self.playing, self.ready, self.error = pos, mid, playing, True, None
             time.sleep(max(0.0, self.poll - (time.monotonic() - a)))
+
+
+class Mpv:
+    """A silent mpv the runner steers over its control socket: pause, exact seek, speed.
+
+    It opens paused on the first frame and stays open, so there is always a picture on the projector.
+    MPV_ARGS adds arguments (e.g. --vo=null to test with no window, --screen=1 to pick the projector).
+    """
+    def __init__(self, video, window=False):
+        self.sock_path = os.path.join(tempfile.mkdtemp(prefix="xxxmas-mpv-"), "ctl")
+        cmd = ["mpv", "--no-audio", "--pause", "--keep-open=always", "--hr-seek=yes", "--no-osc", "--no-terminal",
+               "--really-quiet", "--force-window=immediate", "--cursor-autohide=always", "--no-input-default-bindings",
+               f"--input-ipc-server={self.sock_path}"] + ([] if window else ["--fs"]) \
+              + shlex.split(os.environ.get("MPV_ARGS", "")) + [str(video)]
+        self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.sock, self.buf, self.rid = None, b"", 0
+        for _ in range(100):                               # the socket appears once mpv is up
+            if os.path.exists(self.sock_path):
+                try:
+                    self.sock = socket.socket(socket.AF_UNIX); self.sock.connect(self.sock_path); break
+                except OSError:
+                    self.sock = None
+            time.sleep(0.05)
+        if self.sock is None:
+            raise SystemExit("mpv did not open its control socket")
+        self.sock.settimeout(0.5)
+        self.paused, self.speed = True, 1.0
+        for _ in range(100):                               # ...and the file is loaded once it has a position
+            if self.pos() is not None:
+                break
+            time.sleep(0.05)
+
+    def alive(self):
+        return self.proc.poll() is None
+
+    def cmd(self, *args):
+        """Send one command and wait for ITS reply (mpv also volunteers events on the same socket)."""
+        self.rid += 1
+        try:
+            self.sock.sendall(json.dumps({"command": list(args), "request_id": self.rid}).encode() + b"\n")
+            deadline = time.monotonic() + 0.5
+            while time.monotonic() < deadline:
+                while b"\n" in self.buf:
+                    line, self.buf = self.buf.split(b"\n", 1)
+                    msg = json.loads(line)
+                    if msg.get("request_id") == self.rid:
+                        return msg.get("data") if msg.get("error") == "success" else None
+                self.buf += self.sock.recv(65536)
+        except (OSError, ValueError):
+            pass
+        return None
+
+    def pos(self):
+        return self.cmd("get_property", "time-pos")
+
+    def seek(self, t):
+        self.cmd("seek", max(0.0, t), "absolute+exact")
+
+    def pause(self, on):
+        if on != self.paused:
+            self.cmd("set_property", "pause", bool(on)); self.paused = on
+
+    def set_speed(self, v):
+        v = round(v, 3)
+        if v != self.speed:
+            self.cmd("set_property", "speed", v); self.speed = v
+
+    def close(self):
+        try:
+            self.cmd("quit")
+        except Exception:
+            pass
+        if self.proc.poll() is None:
+            self.proc.terminate()
 
 
 class SimClock(BitwigClock):
@@ -243,8 +317,12 @@ def follow(a, doc, track, state_at, video):
     print(f"following: {'a simulated transport' if a.follow == 'sim' else 'Bitwig, number starts at bar ' + str(a.bitwig_bar)}")
     print(f"video:   {video.name + ' (silent - the sound is Bitwig)' if video else 'none'}")
     proc = vclock = None
+    mpv = Mpv(video, a.window) if video and shutil.which("mpv") and not os.environ.get("NO_MPV") else None
+    if video:
+        print(f"player:  {'mpv, steered (stays open; paused while the transport is stopped)' if mpv else 'ffplay, restarted to match (rough) - install mpv'}")
+    seek_cost, locked_at, last_poll = 0.15, 0.0, 0.0     # mpv: how long an exact seek takes; learned as it goes
     lead, started, settled, tries, seen_jump = VIDEO_LEAD, 0.0, 0.0, 0, 0
-    sent, began, last_print, said = (None, None), time.monotonic(), 0.0, None
+    sent, began, last_print, said, shown = (None, None), time.monotonic(), 0.0, None, None
 
     def stop_video():
         nonlocal proc, vclock
@@ -280,7 +358,38 @@ def follow(a, doc, track, state_at, video):
             if want[1] != sent[1]:
                 call("PUT", "/api/params", {"fog": want[1]})
             drift = None
-            if video:
+            if mpv:
+                jumped = clock.jumped != seen_jump; seen_jump = clock.jumped
+                inside = 0.0 <= pos < duration
+                if not on:
+                    mpv.pause(True); mpv.set_speed(1.0)
+                    if jumped or time.monotonic() - last_poll > 0.5:      # parked: show the frame it is parked on
+                        last_poll = time.monotonic()
+                        here = mpv.pos()
+                        target = min(max(pos, 0.0), duration - 0.05) if inside else 0.0
+                        if here is None or abs(here - target) > 0.04:
+                            mpv.seek(target)
+                elif mpv.paused or jumped:
+                    t_seek = time.monotonic()
+                    mpv.seek(clock.now() + seek_cost)            # aim where the transport will be when it lands
+                    mpv.pause(False)
+                    landed = mpv.pos()                           # returns once the seek is done
+                    took = time.monotonic() - t_seek
+                    seek_cost = min(1.0, 0.5 * seek_cost + 0.5 * took)
+                    locked_at = last_poll = time.monotonic()
+                elif time.monotonic() - last_poll > 0.1:
+                    last_poll = time.monotonic()
+                    here = mpv.pos()
+                    if here is not None:
+                        drift = here - clock.now()
+                        if abs(drift) > 0.5:                     # far off: jump, do not crawl
+                            mpv.seek(clock.now() + seek_cost); mpv.set_speed(1.0)
+                        else:                                    # close: lean on the speed until it sits on the transport
+                            mpv.set_speed(max(0.9, min(1.1, 1.0 - 0.6 * drift)) if abs(drift) > 0.008 else 1.0)
+                        shown = drift
+                if drift is None:
+                    drift = shown if on else None
+            elif video:
                 jumped = clock.jumped != seen_jump; seen_jump = clock.jumped
                 if not on:
                     stop_video()
@@ -299,7 +408,7 @@ def follow(a, doc, track, state_at, video):
                 beat = max(0.0, t) * bpm / 60
                 where = f"{int(max(0, t) // 60)}:{max(0, t) % 60:05.2f}  bar {int(beat // 4) + 1}.{int(beat % 4) + 1}" if pos >= 0 else f"{-pos:6.1f}s before the number"
                 print(f"\r  {'PLAY' if clock.playing else 'STOP'}  {where}  {want[0]:<20} {'FOG' if want[1] else '   '}"
-                      + (f"  picture {drift * 1000:+5.0f} ms (lead {lead:.2f}s)" if drift is not None else " " * 34), end="", flush=True)
+                      + (f"  picture {drift * 1000:+5.0f} ms" if drift is not None else " " * 20), end="", flush=True)
                 last_print = time.monotonic()
             sent = want
             time.sleep(0.01)
@@ -308,6 +417,8 @@ def follow(a, doc, track, state_at, video):
     finally:
         clock.done = True
         stop_video()
+        if mpv:
+            mpv.close()
         call("PUT", "/api/params", {"fog": 0.0})
         call("POST", "/api/look", {"look": "dark", "track": track, "fade": 0})
         print("\nout: lights dark, fog off")

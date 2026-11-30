@@ -36,4 +36,4 @@ elif [ -n "$port" ] && echo "$up" | grep -q dummy; then
   exit 1
 fi
 track=${1:-rickys_hand}; [ $# -gt 0 ] && shift
-CONSOLE="$CONSOLE" python3 "$HERE/run_number.py" "$track" "$@"
+CONSOLE="$CONSOLE" uv run -q --with pyyaml python3 -B "$HERE/run_number.py" "$track" "$@"

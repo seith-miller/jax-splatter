@@ -192,6 +192,6 @@ transport from the Bitwig Bridge ten times a second.
 | Part | State |
 |---|---|
 | Lights | follow the transport directly; a parked transport holds its look, never the fog. Tested against a simulated transport and a stand-in console: the hook looks land on the bar. |
-| Picture | a silent `ffplay` restarted to match. It takes several seconds to lock after each play and sat about 0.13 s off in a windowless test, because ffplay cannot be steered once it is running and only seeks to keyframes. Good enough to rehearse with; NOT show-ready. |
-| Next | drive the picture with a player that can be seeked and nudged while running (mpv over its control socket), and measure it on the projector. |
+| Picture | a silent `mpv` the runner steers over its control socket (2026-11-30). It opens paused on the first frame and stays open, so the projector never shows the desktop; on play it seeks exactly and then holds the transport by nudging its speed. Windowless test against a simulated transport: 81 ms off at the start, within about +/-15 ms (half a frame) after four seconds, occasional 35 ms. `MPV_ARGS` passes arguments, e.g. `--screen=1` for the projector. Without mpv it falls back to restarting ffplay (rough). |
+| Python | the scripts bring their own PyYAML through `uv run`; they no longer depend on what the Mac's python3 happens to have. |
 | Not tested | against Bitwig actually playing, or with real lights and a real screen. |
