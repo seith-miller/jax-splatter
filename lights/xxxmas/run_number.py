@@ -5,7 +5,18 @@
     python3 run_number.py rickys_hand --no-video           # lights only, on this script's own clock
     python3 run_number.py rickys_hand --window             # video in a window, not fullscreen
 
+    python3 run_number.py rickys_hand --follow bitwig      # Bitwig is the master: it plays the sound (and
+                                                           # runs the live vocal effects); the picture and
+                                                           # the lights chase its transport
+    python3 run_number.py rickys_hand --follow bitwig --bitwig-bar 97   # this number starts at bar 97 of the session
+
 run.sh is the way to call it: it makes sure a console is up, on the cable if there is one.
+
+Following Bitwig: the runner asks the Bitwig Bridge where the transport is ten times a second and runs its
+own clock between answers. Lights follow that clock directly. The picture is a silent ffplay started at the
+right place when Bitwig plays, stopped when it stops, and restarted if Bitwig jumps or the two drift apart;
+VIDEO_LEAD is how far ahead the player is started to cover its start-up time, and the runner corrects it
+once from what it measures.
 
 How it stays in time: the video is played by ffplay, which reports where it is in the file several times a
 second. Every look change and fog hit in show/markers/<track>_lights.yaml fires when the video gets there -
@@ -23,6 +34,9 @@ HERE = Path(__file__).resolve().parent
 SHOW = HERE / "show"
 CONSOLE = os.environ.get("CONSOLE", "http://127.0.0.1:8730")
 LATENCY = float(os.environ.get("LATENCY", "0.05"))     # seconds the lights are sent ahead of the picture
+VIDEO_LEAD = float(os.environ.get("VIDEO_LEAD", "0.35"))   # following Bitwig: how far ahead the player is started
+RESYNC = float(os.environ.get("RESYNC", "0.25"))           # ...and how far it may drift before it is restarted
+BRIDGE_REPO = Path(os.environ.get("BITWIG_BRIDGE", "~/Code/bitwig-bridge")).expanduser()
 AUDIO = os.environ.get("AUDIO", "DDJ-FLX4")            # the sound card the music goes to, if it is plugged in
 
 
@@ -63,6 +77,65 @@ class Clock:
         self.playing = moved or (time.monotonic() - self.stamp) < 0.5      # a stalled report means paused
 
 
+class BitwigClock:
+    """Where Bitwig's transport is, in this number's seconds. Polled, and free-running between polls.
+
+    `start_bar` is the bar of the Bitwig session where this number's bar 1 sits, so one session can hold
+    the whole set. Time before the number is negative; the runner treats that as "not on yet".
+    """
+    def __init__(self, bpm, start_bar=1, poll=0.1, fetch=None):
+        self.bpm, self.offset_beats, self.poll = float(bpm), (start_bar - 1) * 4.0, poll
+        self.pos, self.stamp, self.playing, self.ready, self.done, self.error = 0.0, time.monotonic(), False, False, False, None
+        self.jumped = 0                                   # counts transport jumps, so the picture can re-seek
+        self._fetch = fetch or self._bridge()
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def _bridge(self):
+        sys.path.insert(0, str(BRIDGE_REPO))
+        from bitwig_bridge import Bridge                  # the Bitwig Bridge's own client
+        bridge = Bridge(timeout=1.0)
+        return lambda: bridge.call("transport")
+
+    def now(self):
+        return self.pos + (time.monotonic() - self.stamp if self.playing else 0.0)
+
+    def _run(self):
+        while not self.done:
+            a = time.monotonic()
+            try:
+                info = self._fetch()
+            except Exception as err:                      # Bitwig closed, bridge off: hold still and say so
+                self.error, self.playing = str(err) or type(err).__name__, False
+                time.sleep(0.5); continue
+            b = time.monotonic()
+            pos = (float(info["position_beats"]) - self.offset_beats) * 60.0 / self.bpm
+            playing = bool(info["playing"])
+            mid = (a + b) / 2                             # the answer describes the middle of the round trip
+            expected = self.pos + (mid - self.stamp if self.playing else 0.0)
+            if self.ready and (playing != self.playing or abs(pos - expected) > 0.15):
+                self.jumped += 1
+            self.pos, self.stamp, self.playing, self.ready, self.error = pos, mid, playing, True, None
+            time.sleep(max(0.0, self.poll - (time.monotonic() - a)))
+
+
+class SimClock(BitwigClock):
+    """A stand-in transport for testing the follow path with no Bitwig: plays from `start`, and can be
+    told to stop, play or jump."""
+    def __init__(self, bpm, start=0.0):
+        self.t0, self.at, self.on = time.monotonic(), start, True
+        super().__init__(bpm, fetch=self._sim)
+
+    def _sim(self):
+        t = self.at + (time.monotonic() - self.t0 if self.on else 0.0)
+        return {"position_beats": t * self.bpm / 60.0, "playing": self.on}
+
+    def set(self, playing=None, at=None):
+        t = self.at + (time.monotonic() - self.t0 if self.on else 0.0)
+        self.at, self.t0 = (t if at is None else at), time.monotonic()
+        if playing is not None:
+            self.on = playing
+
+
 def watch(proc, clock):
     buf = b""
     while True:
@@ -84,6 +157,8 @@ def main():
     ap.add_argument("--no-video", action="store_true"); ap.add_argument("--window", action="store_true")
     ap.add_argument("--mute", action="store_true", help="play the video silent (the sound is coming from somewhere else)")
     ap.add_argument("--seconds", type=float, default=0.0, help="stop after this long (testing)")
+    ap.add_argument("--follow", choices=["bitwig", "sim"], help="chase an outside transport instead of the video player")
+    ap.add_argument("--bitwig-bar", type=int, default=1, help="the bar of the Bitwig session where this number starts")
     a = ap.parse_args()
 
     doc = yaml.safe_load((SHOW / "markers" / f"{a.track}_lights.yaml").read_text())
@@ -101,6 +176,22 @@ def main():
         sys.exit(f"no console on {CONSOLE} - start one with run.sh")
     print(f"console: {health.get('driver')}" + ("   <-- NO HARDWARE: nothing will light" if "dummy" in str(health.get("driver")) else ""))
 
+    def state_at(t):
+        look, fog = "dark", 0.0
+        for at, kind, val, _ in events:
+            if at <= t:
+                if kind == "look":
+                    look = val
+                else:
+                    fog = val
+        return look, fog
+
+    def find_video():
+        return Path(a.video) if a.video else sorted((HERE / ".." / ".." / "video" / a.track.replace("_", "-") / "out").glob("*PREPROD-v*.mp4"))[-1]
+
+    if a.follow:
+        return follow(a, doc, track, state_at, None if a.no_video else find_video())
+
     clock = Clock(a.start); proc = None
     if not a.no_video:
         video = Path(a.video) if a.video else sorted((HERE / ".." / ".." / "video" / a.track.replace("_", "-") / "out").glob("*PREPROD-v*.mp4"))[-1]
@@ -115,16 +206,6 @@ def main():
         proc = subprocess.Popen(cmd, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL, env=env)
         clock.playing = clock.ready = False             # nothing fires until the player reports in
         threading.Thread(target=watch, args=(proc, clock), daemon=True).start()
-
-    def state_at(t):
-        look, fog = "dark", 0.0
-        for at, kind, val, _ in events:
-            if at <= t:
-                if kind == "look":
-                    look = val
-                else:
-                    fog = val
-        return look, fog
 
     sent, began, last_print = (None, None), time.monotonic(), 0.0
     try:
@@ -152,6 +233,83 @@ def main():
         call("POST", "/api/look", {"look": "dark", "track": track, "fade": 0})
         if proc and proc.poll() is None:
             proc.terminate()
+        print("\nout: lights dark, fog off")
+
+
+def follow(a, doc, track, state_at, video):
+    """Chase an outside transport: lights from its clock, a silent picture started and re-seeked to match."""
+    bpm, duration = float(doc["bpm"]), float(doc["duration"])
+    clock = SimClock(bpm, a.start) if a.follow == "sim" else BitwigClock(bpm, a.bitwig_bar)
+    print(f"following: {'a simulated transport' if a.follow == 'sim' else 'Bitwig, number starts at bar ' + str(a.bitwig_bar)}")
+    print(f"video:   {video.name + ' (silent - the sound is Bitwig)' if video else 'none'}")
+    proc = vclock = None
+    lead, started, settled, tries, seen_jump = VIDEO_LEAD, 0.0, 0.0, 0, 0
+    sent, began, last_print, said = (None, None), time.monotonic(), 0.0, None
+
+    def stop_video():
+        nonlocal proc, vclock
+        if proc and proc.poll() is None:
+            proc.terminate()
+        proc = vclock = None
+
+    def start_video(t):
+        nonlocal proc, vclock, started, settled
+        stop_video()
+        cmd = ["ffplay", "-hide_banner", "-autoexit", "-stats", "-an", "-ss", f"{max(0.0, t + lead):.3f}"] + ([] if a.window else ["-fs"]) + [str(video)]
+        proc = subprocess.Popen(cmd, stderr=subprocess.PIPE, stdout=subprocess.DEVNULL)
+        vclock = Clock(0.0); vclock.playing = vclock.ready = False
+        threading.Thread(target=watch, args=(proc, vclock), daemon=True).start()
+        started = settled = time.monotonic()
+
+    try:
+        while True:
+            if a.seconds and time.monotonic() - began > a.seconds:
+                break
+            if not clock.ready:
+                if clock.error and clock.error != said:
+                    said = clock.error; print(f"\n  waiting for the transport: {said}")
+                time.sleep(0.05); continue
+            pos = clock.now()
+            on = clock.playing and 0.0 <= pos < duration
+            t = pos + LATENCY
+            want = state_at(t) if 0.0 <= pos < duration else ("dark", 0.0)   # parked inside the number: its look holds
+            if not clock.playing:
+                want = (want[0], 0.0)                     # a parked transport holds its look, but never the fog
+            if want[0] != sent[0]:
+                call("POST", "/api/look", {"look": want[0], "track": track, "fade": 0})
+            if want[1] != sent[1]:
+                call("PUT", "/api/params", {"fog": want[1]})
+            drift = None
+            if video:
+                jumped = clock.jumped != seen_jump; seen_jump = clock.jumped
+                if not on:
+                    stop_video()
+                elif proc is None or proc.poll() is not None or jumped:
+                    start_video(pos)
+                elif vclock.ready and vclock.playing and time.monotonic() - settled > 0.6:
+                    drift = vclock.now() - clock.now()
+                    if abs(drift) > (0.05 if tries < 2 else RESYNC):
+                        # The player takes seconds to open, and how long is only known by watching it.
+                        # Learn its start-up time from the drift and start it again that much further
+                        # ahead; twice is enough to land it, after that only a real slip restarts it.
+                        lead = max(0.0, min(8.0, lead - drift)); tries += 1; start_video(clock.now())
+                elif vclock.ready and not vclock.playing:
+                    settled = time.monotonic()
+            if want != sent or time.monotonic() - last_print > 0.5:
+                beat = max(0.0, t) * bpm / 60
+                where = f"{int(max(0, t) // 60)}:{max(0, t) % 60:05.2f}  bar {int(beat // 4) + 1}.{int(beat % 4) + 1}" if pos >= 0 else f"{-pos:6.1f}s before the number"
+                print(f"\r  {'PLAY' if clock.playing else 'STOP'}  {where}  {want[0]:<20} {'FOG' if want[1] else '   '}"
+                      + (f"  picture {drift * 1000:+5.0f} ms (lead {lead:.2f}s)" if drift is not None else " " * 34), end="", flush=True)
+                last_print = time.monotonic()
+            sent = want
+            time.sleep(0.01)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        clock.done = True
+        stop_video()
+        call("PUT", "/api/params", {"fog": 0.0})
+        call("POST", "/api/look", {"look": "dark", "track": track, "fade": 0})
         print("\nout: lights dark, fog off")
 
 
