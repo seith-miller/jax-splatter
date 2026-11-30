@@ -61,6 +61,19 @@ def call(method, path, body):
         return None
 
 
+class Report:
+    """Tell the console where the number is, so the pre-visualization's screen plays the same frame.
+    The console counts on by itself between reports: one on every start, stop or jump, and one a second."""
+    def __init__(self, fps=30):
+        self.fps, self.last, self.at = fps, None, 0.0
+
+    def __call__(self, t, playing, force=False):
+        now = time.monotonic()
+        if force or playing != self.last or now - self.at > 1.0:
+            call("PUT", "/api/transport", {"track_id": 1, "frame": int(max(0.0, t) * self.fps), "fps": self.fps, "playing": bool(playing)})
+            self.last, self.at = playing, now
+
+
 class Clock:
     """Where we are in the number. Fed by ffplay's status line, or free-running with --no-video."""
     def __init__(self, start):
@@ -281,7 +294,7 @@ def main():
         clock.playing = clock.ready = False             # nothing fires until the player reports in
         threading.Thread(target=watch, args=(proc, clock), daemon=True).start()
 
-    sent, began, last_print = (None, None), time.monotonic(), 0.0
+    sent, began, last_print, report = (None, None), time.monotonic(), 0.0, Report()
     try:
         while not clock.done and (proc is None or proc.poll() is None):
             if not clock.ready:
@@ -290,6 +303,7 @@ def main():
             if t >= float(doc["duration"]) or (a.seconds and time.monotonic() - began > a.seconds):
                 break
             want = state_at(t)                          # computed from the position, so a seek or a pause just works
+            report(clock.now(), clock.playing)
             if want[0] != sent[0]:
                 call("POST", "/api/look", {"look": want[0], "track": track, "fade": 0})
             if want[1] != sent[1]:
@@ -303,6 +317,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        report(0.0, False, force=True)
         call("PUT", "/api/params", {"fog": 0.0})
         call("POST", "/api/look", {"look": "dark", "track": track, "fade": 0})
         if proc and proc.poll() is None:
@@ -323,6 +338,7 @@ def follow(a, doc, track, state_at, video):
     seek_cost, locked_at, last_poll = 0.15, 0.0, 0.0     # mpv: how long an exact seek takes; learned as it goes
     lead, started, settled, tries, seen_jump = VIDEO_LEAD, 0.0, 0.0, 0, 0
     sent, began, last_print, said, shown = (None, None), time.monotonic(), 0.0, None, None
+    report, told_jump = Report(), 0
 
     def stop_video():
         nonlocal proc, vclock
@@ -353,6 +369,7 @@ def follow(a, doc, track, state_at, video):
             want = state_at(t) if 0.0 <= pos < duration else ("dark", 0.0)   # parked inside the number: its look holds
             if not clock.playing:
                 want = (want[0], 0.0)                     # a parked transport holds its look, but never the fog
+            report(min(max(pos, 0.0), duration), on, force=clock.jumped != told_jump); told_jump = clock.jumped
             if want[0] != sent[0]:
                 call("POST", "/api/look", {"look": want[0], "track": track, "fade": 0})
             if want[1] != sent[1]:
@@ -419,6 +436,7 @@ def follow(a, doc, track, state_at, video):
         stop_video()
         if mpv:
             mpv.close()
+        report(0.0, False, force=True)
         call("PUT", "/api/params", {"fog": 0.0})
         call("POST", "/api/look", {"look": "dark", "track": track, "fade": 0})
         print("\nout: lights dark, fog off")
