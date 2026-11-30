@@ -142,6 +142,9 @@ First number: Ricky's Hand.
 ./run.sh --check          # is the USB-DMX cable seen? is a console already up?
 ./run.sh                  # Ricky's Hand: video fullscreen, lights following
 ./run.sh rickys_hand --from 60 --window
+./run.sh rickys_hand --follow bitwig              # Bitwig is the master: sound + live vocal effects there,
+                                                  # the picture (silent) and the lights chase its transport
+./run.sh rickys_hand --follow bitwig --bitwig-bar 97 --video <export.mp4>   # number starts at bar 97 of the set
 ```
 
 [run_number.py](run_number.py) plays the working video and sends every look
@@ -180,3 +183,15 @@ Needs `~/Code/lighting-console` (the console and the room builder) and
 Blender. The screen plays the XXXmas event loop from the promo worktree
 when it is there. Change a number in a venue, stage or looks file and run
 it again.
+
+## Following Bitwig (2026-11-30, first cut)
+
+For live vocal effects the set runs in Bitwig, so Bitwig owns the clock. `--follow bitwig` reads the
+transport from the Bitwig Bridge ten times a second.
+
+| Part | State |
+|---|---|
+| Lights | follow the transport directly; a parked transport holds its look, never the fog. Tested against a simulated transport and a stand-in console: the hook looks land on the bar. |
+| Picture | a silent `ffplay` restarted to match. It takes several seconds to lock after each play and sat about 0.13 s off in a windowless test, because ffplay cannot be steered once it is running and only seeks to keyframes. Good enough to rehearse with; NOT show-ready. |
+| Next | drive the picture with a player that can be seeked and nudged while running (mpv over its control socket), and measure it on the projector. |
+| Not tested | against Bitwig actually playing, or with real lights and a real screen. |
