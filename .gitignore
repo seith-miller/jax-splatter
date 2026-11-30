@@ -22,3 +22,4 @@ npm-debug.log*
 
 # local-only inspiration media (symlink to ~/gather/jax-splatter/inspiration)
 public/inspiration
+__pycache__/
