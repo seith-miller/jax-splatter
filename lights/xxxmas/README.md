@@ -179,6 +179,18 @@ right channels, right beats, locked to the player's position).
 WALL=/path/clip.mp4 ./previz.sh still   # a different clip on the screen
 ```
 
+**A whole number in the room.** The runner reports its position to the
+console, so the screen in `previz.sh live` plays the same frame the
+projector does. Two terminals:
+
+```bash
+WALL=/path/rickys-hand.mp4 ./previz.sh live    # the room, with the number's video on its screen
+./run.sh rickys_hand --follow bitwig           # or without --follow; add --no-video to watch only the room
+```
+
+Not yet watched end to end; a smaller export (720 × 540) keeps Blender's
+viewport quick.
+
 Needs `~/Code/lighting-console` (the console and the room builder) and
 Blender. The screen plays the XXXmas event loop from the promo worktree
 when it is there. Change a number in a venue, stage or looks file and run
