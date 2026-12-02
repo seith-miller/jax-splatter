@@ -14,6 +14,8 @@
 # A new bounce with a different lead-in moves `first_bar_at` and nothing else:
 # video/lust-for-life/matte.py works every time out from the bars.
 track: lust_for_life
+title: LUST FOR LIFE
+video_version: v3                # the working video's version, stamped on the pre-production band
 version: 0                       # nothing signed off from this yet
 duration: 290.507                # the bounce; the music ends at bar 125 (288.025 s)
 bpm: 97

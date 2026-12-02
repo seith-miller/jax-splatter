@@ -50,6 +50,13 @@ CATEGORIES = {
         "fans & feathers": ["a fan dancer", "a woman in a feathered costume", "ostrich feather fans"],
         "fighting": ["two people fighting", "a boxing match", "a sword fight"],
     },
+    "sea & swords": {
+        "ships & sailing": ["a sailing ship on the sea", "a pirate ship with sails", "sailors on a ship's deck", "a galley with oars"],
+        "sword fights": ["two men fighting with swords", "a sword duel", "a swashbuckler fencing"],
+        "knights & crusades": ["knights in armour", "crusaders on horseback with banners", "a medieval army", "a castle"],
+        "trees & forest": ["a forest of tall trees", "trees in the wind", "a dark wood"],
+        "night": ["a scene at night", "moonlight", "torches in the dark"],
+    },
     "strange": {
         "devils & monsters": ["a devil with horns", "a monster", "a vampire", "a skeleton", "a ghost"],
         "witches": ["a witch", "witches dancing around a fire", "a witches' sabbath"],
