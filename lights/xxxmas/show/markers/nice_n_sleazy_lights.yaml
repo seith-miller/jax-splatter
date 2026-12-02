@@ -2,7 +2,7 @@
 # The lighting timeline for the number: every change of look, in order.
 track: nice_n_sleazy_lights
 version: 0
-duration: 210.0
+duration: 208.509
 bpm: 103.4
 first_beat: 0.0
 
@@ -28,6 +28,6 @@ sections:
   - {name: "V3", at: 167.118, look: screen-F-sl}
   - {name: "V3 tail", at: 193.81, look: dark}
   - {name: "FO", at: 194.971, look: screen-G}
-  - {name: "FO tail", at: 208.839, look: dark}
+  - {name: "FO tail", at: 207.348, look: dark}
 
 cues: []

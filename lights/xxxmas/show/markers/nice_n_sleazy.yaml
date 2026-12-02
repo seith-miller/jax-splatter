@@ -5,16 +5,16 @@
 # 103.4 BPM, 4/4, one bar = 2.32108 s; music (drums) hits at bar 9; the riff lands on beat 1 of bar 13.
 # The CH labels are a guess from the bass alone - check them against the vocal.
 #
-# TIMES ASSUME THE BOUNCE STARTS AT BAR 1 (bar n at (n - 1) x 2.32108 s). When the bounce is in, check where bar 9
-# lands and set first_bar_at; matte.py works every time out from the bars, light_cues.py reads `at`.
+# The bounce (12-01 23:56) starts at bar 1: bar n is at (n - 1) x 2.32108 s; bars 1-8 are silent. A new bounce
+# with a different lead-in moves first_bar_at (matte.py) and every `at` (light_cues.py).
 track: nice_n_sleazy
 title: NICE 'N' SLEAZY
 video_version: v1
 version: 0                       # nothing signed off from this yet
-duration: 210.0                  # PLACEHOLDER until the bounce: the music ends at bar 90 (206.576 s)
+duration: 208.509                # the bounce (12-01 23:56, from bar 1); the music ends at bar 90 (206.576 s)
 bpm: 103.4
 first_bar: 9
-first_bar_at: 18.569            # bar 9, if the bounce starts at bar 1
+first_bar_at: 18.569             # bar 9: the 12-01 bounce starts at bar 1 (checked: beats on the grid within 12 ms)
 first_beat: 0.0                  # bar 1
 
 # Imagery (Seith, 2026-12-02): ships and sailing, night, crusades, sword fights, trees.
