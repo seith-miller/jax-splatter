@@ -19,23 +19,27 @@ duration: 290.507                # the bounce; the music ends at bar 125 (288.02
 bpm: 97
 first_bar: 9                     # the first bar with music in it
 first_bar_at: 1.015              # where that bar lands in the bounce
+first_beat: -18.779              # where bar 1 would fall: before the bounce starts (bar 9 is 8 bars after it)
 
-# No colours or looks here yet: the lights for this number are not designed.
-# The video picks its own swatch letters per KIND of section (matte.py, KIND).
+# LIGHTS (2026-12-01): `color` is the section's screen colour for the lighting rules (light_cues.py): the FIRST
+# colour of that kind's wash in matte.py (KIND pal), since the washes blend several. The up lights take its
+# complement: A -> D Slime, C -> F Electric Blue, F -> C Leeloo Orange, E -> A Splatter Pink. Verses alternate
+# sides (V1 stage left, V2 stage right). `ups: off`: the intro plays dark - only the orchestra-hit poses.
+# No hooks yet (the T-bar answers hooks): "lust for life" in the choruses could be one once the vocal is tracked.
 sections:
-  - {name: INT,   kind: intro,  bar: 9,   at: 1.015}      # orchestra hits on 1 and the & of 1; hat in at bar 15
-  - {name: RIFF,  kind: riff,   bar: 17,  at: 20.809}     # the kick carries the riff
-  - {name: V1,    kind: verse,  bar: 21,  at: 30.706}
-  - {name: PRE1,  kind: pre,    bar: 35,  at: 65.345}
-  - {name: CH1,   kind: chorus, bar: 39,  at: 75.242}
-  - {name: BD,    kind: bd,     bar: 45,  at: 90.087}     # held A, no hat
-  - {name: RIFF2, kind: riff,   bar: 53,  at: 109.881}    # the marker is RIFF again
-  - {name: V2,    kind: verse,  bar: 57,  at: 119.778}
-  - {name: PRE2,  kind: pre,    bar: 71,  at: 154.417}
-  - {name: CH2,   kind: chorus, bar: 75,  at: 164.314}
-  - {name: BD2,   kind: bd,     bar: 81,  at: 179.159}    # no hat
-  - {name: CH3,   kind: chorus, bar: 89,  at: 198.953}
-  - {name: PRE4,  kind: pre,    bar: 97,  at: 218.747}
-  - {name: CH4,   kind: chorus, bar: 101, at: 228.644}
-  - {name: HT,    kind: ht,     bar: 109, at: 248.438}    # half time, 16 bars
+  - {name: INT,   kind: intro,  bar: 9,   at: 1.015,   color: A, ups: off}      # orchestra hits on 1 and the & of 1; hat in at bar 15
+  - {name: RIFF,  kind: riff,   bar: 17,  at: 20.809,  color: C}     # the kick carries the riff
+  - {name: V1,    kind: verse,  bar: 21,  at: 30.706,  color: F}
+  - {name: PRE1,  kind: pre,    bar: 35,  at: 65.345,  color: C}
+  - {name: CH1,   kind: chorus, bar: 39,  at: 75.242,  color: A}
+  - {name: BD,    kind: bd,     bar: 45,  at: 90.087,  color: E}     # held A, no hat
+  - {name: RIFF2, kind: riff,   bar: 53,  at: 109.881, color: C}    # the marker is RIFF again
+  - {name: V2,    kind: verse,  bar: 57,  at: 119.778, color: F}
+  - {name: PRE2,  kind: pre,    bar: 71,  at: 154.417, color: C}
+  - {name: CH2,   kind: chorus, bar: 75,  at: 164.314, color: A}
+  - {name: BD2,   kind: bd,     bar: 81,  at: 179.159, color: E}    # no hat
+  - {name: CH3,   kind: chorus, bar: 89,  at: 198.953, color: A}
+  - {name: PRE4,  kind: pre,    bar: 97,  at: 218.747, color: C}
+  - {name: CH4,   kind: chorus, bar: 101, at: 228.644, color: A}
+  - {name: HT,    kind: ht,     bar: 109, at: 248.438, color: A}    # half time, 16 bars
 end: {bar: 125, at: 288.025}

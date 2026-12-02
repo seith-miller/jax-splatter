@@ -140,7 +140,8 @@ def play(name):
     m = yaml.safe_load(open(os.path.join(MARKERS, name + ".yaml")))
     picks = (yaml.safe_load(open(picks_path(name))) or {}).get("picks", {}) if os.path.exists(picks_path(name)) else {}
     code = b"".join(open(os.path.join(d, f), "rb").read() for f in ("matte.py",)) + open(os.path.join(REPO, "video", "preprod.py"), "rb").read() \
-        + open(os.path.join(MARKERS, name + ".yaml"), "rb").read()
+        + open(os.path.join(MARKERS, name + ".yaml"), "rb").read() \
+        + b"".join(open(f, "rb").read() for f in (os.path.join(MARKERS, name + "_lights.yaml"), os.path.join(MARKERS, "..", "looks.yaml")) if os.path.exists(f))
     secs = info["sections"]; end = secs[-1]["at"] + secs[-1]["dur"]
     cuts = [0] + [round(s["at"] * FPS) for s in secs] + [round(end * FPS), round(float(m["duration"]) * FPS)]
     names = ["head"] + [s["name"] for s in secs] + ["tail"]
