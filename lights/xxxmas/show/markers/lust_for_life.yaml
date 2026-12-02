@@ -27,7 +27,7 @@ first_beat: -18.779              # where bar 1 would fall: before the bounce sta
 # colour of that kind's wash in matte.py (KIND pal), since the washes blend several. The up lights take its
 # complement: A -> D Slime, C -> F Electric Blue, F -> C Leeloo Orange, E -> A Splatter Pink. Verses alternate
 # sides (V1 stage left, V2 stage right). `ups: off`: the intro plays dark - only the orchestra-hit poses.
-# No hooks yet (the T-bar answers hooks): "lust for life" in the choruses could be one once the vocal is tracked.
+# Hooks (2026-12-02): every "lust for life" - the T-bar comes on in the screen's pink for hook_len seconds.
 sections:
   - {name: INT,   kind: intro,  bar: 9,   at: 1.015,   color: A, ups: off}      # orchestra hits on 1 and the & of 1; hat in at bar 15
   - {name: RIFF,  kind: riff,   bar: 17,  at: 20.809,  color: C}     # the kick carries the riff
@@ -45,3 +45,21 @@ sections:
   - {name: CH4,   kind: chorus, bar: 101, at: 228.644, color: A}
   - {name: HT,    kind: ht,     bar: 109, at: 248.438, color: A}    # half time, 16 bars
 end: {bar: 125, at: 288.025}
+
+# Every "lust for life": where the T-bar comes on. Found 2026-12-02 by transcribing the REFERENCE vocal stem (the
+# Prodigy remix's, which sits in the bounce within 0.02 s) with word timings: the line falls every two bars in CH1,
+# CH2 and CH4. `at` is where "lust" starts (the first is held to the section's bar line, 0.1 s later).
+#   measured: false  bar 107: the stem's last line is stretched and the timing is the pattern's, not the word's.
+# None was heard in CH3 (bars 89-96) or the half time. Jax's own vocal take overrules all of this.
+hook_len: 1.2                    # seconds "lust for life" lasts (1.16 measured)
+hooks:
+  - {bar: 39,  at: 75.242,  section: CH1, measured: true}
+  - {bar: 41,  at: 80.02,   section: CH1, measured: true}
+  - {bar: 43,  at: 85.06,   section: CH1, measured: true}
+  - {bar: 75,  at: 164.36,  section: CH2, measured: true}
+  - {bar: 77,  at: 169.30,  section: CH2, measured: true}
+  - {bar: 79,  at: 174.25,  section: CH2, measured: true}
+  - {bar: 101, at: 228.644, section: CH4, measured: true}
+  - {bar: 103, at: 233.44,  section: CH4, measured: true}
+  - {bar: 105, at: 238.38,  section: CH4, measured: true}
+  - {bar: 107, at: 243.33,  section: CH4, measured: false}

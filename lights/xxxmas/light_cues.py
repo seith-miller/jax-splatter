@@ -24,7 +24,7 @@ import yaml
 
 SHOW = Path(__file__).resolve().parent / "show"
 ACCENTS = "ABCDEFG"
-HOOK_LEN = 1.08      # seconds: 1.6 beats at 90, measured off the reference vocal
+HOOK_LEN = 1.08      # seconds: 1.6 beats at 90, measured off the reference vocal (Ricky's Hand); markers `hook_len` overrides
 TAIL = 2.0           # beats of dark at the end of every section, as the picture fades
 
 
@@ -42,6 +42,7 @@ def build(track):
     looks = yaml.safe_load((SHOW / "looks.yaml").read_text())["looks"]
     palette = json.loads((SHOW / "palettes" / "jax.json").read_text())["colors"]
     beat = 60.0 / float(m["bpm"])
+    HOOK_LEN = float(m.get("hook_len", globals()["HOOK_LEN"]))   # a number can say how long its own hook lasts
     secs, out, verse = m["sections"], [], 0
     out.append({"name": "top", "at": 0.0, "look": "dark"})
     for i, s in enumerate(secs):
