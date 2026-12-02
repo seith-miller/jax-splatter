@@ -74,9 +74,12 @@ def save_picks(name, picks):
         if not s:
             continue
         f = films[s["film"]]
-        out[sec] = dict(shot=s["id"], file=f["path"].replace(os.path.expanduser("~"), "~"), start=s["start"], end=s["end"],
-                        thr=round(float(p.get("thr", s["thr"])), 3), speed=float(p.get("speed", 1.0)), mirror=bool(p.get("mirror", False)),
-                        title=f["title"])
+        out[sec] = dict(shot=s["id"], file=f["path"].replace(os.path.expanduser("~"), "~"), start=float(p.get("start", s["start"])),
+                        end=float(p.get("end", s["end"])), thr=round(float(p.get("thr", s["thr"])), 3), speed=float(p.get("speed", 1.0)),
+                        mirror=bool(p.get("mirror", False)), title=f["title"])
+        for k in ("floor", "edge", "smooth", "note"):         # extras a pick can carry (see matte.py)
+            if k in p:
+                out[sec][k] = p[k]
     os.makedirs(number_dir(name), exist_ok=True)
     head = (f"# {name}: the shot picked for each section, written by video/shot-picker (server.py). Edit there, or here.\n"
             "# file/start/end: the shot in its film (seconds); thr: the grey level that counts as white (0..1);\n"
@@ -116,6 +119,59 @@ def search(q, n=2000):
     np = CLIP["np"]; sim = CLIP["emb"] @ CLIP["text"]([q])[0]
     top = np.argsort(-sim)[:n]
     return [[CLIP["ids"][i], round(float(sim[i]), 4)] for i in top]
+
+
+PLAY = {}
+
+
+def bounce(name, d):
+    if os.path.exists(os.path.join(d, "out", "MIX.wav")):
+        return os.path.join(d, "out", "MIX.wav")
+    dp = os.path.expanduser(f"~/Documents/Bitwig Studio/Projects/JS_{name.replace('_', '-')}")
+    b = sorted((os.path.join(dp, f) for f in os.listdir(dp) if f.endswith(".wav") and " 20" in f), key=os.path.getmtime) if os.path.isdir(dp) else []
+    return b[-1] if b else None
+
+
+def play(name):
+    """The whole number with the current picks, labelled, with the song. Rendered a section at a time and cached: only a
+    section whose pick changed (or the renderer itself) is rendered again, then the parts are joined."""
+    import hashlib
+    d = number_dir(name); info = sections(name); FPS = 30
+    m = yaml.safe_load(open(os.path.join(MARKERS, name + ".yaml")))
+    picks = (yaml.safe_load(open(picks_path(name))) or {}).get("picks", {}) if os.path.exists(picks_path(name)) else {}
+    code = b"".join(open(os.path.join(d, f), "rb").read() for f in ("matte.py",)) + open(os.path.join(REPO, "video", "preprod.py"), "rb").read() \
+        + open(os.path.join(MARKERS, name + ".yaml"), "rb").read()
+    secs = info["sections"]; end = secs[-1]["at"] + secs[-1]["dur"]
+    cuts = [0] + [round(s["at"] * FPS) for s in secs] + [round(end * FPS), round(float(m["duration"]) * FPS)]
+    names = ["head"] + [s["name"] for s in secs] + ["tail"]
+    cache = os.path.join(d, "out", ".play"); os.makedirs(cache, exist_ok=True)
+    parts, todo = [], []
+    for n, f0, f1 in zip(names, cuts[:-1], cuts[1:]):
+        if f1 <= f0:
+            continue
+        key = hashlib.md5(code + json.dumps([n, f0, f1, picks.get(n)], sort_keys=True).encode()).hexdigest()[:12]
+        path = os.path.join(cache, f"{n}-{key}.mp4"); parts.append(path)
+        if not os.path.exists(path):
+            todo.append((n, f0, f1, path))
+    PLAY[name] = dict(done=0, total=len(todo), section="")
+    for n, f0, f1, path in todo:
+        PLAY[name]["section"] = n
+        p = subprocess.run(["uv", "run", "--quiet", "--with", "numpy", "--with", "pyyaml", "--with", "pillow", "python", "matte.py", "--labels",
+                            "--note", "PICKS", "--frames", f"{f0}:{f1}", "--out", path], cwd=d, capture_output=True, text=True)
+        if p.returncode:
+            PLAY.pop(name, None); raise RuntimeError(p.stderr[-1500:])
+        PLAY[name]["done"] += 1
+    lst = os.path.join(cache, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
+    out = os.path.join(d, "out", "play.mp4"); cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst]
+    audio = bounce(name, d)
+    if audio:
+        cmd += ["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"]
+    subprocess.run(cmd + ["-c:v", "copy", "-movflags", "+faststart", out], check=True)
+    for f in os.listdir(cache):                                   # drop parts no longer used
+        if f.endswith(".mp4") and os.path.join(cache, f) not in parts:
+            os.remove(os.path.join(cache, f))
+    PLAY.pop(name, None)
+    return out, len(todo)
 
 
 def render(name, section):
@@ -178,7 +234,9 @@ class H(BaseHTTPRequestHandler):
             if m := re.match(r"/preview/(.+)$", path):
                 matte = q.get("matte", ["0"])[0] == "1"; thr = float(q.get("thr", ["0.5"])[0])
                 return self.file(preview(m[1], matte, thr), "video/mp4")
-            if m := re.match(r"/render/(\w+)/(pick-\w+\.mp4)$", path):
+            if m := re.match(r"/api/play-status/(\w+)$", path):
+                return self.send(200, PLAY.get(m[1], {}))
+            if m := re.match(r"/render/(\w+)/((?:pick-\w+|play)\.mp4)$", path):
                 return self.file(os.path.join(number_dir(m[1]), "out", m[2]), "video/mp4")
             return self.send(404, {"error": "not found"})
         except Exception as e:
@@ -191,6 +249,9 @@ class H(BaseHTTPRequestHandler):
             if m := re.match(r"/api/picks/(\w+)$", path):
                 with LOCK:
                     return self.send(200, {"saved": save_picks(m[1], body.get("picks", {})), "file": picks_path(m[1])})
+            if m := re.match(r"/api/play/(\w+)$", path):
+                out, n = play(m[1])
+                return self.send(200, {"url": f"/render/{m[1]}/play.mp4?t={int(os.path.getmtime(out))}", "rendered": n})
             if m := re.match(r"/api/render/(\w+)$", path):
                 out = render(m[1], body["section"])
                 return self.send(200, {"url": f"/render/{m[1]}/{os.path.basename(out)}?t={int(os.path.getmtime(out))}"})

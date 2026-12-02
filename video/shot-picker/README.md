@@ -12,7 +12,10 @@ That indexes any newly downloaded films and opens the picker at http://localhost
 2. Click a section on the left, then click a shot on the right. The next section without a shot is selected for you.
 3. Under a picked section: **white** sets how bright a part has to be to count as white in the matte, **speed** slows
    or speeds the shot, **mirror** flips it, and **render** renders just that section with the song and plays it.
-4. **SAVE** writes `video/<number>/picks.yaml`. `./build.sh` in the number's folder then renders the whole number with
+4. **▶ PLAY THE NUMBER** (top left) saves, renders the whole song with your picks and the section labels, and plays
+   it. The first time takes about a minute; after that only the sections you changed are rendered again (a few
+   seconds each). Click a section to jump the video to it; the section playing is highlighted.
+5. **SAVE** writes `video/<number>/picks.yaml`. `./build.sh` in the number's folder then renders the whole number with
    the picks. A section with no pick keeps the shot set in the renderer.
 
 A shot shorter than its section plays forward, then back, to fill it; the section card says so when it would repeat

@@ -88,8 +88,9 @@ SHOTS = {
     "HT":    dict(src="annabelle", at=154.4, speed=0.42),
 }
 # picks.yaml, written by the shot picker (video/shot-picker), overrides SHOTS section by section: each pick is one
-# shot from the shot library, played from its start; a shot shorter than its section plays forward and back to fill
-# it. PICK_SMOOTH: frames averaged either side, as for Sandow, because old prints flicker (see SRC).
+# span of film (a shot from the shot library, or any start/end), played from its start; one shorter than its section
+# plays forward and back to fill it. A pick may also set floor, edge and smooth, as SRC and SHOTS do.
+# PICK_SMOOTH: frames averaged either side by default, as for Sandow, because old prints flicker (see SRC).
 PICK_SMOOTH = 1
 HIT_HOLD, TAIL = 0.75, 2.0                            # INT: beats a pose holds at full; the number's last bars fade (bars)
 TEAR = 0.5                                            # beats a tear lasts
@@ -111,8 +112,11 @@ def load():
     if os.path.exists(picks):
         for name, p in ((yaml.safe_load(open(picks)) or {}).get("picks") or {}).items():
             f = os.path.expanduser(p["file"]); key = "pick-" + hashlib.md5(f"{f}|{p['start']}|{p['end']}".encode()).hexdigest()[:10]
-            SRC[key] = dict(file=f, span=(float(p["start"]), float(p["end"])), thr=float(p["thr"]), edge=0.0, smooth=PICK_SMOOTH)
+            SRC[key] = dict(file=f, span=(float(p["start"]), float(p["end"])), thr=float(p["thr"]), edge=float(p.get("edge", 0.0)),
+                            smooth=int(p.get("smooth", PICK_SMOOTH)))
             SHOTS[name] = dict(src=key, at=float(p["start"]), speed=float(p.get("speed", 1.0)), mirror=bool(p.get("mirror")), loop=True)
+            if "floor" in p:
+                SHOTS[name]["floor"] = float(p["floor"])
     return M
 
 
@@ -263,6 +267,7 @@ if __name__ == "__main__":
     ap.add_argument("--labels", action="store_true", help="the pre-production copy: section names, bars and the PREPRODUCTION band")
     ap.add_argument("--note", default="", help="what the audio is, for the band (e.g. 'BOUNCE 11-22')")
     ap.add_argument("--stills", action="store_true", help="one PNG per section (and one mid-tear), instead of video")
+    ap.add_argument("--frames", help="F0:F1 - render exactly frames F0 up to F1 (at 30 fps), no audio: the picker's Play renders this way, a section at a time")
     a = ap.parse_args()
     a.out = os.path.abspath(a.out)                    # ffmpeg's concat list resolves paths against the list file, so keep them absolute
     m = load(); os.makedirs(os.path.dirname(a.out), exist_ok=True)
@@ -277,6 +282,8 @@ if __name__ == "__main__":
         Image.fromarray(frame(ch["at"] + m["bar"] * 0.95)).save(os.path.join(os.path.dirname(a.out), "still-tear.png"))
         sys.exit(0)
     f0 = int(a.start * FPS); f1 = int((a.start + a.seconds if a.seconds else m["dur"]) * FPS)
+    if a.frames:
+        f0, f1 = (int(x) for x in a.frames.split(":")); a.audio = None
     n = max(1, os.cpu_count() - 2); step = -(-(f1 - f0) // n)
     tmp = os.path.join(os.path.dirname(a.out), ".parts"); os.makedirs(tmp, exist_ok=True)
     jobs = [(f0 + k * step, min(f1, f0 + (k + 1) * step), os.path.join(tmp, f"{k:03d}.mp4"), a.labels, a.note) for k in range(n) if f0 + k * step < f1]

@@ -58,6 +58,12 @@ main{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
 .card .tc{position:absolute;top:5px;right:5px;background:#000a;color:var(--muted);font-size:10px;padding:1px 4px;border-radius:3px}
 #more{grid-column:1/-1;height:40px}
 .hint{color:var(--dim);font-size:11.5px;padding:2px 4px 8px}
+#player{position:sticky;top:-8px;z-index:2;background:var(--bg);padding:8px 0;margin:-8px 0 0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+#player .bar{display:flex;gap:8px;align-items:center}
+#player .bar span{color:var(--muted);font-size:12px}
+#player video{width:100%;aspect-ratio:4/3;background:#000;border-radius:5px}
+.sec.now{background:#1d2130}
+.sec.now h3::after{content:"playing";font-size:10px;color:var(--ok);margin-left:auto;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -69,7 +75,12 @@ main{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
   <button id="save" class="primary" disabled>SAVE</button>
 </header>
 <main>
-  <section id="secs" aria-label="Sections"></section>
+  <section id="secs" aria-label="Sections">
+    <div id="player">
+      <div class="bar"><button id="play" class="primary">▶ PLAY THE NUMBER</button><span id="pstat">renders the whole song with your picks</span></div>
+    </div>
+    <div id="seclist" style="display:flex;flex-direction:column;gap:6px"></div>
+  </section>
   <section id="lib" aria-label="Shot library">
     <div id="tools">
       <select id="bundle" aria-label="Bundle"></select>
@@ -115,14 +126,15 @@ async function paint(cv, shot, thr, matte, mirror){
 
 /* ---------- sections ---------- */
 function renderSecs(){
-  const box = $("secs"); box.replaceChildren();
+  const box = $("seclist"); box.replaceChildren();
   const hint = document.createElement("div"); hint.className = "hint";
   hint.textContent = "Click a section, then click a shot on the right. A shot shorter than its section plays forward and back to fill it.";
   box.appendChild(hint);
   for (const s of NUM.sections){
     const p = picks[s.name], shot = p && byId[p.shot];
-    const el = document.createElement("div"); el.className = "sec" + (active === s.name ? " active" : ""); el.tabIndex = 0;
-    el.onclick = e => { if (e.target.closest(".ctl,video")) return; active = s.name; renderSecs(); };
+    const el = document.createElement("div"); el.className = "sec" + (active === s.name ? " active" : "") + (nowSec === s.name ? " now" : ""); el.tabIndex = 0;
+    el.dataset.sec = s.name;
+    el.onclick = e => { if (e.target.closest(".ctl,video")) return; active = s.name; seek(s.at); renderSecs(); };
     el.onkeydown = e => { if (e.key === "Enter" && e.target === el){ active = s.name; renderSecs(); } };
     let pic;
     if (shot){ pic = document.createElement("canvas"); paint(pic, shot, p.thr, true, p.mirror); }
@@ -135,8 +147,9 @@ function renderSecs(){
     if (shot){
       const film = LIB.films[shot.film];
       const f = document.createElement("div"); f.className = "film"; f.title = film.title;
-      const loops = s.dur / (shot.dur / (p.speed || 1));
-      f.textContent = `${film.title} · ${shot.dur.toFixed(1)} s shot`;
+      const loops = s.dur / (((p.end ?? shot.end) - (p.start ?? shot.start)) / (p.speed || 1));
+      const len = (p.end ?? shot.end) - (p.start ?? shot.start);
+      f.textContent = `${film.title} · ${len.toFixed(1)} s` + (p.start != null ? ` from ${mmss(p.start)}` : " shot");
       info.appendChild(f);
       if (loops > 2.2){ const w = document.createElement("div"); w.className = "film warn"; w.textContent = `plays forward and back ${loops.toFixed(1)}×: a longer shot or a slower speed fills it better`; info.appendChild(w); }
       const ctl = document.createElement("div"); ctl.className = "ctl";
@@ -271,6 +284,29 @@ function more(n){
 }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); more(240); } }), {root: $("grid"), rootMargin: "600px"});
 
+/* ---------- play the whole number ---------- */
+let nowSec = null;
+function seek(t){ const v = $("player").querySelector("video"); if (v){ v.currentTime = t; } }
+$("play").onclick = async () => {
+  if (dirty && !(await save())) return;
+  const b = $("play"); b.disabled = true; $("pstat").textContent = "rendering…";
+  const poll = setInterval(async () => {
+    const st = await fetch(`/api/play-status/${NUM.name}`).then(r => r.json()).catch(() => ({}));
+    if (st.total) $("pstat").textContent = `rendering ${st.section} (${st.done + 1} of ${st.total} changed parts)…`;
+  }, 1000);
+  try {
+    const r = await fetch(`/api/play/${NUM.name}`, {method: "POST"}).then(r => r.json());
+    if (r.error) throw new Error(r.error);
+    let v = $("player").querySelector("video"); const at = v ? v.currentTime : 0;
+    if (!v){ v = document.createElement("video"); v.controls = true; $("player").appendChild(v);
+      v.ontimeupdate = () => { const t = v.currentTime; let cur = null; for (const s of NUM.sections) if (t >= s.at) cur = s.name;
+        if (cur !== nowSec){ nowSec = cur; document.querySelectorAll(".sec").forEach(e => e.classList.toggle("now", e.dataset.sec === cur)); } }; }
+    v.src = r.url; v.currentTime = at; v.play();
+    $("pstat").textContent = r.rendered ? `rendered ${r.rendered} part${r.rendered > 1 ? "s" : ""}; click a section to jump to it` : "nothing changed; click a section to jump to it";
+  } catch (e){ $("pstat").textContent = "Play failed: " + e.message.slice(-160); }
+  clearInterval(poll); b.disabled = false; b.textContent = "▶ PLAY AGAIN";
+};
+
 /* ---------- load / save ---------- */
 async function save(){
   setStatus("Saving…");
@@ -282,7 +318,7 @@ async function loadNumber(name){
   if (dirty && !confirm("Discard unsaved picks?")) { $("number").value = NUM.name; return; }
   NUM = await fetch(`/api/number/${name}`).then(r => r.json());
   picks = {};
-  for (const [k, p] of Object.entries(NUM.picks || {})) if (byId[p.shot]) picks[k] = {shot: p.shot, thr: p.thr, speed: p.speed, mirror: p.mirror};
+  for (const [k, p] of Object.entries(NUM.picks || {})) if (byId[p.shot]){ const {file, title, ...keep} = p; picks[k] = keep; }
   active = NUM.sections.find(s => !picks[s.name])?.name ?? NUM.sections[0].name;
   dirty = false; $("save").disabled = true; setStatus("");
   renderSecs(); renderGrid();
