@@ -90,4 +90,7 @@ if __name__ == "__main__":
            + "".join(f"  - {{name: \"{x['name']}\", at: {x['at']}, look: {x['look']}}}\n" for x in out) + "\ncues:" + ("\n" + "".join(f"  - {{name: {c['name']}, at: {c['at']}, dur: {c['dur']}}}\n" for c in m.get("cues") or []) if m.get("cues") else " []\n"))
     path = SHOW / "markers" / f"{track}_lights.yaml"
     path.write_text(doc)
+    pal = SHOW / "palettes" / f"{track}_lights.json"      # the console only accepts a track that has a palette
+    if not pal.exists():
+        pal.write_text((SHOW / "palettes" / "jax.json").read_text())
     print(f"wrote {path} ({len(out)} changes)")
