@@ -9,6 +9,7 @@
 #   lights/xxxmas/show/markers/lust_for_life.yaml
 #       sections      - the bar each section starts on
 #       first_bar_at  - where bar 9 lands in the audio file (change it when a new bounce has a different lead-in)
+#   video/lust-for-life/picks.yaml  - the shot for each section, written by the shot picker (../shot-picker/pick.sh)
 #   video/lust-for-life/matte.py    (top of the file)
 #       SHOTS  - which film plays in each section, from where, how fast, mirrored or not
 #       KIND   - how each kind of section looks: square size, colours, how the swirl turns, how often it tears

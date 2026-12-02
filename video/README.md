@@ -11,3 +11,5 @@ pipeline. What belongs here is direction and act-level material.
   packages and cues.
 - [lust-for-life/](lust-for-life/) — Lust for Life's screen video: old film as a
   matte over bit-crushed swirling colour. `./build.sh` rebuilds it.
+- [shot-picker/](shot-picker/) — pick one shot of old film per section of a
+  number, on a local page. `./pick.sh` opens it.

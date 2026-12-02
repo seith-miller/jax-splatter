@@ -19,7 +19,7 @@ Colours: JAX-A001 only. Every cell of the fill is one swatch colour exactly; the
 edge and the fades at the very top and tail.
 Film: public-domain Edison films of the 1890s, kept outside the repo - see SOURCES.md.
 """
-import argparse, json, os, subprocess, sys
+import argparse, hashlib, json, os, subprocess, sys
 from multiprocessing import Pool
 import numpy as np
 import yaml
@@ -29,6 +29,7 @@ SHOW = os.path.join(HERE, "..", "..", "lights", "xxxmas", "show")
 MEDIA = os.path.expanduser("~/Movies/jax-splatter/lust-for-life")
 W, H, FPS = 1440, 1080, 30
 CW, CH, CFPS = 480, 360, 24                           # the film is kept small and grey in a cache; the matte is cut from that
+CROP43 = "crop='min(iw,ih*4/3)':'min(ih,iw*3/4)'"     # the centre 4:3 of a wider film (and no pillarbox bars)
 NIGHT = np.array([5, 6, 10], np.float32) / 255
 sys.path.insert(0, os.path.join(HERE, ".."))
 import preprod  # noqa: E402  (the standard pre-production overlay, ../preprod.py)
@@ -86,6 +87,10 @@ SHOTS = {
     "CH4":   dict(src="annabelle", at=83.2, speed=1.0, thr=0.50, floor=0.80, mirror=True),
     "HT":    dict(src="annabelle", at=154.4, speed=0.42),
 }
+# picks.yaml, written by the shot picker (video/shot-picker), overrides SHOTS section by section: each pick is one
+# shot from the shot library, played from its start; a shot shorter than its section plays forward and back to fill
+# it. PICK_SMOOTH: frames averaged either side, as for Sandow, because old prints flicker (see SRC).
+PICK_SMOOTH = 1
 HIT_HOLD, TAIL = 0.75, 2.0                            # INT: beats a pose holds at full; the number's last bars fade (bars)
 TEAR = 0.5                                            # beats a tear lasts
 LABELS, NOTE = False, ""
@@ -102,18 +107,24 @@ def load():
     bar = 240.0 / float(m["bpm"]); at = lambda b: float(m["first_bar_at"]) + (b - int(m["first_bar"])) * bar
     M.update(bpm=float(m["bpm"]), bar=bar, dur=float(m["duration"]), end=at(m["end"]["bar"]), bar0=at(1),
              sections=[dict(s, at=at(s["bar"])) for s in m["sections"]])
+    picks = os.path.join(HERE, "picks.yaml")
+    if os.path.exists(picks):
+        for name, p in ((yaml.safe_load(open(picks)) or {}).get("picks") or {}).items():
+            f = os.path.expanduser(p["file"]); key = "pick-" + hashlib.md5(f"{f}|{p['start']}|{p['end']}".encode()).hexdigest()[:10]
+            SRC[key] = dict(file=f, span=(float(p["start"]), float(p["end"])), thr=float(p["thr"]), edge=0.0, smooth=PICK_SMOOTH)
+            SHOTS[name] = dict(src=key, at=float(p["start"]), speed=float(p.get("speed", 1.0)), mirror=bool(p.get("mirror")), loop=True)
     return M
 
 
 def film(name):
     """A source as a memory-mapped stack of small grey frames. Built once, into out/.cache."""
     if name not in FILM:
-        s = SRC[name]; t0, t1 = s["span"]; n = int((t1 - t0) * CFPS)
+        s = SRC[name]; t0, t1 = s["span"]; n = max(1, int((t1 - t0) * CFPS))
         path = os.path.join(HERE, "out", ".cache", f"{name}-{t0}-{t1}-{CW}x{CH}-{CFPS}.gray")
         if not os.path.exists(path) or os.path.getsize(path) < n * CW * CH:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", os.path.join(MEDIA, s["file"]),
-                            "-vf", f"fps={CFPS},scale={CW}:{CH},format=gray", "-frames:v", str(n), "-f", "rawvideo", path + ".part"], check=True)
+                            "-vf", f"fps={CFPS},{CROP43},scale={CW}:{CH},format=gray", "-frames:v", str(n), "-f", "rawvideo", path + ".part"], check=True)
             os.replace(path + ".part", path)
         y, x = np.mgrid[0:CH, 0:CW].astype(np.float32)
         side = np.clip((np.abs(x - CW / 2) / (CW / 2) - 0.6) / 0.3, 0, 1)
@@ -125,7 +136,10 @@ def matte(shot, t_in):
     """The film at `t_in` seconds into the shot, cut to black and white at full size: 0 Night, 1 fill."""
     from PIL import Image
     s = SRC[shot["src"]]; frames, edge = film(shot["src"])
-    src_t = shot["at"] + t_in * shot.get("speed", 1.0)
+    u = t_in * shot.get("speed", 1.0)
+    if shot.get("loop"):                              # a picked shot: forward, then back, then forward... to fill the section
+        span = max(1.0 / CFPS, s["span"][1] - s["span"][0] - 1.0 / CFPS); u %= 2 * span; u = u if u < span else 2 * span - u
+    src_t = shot["at"] + u
     i = int(np.clip((src_t - s["span"][0]) * CFPS, 0, len(frames) - 1)); n = s.get("smooth", 0)
     g = frames[max(0, i - n):i + n + 1].mean(axis=0, dtype=np.float32) * edge   # averaged over 2n+1 frames: see SRC
     if shot.get("mirror"):
@@ -209,7 +223,12 @@ def frame(t):
             mt = matte(dict(shot, at=shot["stills"][i], speed=0.0), 0.0)
             level = 1.0 if b < HIT_HOLD else max(0.0, 1 - (b - HIT_HOLD) / (3.5 - HIT_HOLD))
         else:
-            mt = matte(shot, into)
+            if cur["kind"] == "intro":                 # a picked shot in the intro: a new pose on each bar's hit, like the stills
+                i = int(into / bar); b = (into - i * bar) / beat
+                mt = matte(shot, i * bar)
+                level = 1.0 if b < HIT_HOLD else max(0.0, 1 - (b - HIT_HOLD) / (3.5 - HIT_HOLD))
+            else:
+                mt = matte(shot, into)
         if tear_at(t, cur, nxt_at):
             mt = tear(mt, t, max(k["cell"], 30))
         if k.get("invert"):

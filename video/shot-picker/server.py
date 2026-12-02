@@ -1,0 +1,187 @@
+"""The shot picker: a local page for choosing one shot per section of a number.
+
+    python3 server.py                    then open http://localhost:8642
+    python3 server.py --port 8650
+
+Left: the number's sections (from its markers file), each with the shot picked for it. Right: every shot in the
+library (shotlib.py), filterable, with the matte previewed live. Click a section, click a shot. SAVE writes
+video/<number>/picks.yaml, which the number's renderer reads. RENDER renders one section with the picks and plays it.
+
+Standard library only (and PyYAML, for the markers files). Nothing leaves the machine.
+"""
+import argparse, json, os, re, subprocess, sys, threading
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs, unquote
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+MARKERS = os.path.join(REPO, "lights", "xxxmas", "show", "markers")
+LIB = os.path.expanduser("~/Movies/shot-library")
+PREV = os.path.join(LIB, "previews")
+CROP43 = "crop='min(iw,ih*4/3)':'min(ih,iw*3/4)'"
+LOCK = threading.Lock()
+
+try:
+    import yaml
+except ImportError:
+    sys.exit("needs PyYAML: run it as  uv run --with pyyaml python server.py")
+
+
+def number_dir(name):
+    return os.path.join(REPO, "video", name.replace("_", "-"))
+
+
+def numbers():
+    out = []
+    for f in sorted(os.listdir(MARKERS)):
+        if f.endswith(".yaml") and not f.endswith("_lights.yaml"):
+            n = f[:-5]; out.append(dict(name=n, renders=os.path.exists(os.path.join(number_dir(n), "matte.py"))))
+    return out
+
+
+def sections(name):
+    m = yaml.safe_load(open(os.path.join(MARKERS, name + ".yaml")))
+    bar = 240.0 / float(m["bpm"])
+    if "first_bar_at" in m:
+        at = lambda s: float(m["first_bar_at"]) + (s["bar"] - int(m["first_bar"])) * bar
+        end = at(m["end"]) if "end" in m else float(m["duration"])
+    else:
+        at = lambda s: float(s["at"]); end = float(m["duration"])
+    secs = [dict(name=s["name"], kind=s.get("kind", ""), bar=s.get("bar"), at=round(at(s), 3)) for s in m["sections"]]
+    for i, s in enumerate(secs):
+        nxt = secs[i + 1]["at"] if i + 1 < len(secs) else end
+        s["dur"] = round(nxt - s["at"], 3); s["bars"] = round(s["dur"] / bar, 2)
+    return dict(name=name, bpm=m["bpm"], sections=secs)
+
+
+def picks_path(name):
+    return os.path.join(number_dir(name), "picks.yaml")
+
+
+def load_picks(name):
+    p = picks_path(name)
+    return (yaml.safe_load(open(p)) or {}).get("picks", {}) if os.path.exists(p) else {}
+
+
+def save_picks(name, picks):
+    lib = json.load(open(os.path.join(LIB, "index.json")))
+    films = lib["films"]; shots = {s["id"]: s for s in lib["shots"]}
+    out = {}
+    for sec, p in picks.items():
+        s = shots.get(p.get("shot"))
+        if not s:
+            continue
+        f = films[s["film"]]
+        out[sec] = dict(shot=s["id"], file=f["path"].replace(os.path.expanduser("~"), "~"), start=s["start"], end=s["end"],
+                        thr=round(float(p.get("thr", s["thr"])), 3), speed=float(p.get("speed", 1.0)), mirror=bool(p.get("mirror", False)),
+                        title=f["title"])
+    os.makedirs(number_dir(name), exist_ok=True)
+    head = (f"# {name}: the shot picked for each section, written by video/shot-picker (server.py). Edit there, or here.\n"
+            "# file/start/end: the shot in its film (seconds); thr: the grey level that counts as white (0..1);\n"
+            "# speed: playback speed (a shot shorter than its section plays forward and back to fill it); mirror: flipped.\n")
+    with open(picks_path(name), "w") as fh:
+        fh.write(head); yaml.safe_dump({"picks": out}, fh, sort_keys=False, allow_unicode=True, width=200)
+    return out
+
+
+def preview(shot_id, matte, thr):
+    """A short clip of the shot, 320 x 240: as filmed, or cut to black and white at `thr`. Cached."""
+    lib = json.load(open(os.path.join(LIB, "index.json")))
+    s = next(x for x in lib["shots"] if x["id"] == shot_id); f = lib["films"][s["film"]]
+    key = shot_id.replace("/", "__") + (f"-m{int(thr * 255)}" if matte else "") + ".mp4"
+    out = os.path.join(PREV, key)
+    if not os.path.exists(out):
+        os.makedirs(PREV, exist_ok=True)
+        vf = f"{CROP43},scale=320:240"
+        if matte:
+            vf += f",format=gray,lut=y='if(gt(val\\,{int(thr * 255)})\\,255\\,0)'"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(s["start"]), "-t", str(min(s["dur"], 8.0)), "-i", f["path"],
+                        "-an", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", out + ".part.mp4"], check=True)
+        os.replace(out + ".part.mp4", out)
+    return out
+
+
+def render(name, section):
+    sec = next(s for s in sections(name)["sections"] if s["name"] == section)
+    d = number_dir(name); out = os.path.join(d, "out", f"pick-{section}.mp4")
+    audio = None
+    bounces = sorted((os.path.join(dp, f) for dp in [os.path.expanduser(f"~/Documents/Bitwig Studio/Projects/JS_{name.replace('_', '-')}")]
+                      if os.path.isdir(dp) for f in os.listdir(dp) if f.endswith(".wav") and " 20" in f), key=os.path.getmtime)
+    if os.path.exists(os.path.join(d, "out", "MIX.wav")):
+        audio = os.path.join(d, "out", "MIX.wav")
+    elif bounces:
+        audio = bounces[-1]
+    cmd = ["uv", "run", "--quiet", "--with", "numpy", "--with", "pyyaml", "--with", "pillow", "python", "matte.py", "--labels",
+           "--start", str(max(0.0, sec["at"] - 1.0)), "--seconds", str(sec["dur"] + 2.0), "--out", out]
+    if audio:
+        cmd += ["--audio", audio, "--note", "PICKS"]
+    p = subprocess.run(cmd, cwd=d, capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError(p.stderr[-1500:])
+    return out
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def send(self, code, body, ctype="application/json"):
+        b = body if isinstance(body, bytes) else json.dumps(body).encode()
+        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b)))
+        self.send_header("Cache-Control", "no-store" if ctype == "application/json" else "max-age=3600"); self.end_headers(); self.wfile.write(b)
+
+    def file(self, path, ctype):
+        if not os.path.isfile(path):
+            return self.send(404, {"error": "not found"})
+        size = os.path.getsize(path); rng = self.headers.get("Range")
+        with open(path, "rb") as fh:
+            if rng and (m := re.match(r"bytes=(\d*)-(\d*)", rng)):
+                a = int(m[1] or 0); z = int(m[2]) if m[2] else size - 1; fh.seek(a); b = fh.read(z - a + 1)
+                self.send_response(206); self.send_header("Content-Range", f"bytes {a}-{z}/{size}")
+            else:
+                b = fh.read(); self.send_response(200)
+            self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b)))
+            self.send_header("Accept-Ranges", "bytes"); self.end_headers(); self.wfile.write(b)
+
+    def do_GET(self):
+        u = urlparse(self.path); q = parse_qs(u.query); path = unquote(u.path)
+        try:
+            if path == "/":
+                return self.file(os.path.join(HERE, "index.html"), "text/html; charset=utf-8")
+            if path == "/api/numbers":
+                return self.send(200, numbers())
+            if path == "/api/library":
+                return self.file(os.path.join(LIB, "index.json"), "application/json")
+            if m := re.match(r"/api/number/(\w+)$", path):
+                return self.send(200, dict(sections(m[1]), picks=load_picks(m[1])))
+            if m := re.match(r"/thumb/(.+\.jpg)$", path):
+                return self.file(os.path.join(LIB, "thumbs", m[1]), "image/jpeg")
+            if m := re.match(r"/preview/(.+)$", path):
+                matte = q.get("matte", ["0"])[0] == "1"; thr = float(q.get("thr", ["0.5"])[0])
+                return self.file(preview(m[1], matte, thr), "video/mp4")
+            if m := re.match(r"/render/(\w+)/(pick-\w+\.mp4)$", path):
+                return self.file(os.path.join(number_dir(m[1]), "out", m[2]), "video/mp4")
+            return self.send(404, {"error": "not found"})
+        except Exception as e:
+            return self.send(500, {"error": str(e)})
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        try:
+            if m := re.match(r"/api/picks/(\w+)$", path):
+                with LOCK:
+                    return self.send(200, {"saved": save_picks(m[1], body.get("picks", {})), "file": picks_path(m[1])})
+            if m := re.match(r"/api/render/(\w+)$", path):
+                out = render(m[1], body["section"])
+                return self.send(200, {"url": f"/render/{m[1]}/{os.path.basename(out)}?t={int(os.path.getmtime(out))}"})
+            return self.send(404, {"error": "not found"})
+        except Exception as e:
+            return self.send(500, {"error": str(e)})
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8642); a = ap.parse_args()
+    print(f"shot picker: http://localhost:{a.port}", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", a.port), H).serve_forever()
