@@ -106,7 +106,10 @@ SHOTS = {
 PICK_SMOOTH = 1
 HIT_HOLD, TAIL = 0.75, 2.0                            # INT: beats a pose holds at full; the number's last bars fade (bars)
 TEAR = 0.5                                            # beats a tear lasts
-LABELS, NOTE = False, ""
+LABELS, NOTE, QUALITY = False, "", "show"
+# How the video is encoded. The grain changes every frame and barely compresses, so the show file is large; the
+# picker's preview is smaller and quicker to load. (v3 at CRF 18 came to 3.3 GB for the number.)
+ENCODE = {"show": dict(size=None, crf=20, preset="medium"), "preview": dict(size="960:720", crf=30, preset="veryfast")}
 M, LAB, FILM = {}, {}, {}
 
 
@@ -301,11 +304,12 @@ def frame(t):
 
 
 def segment(job):
-    global LABELS, NOTE
-    i0, i1, path, LABELS, NOTE = job
-    load()
+    global LABELS, NOTE, QUALITY
+    i0, i1, path, LABELS, NOTE, QUALITY = job
+    load(); e = ENCODE[QUALITY]
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
+                          "-i", "-"] + (["-vf", f"scale={e['size']}:flags=area"] if e["size"] else []) +
+                         ["-c:v", "libx264", "-crf", str(e["crf"]), "-preset", e["preset"], "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     for i in range(i0, i1):
         p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); p.wait()
@@ -319,11 +323,12 @@ if __name__ == "__main__":
     ap.add_argument("--labels", action="store_true", help="the pre-production copy: section names, bars and the PREPRODUCTION band")
     ap.add_argument("--note", default="", help="what the audio is, for the band (e.g. 'BOUNCE 11-22')")
     ap.add_argument("--stills", action="store_true", help="one PNG per section (and one mid-tear), instead of video")
+    ap.add_argument("--preview", action="store_true", help="encode small (960 x 720) and quick: the picker's renders")
     ap.add_argument("--frames", help="F0:F1 - render exactly frames F0 up to F1 (at 30 fps), no audio: the picker's Play renders this way, a section at a time")
     a = ap.parse_args()
     a.out = os.path.abspath(a.out)                    # ffmpeg's concat list resolves paths against the list file, so keep them absolute
     m = load(); os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    LABELS, NOTE = a.labels, a.note
+    LABELS, NOTE, QUALITY = a.labels, a.note, ("preview" if a.preview else "show")
     for name in SRC:                                  # build the film cache before the workers start
         film(name)
     if a.stills:
@@ -338,7 +343,7 @@ if __name__ == "__main__":
         f0, f1 = (int(x) for x in a.frames.split(":")); a.audio = None
     n = max(1, os.cpu_count() - 2); step = -(-(f1 - f0) // n)
     tmp = os.path.join(os.path.dirname(a.out), ".parts"); os.makedirs(tmp, exist_ok=True)
-    jobs = [(f0 + k * step, min(f1, f0 + (k + 1) * step), os.path.join(tmp, f"{k:03d}.mp4"), a.labels, a.note) for k in range(n) if f0 + k * step < f1]
+    jobs = [(f0 + k * step, min(f1, f0 + (k + 1) * step), os.path.join(tmp, f"{k:03d}.mp4"), a.labels, a.note, QUALITY) for k in range(n) if f0 + k * step < f1]
     with Pool(len(jobs)) as p:
         parts = p.map(segment, jobs)
     lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))

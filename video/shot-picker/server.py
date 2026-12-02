@@ -157,7 +157,7 @@ def play(name):
     for n, f0, f1, path in todo:
         PLAY[name]["section"] = n
         p = subprocess.run(["uv", "run", "--quiet", "--with", "numpy", "--with", "pyyaml", "--with", "pillow", "python", "matte.py", "--labels",
-                            "--note", "PICKS", "--frames", f"{f0}:{f1}", "--out", path], cwd=d, capture_output=True, text=True)
+                            "--note", "PICKS", "--preview", "--frames", f"{f0}:{f1}", "--out", path], cwd=d, capture_output=True, text=True)
         if p.returncode:
             PLAY.pop(name, None); raise RuntimeError(p.stderr[-1500:])
         PLAY[name]["done"] += 1
@@ -184,7 +184,7 @@ def render(name, section):
         audio = os.path.join(d, "out", "MIX.wav")
     elif bounces:
         audio = bounces[-1]
-    cmd = ["uv", "run", "--quiet", "--with", "numpy", "--with", "pyyaml", "--with", "pillow", "python", "matte.py", "--labels",
+    cmd = ["uv", "run", "--quiet", "--with", "numpy", "--with", "pyyaml", "--with", "pillow", "python", "matte.py", "--labels", "--preview",
            "--start", str(max(0.0, sec["at"] - 1.0)), "--seconds", str(sec["dur"] + 2.0), "--out", out]
     if audio:
         cmd += ["--audio", audio, "--note", "PICKS"]
@@ -206,15 +206,24 @@ class H(BaseHTTPRequestHandler):
     def file(self, path, ctype):
         if not os.path.isfile(path):
             return self.send(404, {"error": "not found"})
-        size = os.path.getsize(path); rng = self.headers.get("Range")
+        size = os.path.getsize(path); rng = self.headers.get("Range"); CHUNK = 8 << 20
         with open(path, "rb") as fh:
             if rng and (m := re.match(r"bytes=(\d*)-(\d*)", rng)):
-                a = int(m[1] or 0); z = int(m[2]) if m[2] else size - 1; fh.seek(a); b = fh.read(z - a + 1)
+                a = int(m[1] or 0); z = min(int(m[2]) if m[2] else size - 1, a + CHUNK - 1, size - 1)   # at most 8 MB a request
                 self.send_response(206); self.send_header("Content-Range", f"bytes {a}-{z}/{size}")
             else:
-                b = fh.read(); self.send_response(200)
-            self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b)))
-            self.send_header("Accept-Ranges", "bytes"); self.end_headers(); self.wfile.write(b)
+                a, z = 0, size - 1; self.send_response(200)
+            self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(z - a + 1))
+            self.send_header("Accept-Ranges", "bytes"); self.end_headers()
+            fh.seek(a); left = z - a + 1
+            try:
+                while left > 0:                          # streamed, never the whole file in memory
+                    b = fh.read(min(1 << 20, left))
+                    if not b:
+                        break
+                    self.wfile.write(b); left -= len(b)
+            except (BrokenPipeError, ConnectionResetError):
+                pass                                     # the browser stopped reading (seeked, or moved on): normal
 
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query); path = unquote(u.path)
@@ -239,6 +248,8 @@ class H(BaseHTTPRequestHandler):
             if m := re.match(r"/render/(\w+)/((?:pick-\w+|play)\.mp4)$", path):
                 return self.file(os.path.join(number_dir(m[1]), "out", m[2]), "video/mp4")
             return self.send(404, {"error": "not found"})
+        except (BrokenPipeError, ConnectionResetError):
+            pass
         except Exception as e:
             return self.send(500, {"error": str(e)})
 

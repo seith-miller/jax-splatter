@@ -301,8 +301,9 @@ $("play").onclick = async () => {
     if (!v){ v = document.createElement("video"); v.controls = true; $("player").appendChild(v);
       v.ontimeupdate = () => { const t = v.currentTime; let cur = null; for (const s of NUM.sections) if (t >= s.at) cur = s.name;
         if (cur !== nowSec){ nowSec = cur; document.querySelectorAll(".sec").forEach(e => e.classList.toggle("now", e.dataset.sec === cur)); } }; }
-    v.src = r.url; v.currentTime = at; v.play();
+    v.src = r.url; v.currentTime = at;
     $("pstat").textContent = r.rendered ? `rendered ${r.rendered} part${r.rendered > 1 ? "s" : ""}; click a section to jump to it` : "nothing changed; click a section to jump to it";
+    v.play().catch(() => { $("pstat").textContent = "ready: press ▶ on the player (the browser would not start it by itself)"; });
   } catch (e){ $("pstat").textContent = "Play failed: " + e.message.slice(-160); }
   clearInterval(poll); b.disabled = false; b.textContent = "▶ PLAY AGAIN";
 };
