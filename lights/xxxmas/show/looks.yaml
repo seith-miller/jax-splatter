@@ -83,6 +83,7 @@ looks:
   #        screen F Electric Blue -> C Leeloo Orange
   #        screen A Splatter Pink -> D Slime
   #        screen D Slime         -> A Splatter Pink
+  #        screen E Slime Ink     -> A Splatter Pink   (Lust for Life's breakdowns, 2026-12-01)
   #   2. the T-bar pair is OUT, except on a `-hook` look, where it comes on in
   #      the screen's own colour.
   # `-sl` / `-sr`: only the stage left / stage right up light.
@@ -90,6 +91,7 @@ looks:
   screen-G:            {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-C:            {upSL: {color: F, level: 0.6, motion: hold}, upSR: {color: F, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-D:            {upSL: {color: A, level: 0.6, motion: hold}, upSR: {color: A, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-E:            {upSL: {color: A, level: 0.6, motion: hold}, upSR: {color: A, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-A:            {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-A-hook:       {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
   screen-A-sl:         {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}

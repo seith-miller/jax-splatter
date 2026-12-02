@@ -1,0 +1,36 @@
+# Nice 'n' Sleazy (Jax Splatter; cover of The Stranglers, 1977).
+# The ONLY source of this number's structure for video and lights.
+#
+# Sections are record-producer-hq sessions/nice-n-sleazy/analysis.md, "Grid v2 - Seith's downbeat" (2026-11-29):
+# 103.4 BPM, 4/4, one bar = 2.32108 s; music (drums) hits at bar 9; the riff lands on beat 1 of bar 13.
+# The CH labels are a guess from the bass alone - check them against the vocal.
+#
+# The bounce (12-01 23:56) starts at bar 1: bar n is at (n - 1) x 2.32108 s; bars 1-8 are silent. A new bounce
+# with a different lead-in moves first_bar_at (matte.py) and every `at` (light_cues.py).
+track: nice_n_sleazy
+title: NICE 'N' SLEAZY
+video_version: v1
+version: 0                       # nothing signed off from this yet
+duration: 208.509                # the bounce (12-01 23:56, from bar 1); the music ends at bar 90 (206.576 s)
+bpm: 103.4
+first_bar: 9
+first_bar_at: 18.569             # bar 9: the 12-01 bounce starts at bar 1 (checked: beats on the grid within 12 ms)
+first_beat: 0.0                  # bar 1
+
+# Imagery (Seith, 2026-12-02): ships and sailing, night, crusades, sword fights, trees.
+# `pal`: the section's wash colours (matte.py), night blues and Blood Red for the crusades, Slime Ink for the trees.
+# `color`: its screen colour for the lighting rules (light_cues.py) - the first colour of its wash.
+# `ups: off`: the fill-in plays dark, picture only.
+sections:
+  - {name: FI,    kind: intro,  bar:  9, at:   18.569, pal: GF,   color: G, ups: off}   # drums and guitar, no bass
+  - {name: RIFF,  kind: riff,   bar: 13, at:   27.853, pal: CBG,  color: C}   # riff x4
+  - {name: BRK,   kind: brk,    bar: 17, at:   37.137, pal: AB,   color: A}   # stop-time
+  - {name: V1,    kind: verse,  bar: 21, at:   46.422, pal: FGE,  color: F}   # B groove, walk-down, turnaround
+  - {name: RIFF2, kind: riff,   bar: 35, at:   78.917, pal: CBG,  color: C}
+  - {name: CH1,   kind: chorus, bar: 39, at:   88.201, pal: EDF,  color: E}   # A pedal, chromatic climbs (CH is a guess from the bass)
+  - {name: V2,    kind: verse,  bar: 50, at:  113.733, pal: FGE,  color: F}   # B groove x8
+  - {name: RIFF3, kind: riff,   bar: 58, at:  132.302, pal: CBG,  color: C}
+  - {name: CH2,   kind: chorus, bar: 62, at:  141.586, pal: EDF,  color: E}
+  - {name: V3,    kind: verse,  bar: 73, at:  167.118, pal: FGE,  color: F}   # as V1, 12 bars
+  - {name: FO,    kind: outro,  bar: 85, at:  194.971, pal: GF,   color: G}   # groove fading
+end: {bar: 90, at: 206.576}

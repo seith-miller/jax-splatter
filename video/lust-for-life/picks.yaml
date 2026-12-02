@@ -1,0 +1,180 @@
+# lust_for_life: the shot picked for each section, written by video/shot-picker (server.py). Edit there, or here.
+# file/start/end: the shot in its film (seconds); thr: the grey level that counts as white (0..1);
+# speed: playback speed (a shot shorter than its section plays forward and back to fill it); mirror: flipped.
+picks:
+  INT:
+    shot: sandow-1894/0000
+    file: ~/Movies/jax-splatter/lust-for-life/source/sandow/sandow-1894.mp4
+    start: 6.6
+    end: 44.2
+    thr: 0.55
+    speed: 1.0
+    mirror: false
+    title: sandow-1894.mp4
+    edge: 0.35
+    smooth: 2
+    note: v2 cut
+  RIFF:
+    shot: sandow-1894/0002
+    file: ~/Movies/jax-splatter/lust-for-life/source/sandow/sandow-1894.mp4
+    start: 18.6
+    end: 44.2
+    thr: 0.55
+    speed: 1.0
+    mirror: false
+    title: sandow-1894.mp4
+    edge: 0.35
+    smooth: 2
+    note: v2 cut
+  V1:
+    shot: sandow-1894/0000
+    file: ~/Movies/jax-splatter/lust-for-life/source/sandow/sandow-1894.mp4
+    start: 5.6
+    end: 44.2
+    thr: 0.55
+    speed: 1.0
+    mirror: false
+    title: sandow-1894.mp4
+    edge: 0.35
+    smooth: 2
+    note: v2 cut
+  PRE1:
+    shot: annabelle-dances-1894-1897/0001
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 40.2
+    end: 58.0
+    thr: 0.3
+    speed: 1.0
+    mirror: false
+    title: annabelle-dances-1894-1897.mp4
+    floor: 0.86
+    smooth: 0
+    note: v2 cut
+  CH1:
+    shot: annabelle-dances-1894-1897/0028
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 154.4
+    end: 171.4
+    thr: 0.45
+    speed: 1.0
+    mirror: false
+    title: annabelle-dances-1894-1897.mp4
+    smooth: 0
+    note: v2 cut
+  BD:
+    shot: sandow-1894/0003
+    file: ~/Movies/jax-splatter/lust-for-life/source/sandow/sandow-1894.mp4
+    start: 20.0
+    end: 44.2
+    thr: 0.55
+    speed: 0.5
+    mirror: true
+    title: sandow-1894.mp4
+    edge: 0.35
+    smooth: 2
+    note: v2 cut
+  RIFF2:
+    shot: sandow-1894/0004
+    file: ~/Movies/jax-splatter/lust-for-life/source/sandow/sandow-1894.mp4
+    start: 30.0
+    end: 44.2
+    thr: 0.55
+    speed: 1.0
+    mirror: true
+    title: sandow-1894.mp4
+    edge: 0.35
+    smooth: 2
+    note: v2 cut
+  V2:
+    shot: sandow-1894/0000
+    file: ~/Movies/jax-splatter/lust-for-life/source/sandow/sandow-1894.mp4
+    start: 5.6
+    end: 44.2
+    thr: 0.55
+    speed: 1.0
+    mirror: true
+    title: sandow-1894.mp4
+    edge: 0.35
+    smooth: 2
+    note: v2 cut
+  PRE2:
+    shot: annabelle-dances-1894-1897/0009
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 71.5
+    end: 83.0
+    thr: 0.35
+    speed: 1.0
+    mirror: false
+    title: annabelle-dances-1894-1897.mp4
+    floor: 0.84
+    smooth: 0
+    note: v2 cut
+  CH2:
+    shot: annabelle-dances-1894-1897/0011
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 83.2
+    end: 104.0
+    thr: 0.5
+    speed: 1.0
+    mirror: false
+    title: annabelle-dances-1894-1897.mp4
+    floor: 0.8
+    smooth: 0
+    note: v2 cut
+  BD2:
+    shot: annabelle-dances-1894-1897/0029
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 158.0
+    end: 171.4
+    thr: 0.45
+    speed: 0.42
+    mirror: false
+    title: annabelle-dances-1894-1897.mp4
+    smooth: 0
+    note: v2 cut
+  CH3:
+    shot: annabelle-dances-1894-1897/0028
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 154.4
+    end: 171.4
+    thr: 0.45
+    speed: 0.85
+    mirror: true
+    title: annabelle-dances-1894-1897.mp4
+    smooth: 0
+    note: v2 cut
+  PRE4:
+    shot: annabelle-dances-1894-1897/0003
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 47.5
+    end: 58.0
+    thr: 0.3
+    speed: 1.0
+    mirror: true
+    title: annabelle-dances-1894-1897.mp4
+    floor: 0.86
+    smooth: 0
+    note: v2 cut
+  CH4:
+    shot: annabelle-dances-1894-1897/0011
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 83.2
+    end: 104.0
+    thr: 0.5
+    speed: 1.0
+    mirror: true
+    title: annabelle-dances-1894-1897.mp4
+    floor: 0.8
+    smooth: 0
+    note: v2 cut
+  HT:
+    shot: annabelle-dances-1894-1897/0028
+    file: ~/Movies/jax-splatter/lust-for-life/source/annabelle/annabelle-dances-1894-1897.mp4
+    start: 154.4
+    end: 171.4
+    thr: 0.45
+    speed: 0.42
+    mirror: false
+    title: annabelle-dances-1894-1897.mp4
+    smooth: 0
+    note: v2 cut

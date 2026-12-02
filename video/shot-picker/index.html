@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shot picker</title>
+<style>
+/* Two panes: the number's sections on the left (what needs a shot), the shot library on the right (what to pick from). */
+:root{--bg:#0b0c10;--panel:#14161c;--line:#262a33;--ink:#ecebe8;--muted:#8b909c;--dim:#5b606b;--accent:#ea3e86;--ok:#4fd17a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+header h1{font-size:15px;margin:0;font-weight:600}
+header .grow{flex:1}
+#status{color:var(--muted)}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+button{cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:disabled{background:var(--line);border-color:var(--line);color:var(--dim)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+main{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
+#secs{border-right:1px solid var(--line);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.sec{border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:8px;display:grid;grid-template-columns:96px 1fr;gap:8px;cursor:pointer}
+.sec.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sec canvas,.sec .empty{width:96px;height:72px;border-radius:4px;background:#000;display:block}
+.sec .empty{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px;border:1px dashed var(--line)}
+.sec h3{margin:0;font-size:13px;display:flex;gap:6px;align-items:baseline}
+.sec h3 small{color:var(--muted);font-weight:400}
+.sec .film{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.ctl input[type=range]{width:90px;padding:0}
+.ctl select,.ctl button{padding:2px 6px;font-size:11.5px}
+.sec video{grid-column:1/-1;width:100%;border-radius:4px;background:#000}
+.warn{color:#f0a92b}
+#lib{display:flex;flex-direction:column;min-height:0}
+#tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+#tools label{color:var(--muted);display:flex;gap:4px;align-items:center}
+#count{color:var(--muted);margin-left:auto}
+#cats{display:flex;flex-direction:column;gap:5px;padding:8px 12px;border-bottom:1px solid var(--line)}
+#cats .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#cats .g{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;width:74px}
+.chip{border-radius:999px;padding:2px 9px;font-size:12px;background:transparent;color:var(--muted)}
+.chip b{font-weight:400;color:var(--dim);margin-left:4px;font-size:11px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed=true] b{color:#fff}
+#describe{width:260px}
+.card .cats{padding:0 7px 6px;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid{flex:1;min-height:0;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));grid-auto-rows:max-content;gap:10px;align-content:start}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--muted)}
+.card.picked{border-color:var(--ok)}
+.card canvas,.card video{width:100%;aspect-ratio:4/3;display:block;background:#000}
+.card video{position:absolute;inset:0 0 auto 0}
+.card .meta{padding:5px 7px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.card .meta span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .badge{position:absolute;top:5px;left:5px;background:var(--ok);color:#000;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:3px}
+.card .tc{position:absolute;top:5px;right:5px;background:#000a;color:var(--muted);font-size:10px;padding:1px 4px;border-radius:3px}
+#more{grid-column:1/-1;height:40px}
+.hint{color:var(--dim);font-size:11.5px;padding:2px 4px 8px}
+#player{position:sticky;top:-8px;z-index:2;background:var(--bg);padding:8px 0;margin:-8px 0 0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+#player .bar{display:flex;gap:8px;align-items:center}
+#player .bar span{color:var(--muted);font-size:12px}
+#player video{width:100%;aspect-ratio:4/3;background:#000;border-radius:5px}
+.sec.now{background:#1d2130}
+.sec.now h3::after{content:"playing";font-size:10px;color:var(--ok);margin-left:auto;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <h1>Shot picker</h1>
+  <select id="number" aria-label="Number"></select>
+  <span class="grow"></span>
+  <span id="status" role="status"></span>
+  <button id="save" class="primary" disabled>SAVE</button>
+</header>
+<main>
+  <section id="secs" aria-label="Sections">
+    <div id="player">
+      <div class="bar"><button id="play" class="primary">▶ PLAY THE NUMBER</button><span id="pstat">renders the whole song with your picks</span></div>
+    </div>
+    <div id="seclist" style="display:flex;flex-direction:column;gap:6px"></div>
+  </section>
+  <section id="lib" aria-label="Shot library">
+    <div id="tools">
+      <select id="bundle" aria-label="Bundle"></select>
+      <select id="film" aria-label="Film"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="score">best matte first</option>
+        <option value="dur">longest first</option>
+        <option value="film">film order</option>
+      </select>
+      <label>min <input id="minlen" type="number" min="0" step="0.5" value="2" style="width:56px"> s</label>
+      <label><input id="matte" type="checkbox"> matte view</label>
+      <label><input id="notitles" type="checkbox" checked> hide title cards</label>
+      <input id="describe" type="search" placeholder="describe a shot, e.g. woman with a fan" aria-label="Describe a shot">
+      <span id="count"></span>
+    </div>
+    <div id="cats" aria-label="Categories"></div>
+    <div id="grid"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let LIB = null, NUM = null, picks = {}, active = null, dirty = false, list = [], shown = 0, byId = {};
+let chosen = new Set(), found = null;              // categories switched on; free-text search results {id: score}
+const imgs = {};
+
+function setStatus(t){ $("status").textContent = t; }
+let autoTimer = null;
+function markDirty(){                              /* every change is saved by itself a moment later */
+  dirty = true; $("save").disabled = false; setStatus("Saving…");
+  clearTimeout(autoTimer); autoTimer = setTimeout(() => save(), 800);
+}
+const mmss = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+
+function loadImg(src){
+  if (!imgs[src]) imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  return imgs[src];
+}
+async function paint(cv, shot, thr, matte, mirror){
+  const im = await loadImg("/thumb/" + shot.thumb); if (!im) return;
+  const c = cv.getContext("2d"); cv.width = im.width; cv.height = im.height;
+  c.save(); if (mirror){ c.translate(cv.width, 0); c.scale(-1, 1); } c.drawImage(im, 0, 0); c.restore();
+  if (!matte) return;
+  const d = c.getImageData(0, 0, cv.width, cv.height), p = d.data, t = thr * 255;
+  for (let i = 0; i < p.length; i += 4){ const v = (0.299*p[i] + 0.587*p[i+1] + 0.114*p[i+2]) > t ? 255 : 0; p[i] = p[i+1] = p[i+2] = v; }
+  c.putImageData(d, 0, 0);
+}
+
+/* ---------- sections ---------- */
+function renderSecs(){
+  const box = $("seclist"); box.replaceChildren();
+  const hint = document.createElement("div"); hint.className = "hint";
+  hint.textContent = "Click a section, then click a shot on the right. A shot shorter than its section plays forward and back to fill it.";
+  box.appendChild(hint);
+  for (const s of NUM.sections){
+    const p = picks[s.name], shot = p && byId[p.shot];
+    const el = document.createElement("div"); el.className = "sec" + (active === s.name ? " active" : "") + (nowSec === s.name ? " now" : ""); el.tabIndex = 0;
+    el.dataset.sec = s.name;
+    el.onclick = e => { if (e.target.closest(".ctl,video")) return; active = s.name; seek(s.at); renderSecs(); };
+    el.onkeydown = e => { if (e.key === "Enter" && e.target === el){ active = s.name; renderSecs(); } };
+    let pic;
+    if (shot){ pic = document.createElement("canvas"); paint(pic, shot, p.thr, true, p.mirror); }
+    else { pic = document.createElement("div"); pic.className = "empty"; pic.textContent = "no shot"; }
+    el.appendChild(pic);
+    const info = document.createElement("div");
+    const h = document.createElement("h3"); h.textContent = s.name;
+    const sm = document.createElement("small"); sm.textContent = `bar ${s.bar ?? "?"} · ${mmss(s.at)} · ${s.dur.toFixed(1)} s (${s.bars} bars)`; h.appendChild(sm);
+    info.appendChild(h);
+    if (shot){
+      const film = LIB.films[shot.film];
+      const f = document.createElement("div"); f.className = "film"; f.title = film.title;
+      const loops = s.dur / (((p.end ?? shot.end) - (p.start ?? shot.start)) / (p.speed || 1));
+      const len = (p.end ?? shot.end) - (p.start ?? shot.start);
+      f.textContent = `${film.title} · ${len.toFixed(1)} s` + (p.start != null ? ` from ${mmss(p.start)}` : " shot");
+      info.appendChild(f);
+      if (loops > 2.2){ const w = document.createElement("div"); w.className = "film warn"; w.textContent = `plays forward and back ${loops.toFixed(1)}×: a longer shot or a slower speed fills it better`; info.appendChild(w); }
+      const ctl = document.createElement("div"); ctl.className = "ctl";
+      const thr = document.createElement("input"); thr.type = "range"; thr.min = 0.05; thr.max = 0.95; thr.step = 0.01; thr.value = p.thr; thr.title = "white level";
+      thr.oninput = () => { p.thr = +thr.value; paint(pic, shot, p.thr, true, p.mirror); markDirty(); };
+      const tl = document.createElement("span"); tl.textContent = "white";
+      const sp = document.createElement("select"); sp.title = "speed";
+      for (const v of [0.25, 0.33, 0.5, 0.67, 0.75, 1, 1.25, 1.5]){ const o = document.createElement("option"); o.value = v; o.textContent = v + "×"; if (v == (p.speed || 1)) o.selected = true; sp.appendChild(o); }
+      sp.onchange = () => { p.speed = +sp.value; markDirty(); renderSecs(); };
+      const mi = document.createElement("label"); const mc = document.createElement("input"); mc.type = "checkbox"; mc.checked = !!p.mirror;
+      mc.onchange = () => { p.mirror = mc.checked; paint(pic, shot, p.thr, true, p.mirror); markDirty(); }; mi.append(mc, " mirror");
+      const rn = document.createElement("button"); rn.textContent = "render";
+      rn.onclick = () => renderSection(s.name, el, rn);
+      const cl = document.createElement("button"); cl.textContent = "clear";
+      cl.onclick = () => { delete picks[s.name]; markDirty(); renderSecs(); renderGrid(true); };
+      ctl.append(tl, thr, sp, mi, rn, cl); info.appendChild(ctl);
+    }
+    el.appendChild(info);
+    box.appendChild(el);
+  }
+}
+
+async function renderSection(name, el, btn){
+  if (dirty && !(await save())) return;
+  btn.disabled = true; btn.textContent = "rendering…";
+  try {
+    const r = await fetch(`/api/render/${NUM.name}`, {method:"POST", body: JSON.stringify({section: name})}).then(r => r.json());
+    if (r.error) throw new Error(r.error);
+    el.querySelector("video")?.remove();
+    const v = document.createElement("video"); v.src = r.url; v.controls = true; v.autoplay = true; el.appendChild(v);
+  } catch (e){ setStatus("Render failed: " + e.message.slice(-160)); }
+  btn.disabled = false; btn.textContent = "render";
+}
+
+/* ---------- library ---------- */
+function fillFilters(){
+  const b = $("bundle"), cur = b.value; b.replaceChildren(new Option("all bundles", ""));
+  [...new Set(Object.values(LIB.films).map(f => f.bundle))].sort().forEach(x => b.appendChild(new Option(x, x)));
+  b.value = cur; fillFilms();
+}
+function fillFilms(){
+  const f = $("film"), cur = f.value, bun = $("bundle").value; f.replaceChildren(new Option("all films", ""));
+  Object.entries(LIB.films).filter(([, v]) => !bun || v.bundle === bun).sort((a, b) => a[1].title.localeCompare(b[1].title))
+    .forEach(([k, v]) => f.appendChild(new Option(`${v.title.slice(0, 60)} (${v.shots ?? 0})`, k)));
+  f.value = [...f.options].some(o => o.value === cur) ? cur : "";
+}
+/* categories: a shot's score in each is 0..1 (tags.py); with several switched on, a shot needs all of them */
+const CAT_MIN = 0.2;
+function catScore(s){ let v = 1; for (const c of chosen) v = Math.min(v, (s.cat || {})[c] || 0); return v; }
+function renderCats(){
+  const box = $("cats"); box.replaceChildren();
+  if (!LIB.categories){ box.textContent = "No categories yet: run tags.py (pick.sh does)."; return; }
+  for (const [g, cats] of Object.entries(LIB.categories)){
+    const row = document.createElement("div"); row.className = "row";
+    const lab = document.createElement("span"); lab.className = "g"; lab.textContent = g; row.appendChild(lab);
+    for (const c of cats){
+      const b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", chosen.has(c));
+      b.textContent = c; const n = document.createElement("b"); n.textContent = (LIB.counts || {})[c] ?? ""; b.appendChild(n);
+      b.onclick = () => { chosen.has(c) ? chosen.delete(c) : chosen.add(c); renderCats(); renderGrid(); };
+      row.appendChild(b);
+    }
+    box.appendChild(row);
+  }
+  if (chosen.size){ const x = document.createElement("button"); x.className = "chip"; x.textContent = "clear categories";
+    x.onclick = () => { chosen.clear(); renderCats(); renderGrid(); }; box.lastChild.appendChild(x); }
+}
+let searchTimer = null;
+$("describe").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    const q = $("describe").value.trim();
+    if (!q){ found = null; renderGrid(); return; }
+    setStatus("Searching… (the first search loads CLIP, about 15 s)");
+    const r = await fetch("/api/search?q=" + encodeURIComponent(q)).then(r => r.json());
+    if (r.error){ setStatus("Search failed: " + r.error); return; }
+    found = Object.fromEntries(r); setStatus(dirty ? "Unsaved changes" : ""); renderGrid();
+  }, 500);
+});
+function filtered(){
+  const bun = $("bundle").value, film = $("film").value, min = +$("minlen").value || 0, nt = $("notitles").checked;
+  let l = LIB.shots.filter(s => (!film || s.film === film) && (!bun || LIB.films[s.film].bundle === bun) && s.dur >= min && !(nt && s.title)
+    && (!found || s.id in found) && (!chosen.size || catScore(s) >= CAT_MIN));
+  const k = $("sort").value;
+  if (found) l.sort((a, b) => found[b.id] - found[a.id]);
+  else if (chosen.size) l.sort((a, b) => catScore(b) - catScore(a));
+  else if (k === "score") l.sort((a, b) => b.score - a.score);
+  else if (k === "dur") l.sort((a, b) => b.dur - a.dur);
+  else l.sort((a, b) => a.film.localeCompare(b.film) || a.start - b.start);
+  return l;
+}
+function card(s){
+  const el = document.createElement("div"); el.className = "card"; el.tabIndex = 0;
+  const used = Object.entries(picks).filter(([, p]) => p.shot === s.id).map(([k]) => k);
+  if (used.length){ el.classList.add("picked"); const b = document.createElement("div"); b.className = "badge"; b.textContent = used.join(" "); el.appendChild(b); }
+  const cv = document.createElement("canvas"); el.appendChild(cv);
+  const tc = document.createElement("div"); tc.className = "tc"; tc.textContent = s.dur.toFixed(1) + " s"; el.appendChild(tc);
+  const film = LIB.films[s.film];
+  const m = document.createElement("div"); m.className = "meta";
+  const a = document.createElement("span"); a.textContent = film.title; a.title = `${film.title}\n${mmss(s.start)}–${mmss(s.end)} · matte ${s.score}`;
+  const z = document.createElement("span"); z.textContent = mmss(s.start);
+  m.append(a, z); el.appendChild(m);
+  const top = Object.entries(s.cat || {}).filter(([, v]) => v >= 0.35).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([c]) => c);
+  if (top.length){ const ct = document.createElement("div"); ct.className = "cats"; ct.textContent = top.join(" · "); el.appendChild(ct); }
+  paint(cv, s, s.thr, $("matte").checked);
+  let v = null, timer = null;
+  el.onmouseenter = () => { timer = setTimeout(() => {
+    v = document.createElement("video"); v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.src = `/preview/${s.id}?matte=${$("matte").checked ? 1 : 0}&thr=${s.thr}`; el.appendChild(v); }, 250); };
+  el.onmouseleave = () => { clearTimeout(timer); v?.remove(); v = null; };
+  const pick = () => {
+    if (!active){ setStatus("Click a section on the left first"); return; }
+    picks[active] = {shot: s.id, thr: s.thr, speed: 1, mirror: false};
+    markDirty();
+    const i = NUM.sections.findIndex(x => x.name === active), nxt = NUM.sections.slice(i + 1).find(x => !picks[x.name]);
+    if (nxt) active = nxt.name;
+    renderSecs(); renderGrid(true);
+  };
+  el.onclick = pick; el.onkeydown = e => { if (e.key === "Enter") pick(); };
+  return el;
+}
+function renderGrid(keep){
+  const g = $("grid"), top = g.scrollTop;
+  list = filtered(); shown = 0; g.replaceChildren();
+  $("count").textContent = `${list.length} shots`;
+  more(keep ? Math.max(240, Math.ceil(top / 160) * 8 + 240) : 240);
+  if (keep) g.scrollTop = top;
+}
+function more(n){
+  const g = $("grid"); g.querySelector("#more")?.remove();
+  list.slice(shown, shown + n).forEach(s => g.appendChild(card(s))); shown = Math.min(list.length, shown + n);
+  if (shown < list.length){ const m = document.createElement("div"); m.id = "more"; g.appendChild(m); io.observe(m); }
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); more(240); } }), {root: $("grid"), rootMargin: "600px"});
+
+/* ---------- play the whole number ---------- */
+let nowSec = null;
+function seek(t){ const v = $("player").querySelector("video"); if (v){ v.currentTime = t; } }
+$("play").onclick = async () => {
+  if (dirty && !(await save())) return;
+  const b = $("play"); b.disabled = true; $("pstat").textContent = "rendering…";
+  const poll = setInterval(async () => {
+    const st = await fetch(`/api/play-status/${NUM.name}`).then(r => r.json()).catch(() => ({}));
+    if (st.total) $("pstat").textContent = `rendering ${st.section} (${st.done + 1} of ${st.total} changed parts)…`;
+  }, 1000);
+  try {
+    const r = await fetch(`/api/play/${NUM.name}`, {method: "POST"}).then(r => r.json());
+    if (r.error) throw new Error(r.error);
+    let v = $("player").querySelector("video"); const at = v ? v.currentTime : 0;
+    if (!v){ v = document.createElement("video"); v.controls = true; $("player").appendChild(v);
+      v.ontimeupdate = () => { const t = v.currentTime; let cur = null; for (const s of NUM.sections) if (t >= s.at) cur = s.name;
+        if (cur !== nowSec){ nowSec = cur; document.querySelectorAll(".sec").forEach(e => e.classList.toggle("now", e.dataset.sec === cur)); } }; }
+    v.src = r.url; v.currentTime = at;
+    $("pstat").textContent = r.rendered ? `rendered ${r.rendered} part${r.rendered > 1 ? "s" : ""}; click a section to jump to it` : "nothing changed; click a section to jump to it";
+    v.play().catch(() => { $("pstat").textContent = "ready: press ▶ on the player (the browser would not start it by itself)"; });
+  } catch (e){ $("pstat").textContent = "Play failed: " + e.message.slice(-160); }
+  clearInterval(poll); b.disabled = false; b.textContent = "▶ PLAY AGAIN";
+};
+
+/* ---------- load / save ---------- */
+async function save(){
+  setStatus("Saving…");
+  const r = await fetch(`/api/picks/${NUM.name}`, {method: "POST", body: JSON.stringify({picks})}).then(r => r.json());
+  if (r.error){ setStatus("Save failed: " + r.error); return false; }
+  dirty = false; $("save").disabled = true; setStatus("Saved"); return true;
+}
+async function loadNumber(name){
+  if (dirty && !confirm("Discard unsaved picks?")) { $("number").value = NUM.name; return; }
+  NUM = await fetch(`/api/number/${name}`).then(r => r.json());
+  picks = {};
+  for (const [k, p] of Object.entries(NUM.picks || {})) if (byId[p.shot]){ const {file, title, ...keep} = p; picks[k] = keep; }
+  active = NUM.sections.find(s => !picks[s.name])?.name ?? NUM.sections[0].name;
+  dirty = false; $("save").disabled = true; setStatus("");
+  renderSecs(); renderGrid();
+}
+async function init(){
+  LIB = await fetch("/api/library").then(r => r.json());
+  LIB.shots.forEach(s => byId[s.id] = s);
+  fillFilters(); renderCats();
+  const nums = await fetch("/api/numbers").then(r => r.json());
+  nums.forEach(n => $("number").appendChild(new Option(n.name.replace(/_/g, " ") + (n.renders ? "" : " (no renderer yet)"), n.name)));
+  const start = nums.find(n => n.renders) || nums[0]; $("number").value = start.name;
+  await loadNumber(start.name);
+}
+$("number").onchange = e => loadNumber(e.target.value);
+$("save").onclick = save;
+$("bundle").onchange = () => { fillFilms(); renderGrid(); };
+["film", "sort", "minlen", "notitles"].forEach(id => $(id).addEventListener("input", () => renderGrid()));
+$("matte").onchange = () => renderGrid(true);
+window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
+init();
+</script>
+</body>
+</html>
