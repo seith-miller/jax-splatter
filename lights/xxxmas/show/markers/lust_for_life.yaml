@@ -1,0 +1,41 @@
+# Lust for Life (Jax Splatter; cover of Iggy Pop 1977, after The Prodigy remix 2017).
+# The ONLY source of this number's structure for video and lights.
+#
+# Sections are the cue markers in the Bitwig project (JS_lust-for-life.bwproject),
+# as record-producer-hq's chart v2 has them (2026-11-22). 97 BPM, 4/4: one bar =
+# 2.4742 s. The marker PRE4 is kept under its Bitwig name (it is due a rename
+# to PRE3 there).
+#
+# TIMES ARE BOUNCE TIMES, not project times. The bounce the video is cut to
+# ("JS_lust-for-life 2026-11-22 2317.wav", 4:50.5) does not start at bar 1: its
+# first hit, bar 9, lands 1.015 s in (measured 2026-12-01: first sample above
+# the noise at 1.015 s, and the bar grid fitted to the whole file agrees, as do
+# the quiet bars at BD, BD2 and HT). So bar n is at 1.015 + (n - 9) x 2.4742 s.
+# A new bounce with a different lead-in moves `first_bar_at` and nothing else:
+# video/lust-for-life/matte.py works every time out from the bars.
+track: lust_for_life
+version: 0                       # nothing signed off from this yet
+duration: 290.507                # the bounce; the music ends at bar 125 (288.025 s)
+bpm: 97
+first_bar: 9                     # the first bar with music in it
+first_bar_at: 1.015              # where that bar lands in the bounce
+
+# No colours or looks here yet: the lights for this number are not designed.
+# The video picks its own swatch letters per KIND of section (matte.py, KIND).
+sections:
+  - {name: INT,   kind: intro,  bar: 9,   at: 1.015}      # orchestra hits on 1 and the & of 1; hat in at bar 15
+  - {name: RIFF,  kind: riff,   bar: 17,  at: 20.809}     # the kick carries the riff
+  - {name: V1,    kind: verse,  bar: 21,  at: 30.706}
+  - {name: PRE1,  kind: pre,    bar: 35,  at: 65.345}
+  - {name: CH1,   kind: chorus, bar: 39,  at: 75.242}
+  - {name: BD,    kind: bd,     bar: 45,  at: 90.087}     # held A, no hat
+  - {name: RIFF2, kind: riff,   bar: 53,  at: 109.881}    # the marker is RIFF again
+  - {name: V2,    kind: verse,  bar: 57,  at: 119.778}
+  - {name: PRE2,  kind: pre,    bar: 71,  at: 154.417}
+  - {name: CH2,   kind: chorus, bar: 75,  at: 164.314}
+  - {name: BD2,   kind: bd,     bar: 81,  at: 179.159}    # no hat
+  - {name: CH3,   kind: chorus, bar: 89,  at: 198.953}
+  - {name: PRE4,  kind: pre,    bar: 97,  at: 218.747}
+  - {name: CH4,   kind: chorus, bar: 101, at: 228.644}
+  - {name: HT,    kind: ht,     bar: 109, at: 248.438}    # half time, 16 bars
+end: {bar: 125, at: 288.025}

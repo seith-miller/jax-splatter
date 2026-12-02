@@ -8,7 +8,8 @@ running clock in time and in bars. Colours and type are the signed system (JAX-A
     slate(img, t, title="RICKY'S HAND", version="v2", date="2026-11-28", note="SCRATCH AUDIO", bpm=90)
 
 `img` is a float RGB array (0..1), H x W x 3, changed in place. The band takes the bottom BAND of the frame; keep
-working labels above `band_top(H)`. The show file is rendered without it.
+working labels above `band_top(H)`. The show file is rendered without it. If the audio does not start at the DAW's
+bar 1, pass `bar1_at` (seconds, may be negative) so the bars on the clock are the DAW's bars.
 """
 import os
 import numpy as np
@@ -24,7 +25,7 @@ def band_top(H):
     return H - int(H * BAND)
 
 
-def slate(img, t, title, version, date, note, bpm, beats_per_bar=4):
+def slate(img, t, title, version, date, note, bpm, beats_per_bar=4, bar1_at=0.0):
     H, W = img.shape[:2]; h = int(H * BAND); size = int(h * 0.62); pad = int(h * 0.22)
     f = ImageFont.truetype(FONT, size)
     key = (W, H, title, version, date, note)
@@ -38,7 +39,7 @@ def slate(img, t, title, version, date, note, bpm, beats_per_bar=4):
                "  ·  ".join(x for x in (title, f"{version} {date}", note) if x), font=f, fill=ONE_SHEET)
         _static[key] = np.asarray(im).astype(np.float32) / 255
     band = _static[key].copy()
-    beat = t * bpm / 60.0
+    beat = max(0.0, t - bar1_at) * bpm / 60.0        # bar1_at: where the DAW's bar 1 falls in the file, if not at 0
     clock = f"{int(t // 60)}:{t % 60:05.2f}   BAR {int(beat // beats_per_bar) + 1}.{int(beat % beats_per_bar) + 1}"
     cw = int(ImageDraw.Draw(Image.new("L", (1, 1))).textlength("0:00.00   BAR 00.0", font=f)) + 2 * pad
     c = Image.new("RGB", (cw, h - 3), NIGHT)
