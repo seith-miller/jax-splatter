@@ -37,6 +37,15 @@ main{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
 #tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
 #tools label{color:var(--muted);display:flex;gap:4px;align-items:center}
 #count{color:var(--muted);margin-left:auto}
+#cats{display:flex;flex-direction:column;gap:5px;padding:8px 12px;border-bottom:1px solid var(--line)}
+#cats .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#cats .g{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;width:74px}
+.chip{border-radius:999px;padding:2px 9px;font-size:12px;background:transparent;color:var(--muted)}
+.chip b{font-weight:400;color:var(--dim);margin-left:4px;font-size:11px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed=true] b{color:#fff}
+#describe{width:260px}
+.card .cats{padding:0 7px 6px;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #grid{flex:1;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:10px;align-content:start}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
 .card:hover{border-color:var(--muted)}
@@ -71,17 +80,19 @@ main{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
         <option value="film">film order</option>
       </select>
       <label>min <input id="minlen" type="number" min="0" step="0.5" value="2" style="width:56px"> s</label>
-      <label><input id="matte" type="checkbox" checked> matte view</label>
+      <label><input id="matte" type="checkbox"> matte view</label>
       <label><input id="notitles" type="checkbox" checked> hide title cards</label>
-      <input id="q" type="search" placeholder="search films" style="width:150px">
+      <input id="describe" type="search" placeholder="describe a shot, e.g. woman with a fan" aria-label="Describe a shot">
       <span id="count"></span>
     </div>
+    <div id="cats" aria-label="Categories"></div>
     <div id="grid"></div>
   </section>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 let LIB = null, NUM = null, picks = {}, active = null, dirty = false, list = [], shown = 0, byId = {};
+let chosen = new Set(), found = null;              // categories switched on; free-text search results {id: score}
 const imgs = {};
 
 function setStatus(t){ $("status").textContent = t; }
@@ -172,12 +183,46 @@ function fillFilms(){
     .forEach(([k, v]) => f.appendChild(new Option(`${v.title.slice(0, 60)} (${v.shots ?? 0})`, k)));
   f.value = [...f.options].some(o => o.value === cur) ? cur : "";
 }
+/* categories: a shot's score in each is 0..1 (tags.py); with several switched on, a shot needs all of them */
+const CAT_MIN = 0.2;
+function catScore(s){ let v = 1; for (const c of chosen) v = Math.min(v, (s.cat || {})[c] || 0); return v; }
+function renderCats(){
+  const box = $("cats"); box.replaceChildren();
+  if (!LIB.categories){ box.textContent = "No categories yet: run tags.py (pick.sh does)."; return; }
+  for (const [g, cats] of Object.entries(LIB.categories)){
+    const row = document.createElement("div"); row.className = "row";
+    const lab = document.createElement("span"); lab.className = "g"; lab.textContent = g; row.appendChild(lab);
+    for (const c of cats){
+      const b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", chosen.has(c));
+      b.textContent = c; const n = document.createElement("b"); n.textContent = (LIB.counts || {})[c] ?? ""; b.appendChild(n);
+      b.onclick = () => { chosen.has(c) ? chosen.delete(c) : chosen.add(c); renderCats(); renderGrid(); };
+      row.appendChild(b);
+    }
+    box.appendChild(row);
+  }
+  if (chosen.size){ const x = document.createElement("button"); x.className = "chip"; x.textContent = "clear categories";
+    x.onclick = () => { chosen.clear(); renderCats(); renderGrid(); }; box.lastChild.appendChild(x); }
+}
+let searchTimer = null;
+$("describe").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    const q = $("describe").value.trim();
+    if (!q){ found = null; renderGrid(); return; }
+    setStatus("Searching… (the first search loads CLIP, about 15 s)");
+    const r = await fetch("/api/search?q=" + encodeURIComponent(q)).then(r => r.json());
+    if (r.error){ setStatus("Search failed: " + r.error); return; }
+    found = Object.fromEntries(r); setStatus(dirty ? "Unsaved changes" : ""); renderGrid();
+  }, 500);
+});
 function filtered(){
-  const bun = $("bundle").value, film = $("film").value, min = +$("minlen").value || 0, q = $("q").value.toLowerCase(), nt = $("notitles").checked;
+  const bun = $("bundle").value, film = $("film").value, min = +$("minlen").value || 0, nt = $("notitles").checked;
   let l = LIB.shots.filter(s => (!film || s.film === film) && (!bun || LIB.films[s.film].bundle === bun) && s.dur >= min && !(nt && s.title)
-    && (!q || LIB.films[s.film].title.toLowerCase().includes(q)));
+    && (!found || s.id in found) && (!chosen.size || catScore(s) >= CAT_MIN));
   const k = $("sort").value;
-  if (k === "score") l.sort((a, b) => b.score - a.score);
+  if (found) l.sort((a, b) => found[b.id] - found[a.id]);
+  else if (chosen.size) l.sort((a, b) => catScore(b) - catScore(a));
+  else if (k === "score") l.sort((a, b) => b.score - a.score);
   else if (k === "dur") l.sort((a, b) => b.dur - a.dur);
   else l.sort((a, b) => a.film.localeCompare(b.film) || a.start - b.start);
   return l;
@@ -193,6 +238,8 @@ function card(s){
   const a = document.createElement("span"); a.textContent = film.title; a.title = `${film.title}\n${mmss(s.start)}–${mmss(s.end)} · matte ${s.score}`;
   const z = document.createElement("span"); z.textContent = mmss(s.start);
   m.append(a, z); el.appendChild(m);
+  const top = Object.entries(s.cat || {}).filter(([, v]) => v >= 0.35).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([c]) => c);
+  if (top.length){ const ct = document.createElement("div"); ct.className = "cats"; ct.textContent = top.join(" · "); el.appendChild(ct); }
   paint(cv, s, s.thr, $("matte").checked);
   let v = null, timer = null;
   el.onmouseenter = () => { timer = setTimeout(() => {
@@ -243,7 +290,7 @@ async function loadNumber(name){
 async function init(){
   LIB = await fetch("/api/library").then(r => r.json());
   LIB.shots.forEach(s => byId[s.id] = s);
-  fillFilters();
+  fillFilters(); renderCats();
   const nums = await fetch("/api/numbers").then(r => r.json());
   nums.forEach(n => $("number").appendChild(new Option(n.name.replace(/_/g, " ") + (n.renders ? "" : " (no renderer yet)"), n.name)));
   const start = nums.find(n => n.renders) || nums[0]; $("number").value = start.name;
@@ -252,7 +299,7 @@ async function init(){
 $("number").onchange = e => loadNumber(e.target.value);
 $("save").onclick = save;
 $("bundle").onchange = () => { fillFilms(); renderGrid(); };
-["film", "sort", "minlen", "notitles", "q"].forEach(id => $(id).addEventListener("input", () => renderGrid()));
+["film", "sort", "minlen", "notitles"].forEach(id => $(id).addEventListener("input", () => renderGrid()));
 $("matte").onchange = () => renderGrid(true);
 window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue = ""; } });
 init();

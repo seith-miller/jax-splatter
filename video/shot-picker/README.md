@@ -18,9 +18,15 @@ That indexes any newly downloaded films and opens the picker at http://localhost
 A shot shorter than its section plays forward, then back, to fill it; the section card says so when it would repeat
 more than about twice.
 
-The library pane shows every shot **as a matte** by default (what the screen will show), best-cutting first. Hover a
-shot to play it. Title cards and intertitles are hidden. Filter by bundle or film, or turn matte view off to see the
-film as shot.
+The library pane shows the shots as filmed, best-cutting first. Hover a shot to play it; tick **matte view** to see
+what the screen will show. Title cards and intertitles are hidden.
+
+**Finding shots without knowing the films:** click a category (female body, male body, bare skin, undressing, legs,
+couples & kisses, chorus lines, dancing, flowing fabric, fans & feathers, devils & monsters, witches, machines...).
+The shots that most clearly show it come first; click two and a shot needs both. Or type in **describe a shot**
+("a woman with a fan", "a skeleton dancing", "a crowd running"): the shots that best match the words come first.
+Categories and search come from [tags.py](tags.py), which runs CLIP (an image-and-text model) on this Mac. They rank;
+they do not judge: the first rows are reliable, far down the list less so.
 
 ## The shot library
 

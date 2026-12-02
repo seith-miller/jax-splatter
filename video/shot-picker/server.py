@@ -7,7 +7,8 @@ Left: the number's sections (from its markers file), each with the shot picked f
 library (shotlib.py), filterable, with the matte previewed live. Click a section, click a shot. SAVE writes
 video/<number>/picks.yaml, which the number's renderer reads. RENDER renders one section with the picks and plays it.
 
-Standard library only (and PyYAML, for the markers files). Nothing leaves the machine.
+Needs PyYAML (the markers files); the "describe a shot" search also needs torch and open_clip, and uses the CLIP
+embeddings tags.py made. Nothing leaves the machine.
 """
 import argparse, json, os, re, subprocess, sys, threading
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -20,6 +21,7 @@ LIB = os.path.expanduser("~/Movies/shot-library")
 PREV = os.path.join(LIB, "previews")
 CROP43 = "crop='min(iw,ih*4/3)':'min(ih,iw*3/4)'"
 LOCK = threading.Lock()
+CLIP = {}
 
 try:
     import yaml
@@ -102,6 +104,20 @@ def preview(shot_id, matte, thr):
     return out
 
 
+def search(q, n=2000):
+    """Shots ranked by how well they match a free-text description, by CLIP: [[id, score], ...] best first."""
+    with LOCK:
+        if not CLIP:
+            import numpy as np
+            sys.path.insert(0, HERE); import tags
+            _, _, text, _ = tags.load_model()
+            CLIP.update(np=np, text=text, emb=np.load(os.path.join(LIB, f"embeddings-{tags.MODEL}.npy")),
+                        ids=json.load(open(os.path.join(LIB, f"embeddings-{tags.MODEL}_ids.json"))))
+    np = CLIP["np"]; sim = CLIP["emb"] @ CLIP["text"]([q])[0]
+    top = np.argsort(-sim)[:n]
+    return [[CLIP["ids"][i], round(float(sim[i]), 4)] for i in top]
+
+
 def render(name, section):
     sec = next(s for s in sections(name)["sections"] if s["name"] == section)
     d = number_dir(name); out = os.path.join(d, "out", f"pick-{section}.mp4")
@@ -149,6 +165,8 @@ class H(BaseHTTPRequestHandler):
         try:
             if path == "/":
                 return self.file(os.path.join(HERE, "index.html"), "text/html; charset=utf-8")
+            if path == "/api/search":
+                return self.send(200, search(q.get("q", [""])[0]))
             if path == "/api/numbers":
                 return self.send(200, numbers())
             if path == "/api/library":
