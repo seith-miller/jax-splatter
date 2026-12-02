@@ -15,7 +15,7 @@ That indexes any newly downloaded films and opens the picker at http://localhost
 4. **▶ PLAY THE NUMBER** (top left) saves, renders the whole song with your picks and the section labels, and plays
    it. The first time takes about a minute; after that only the sections you changed are rendered again (a few
    seconds each). Click a section to jump the video to it; the section playing is highlighted.
-5. **SAVE** writes `video/<number>/picks.yaml`. `./build.sh` in the number's folder then renders the whole number with
+5. Every change saves itself a moment later (SAVE forces it now) to `video/<number>/picks.yaml`. `./build.sh` in the number's folder then renders the whole number with
    the picks. A section with no pick keeps the shot set in the renderer.
 
 A shot shorter than its section plays forward, then back, to fill it; the section card says so when it would repeat

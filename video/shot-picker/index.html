@@ -107,7 +107,11 @@ let chosen = new Set(), found = null;              // categories switched on; fr
 const imgs = {};
 
 function setStatus(t){ $("status").textContent = t; }
-function markDirty(){ dirty = true; $("save").disabled = false; setStatus("Unsaved changes"); }
+let autoTimer = null;
+function markDirty(){                              /* every change is saved by itself a moment later */
+  dirty = true; $("save").disabled = false; setStatus("Saving…");
+  clearTimeout(autoTimer); autoTimer = setTimeout(() => save(), 800);
+}
 const mmss = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
 
 function loadImg(src){
@@ -313,7 +317,7 @@ async function save(){
   setStatus("Saving…");
   const r = await fetch(`/api/picks/${NUM.name}`, {method: "POST", body: JSON.stringify({picks})}).then(r => r.json());
   if (r.error){ setStatus("Save failed: " + r.error); return false; }
-  dirty = false; $("save").disabled = true; setStatus("Saved to " + r.file.split("/").slice(-3).join("/")); return true;
+  dirty = false; $("save").disabled = true; setStatus("Saved"); return true;
 }
 async function loadNumber(name){
   if (dirty && !confirm("Discard unsaved picks?")) { $("number").value = NUM.name; return; }
