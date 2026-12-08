@@ -11,7 +11,7 @@ for everything else), so no file depends on a font being installed.
 Files (candidates until Jax signs them — see brand/releases/REGISTRY.md):
   A007 sticker-sheet   wordmark kiss-cut 4x1.25 in, 32-up on 18.5x12 (Roland)
   A008 button-face     2.633 in face for the 2.25 in maker, 12-up on 8.5x11
-  A011 lighter-wrap    Bic Maxi wrap 2.875x2.375 in, 30-up on 18.5x12.5 (Roland)
+  A011 lighter-stickers  two cut stickers per Bic Maxi (splat front, slogan back), 56 of each on 18.5x12 (Roland)
   A012 cooler-wrap     12 oz neoprene wrap 8x4 in, mirrored for sublimation, 2-up on 8.5x14
   price-card           8.5x11 table card (not a release; site infrastructure-grade)
 """
@@ -143,36 +143,82 @@ def button_sheet():
     write('button-face', 'A008_button-face_unit.svg', svg(D, D, unit, '<circle cx="%.4f" cy="%.4f" r="%.4f"/>' % (D / 2, D / 2, D / 2)))
     return cols * rows
 
-# ---------------------------------------------------------------- A011 lighter wrap
-def lighter_unit():
-    W, H, B, R = 2.875, 2.375, 0.05, 0.06           # around x tall, Bic Maxi — TEST-FIT ONE and adjust
-    FRONT = 1.0                                        # the front face band, centred in the circumference
-    wm, ww, wh = wordmark(0.34)
-    url, uw, uh = text_paths(BEBAS, [('JAXSPLATTER.COM', BONE)], 0.11, track=0.14)
-    body = rrect(-B, -B, W + 2 * B, H + 2 * B, R + B, NIGHT)
-    # front band: wordmark reads bottom-to-top (rotate -90 about its own centre), centred on the band
-    cx, cy = W / 2, H / 2
-    body += '<g transform="translate(%.4f %.4f) rotate(-90)">%s</g>' % (cx, cy, g(wm, -ww / 2, -wh / 2))
-    # the URL once, on the narrow side face to the right of the front (front spans W/2 ± 0.5; side is the next 0.5)
-    sx = W / 2 + FRONT / 2 + 0.25
-    body += '<g transform="translate(%.4f %.4f) rotate(-90)">%s</g>' % (sx, cy, g(url, -uw / 2, -uh / 2))
-    return W, H, B, R, body
+# ---------------------------------------------------------------- A011 lighter stickers
+# Two cut stickers per lighter, no wrap (Jax, 2026-12-08), so the Bic's own body colour shows round both:
+#   front — the A006 avatar cut to its splat outline, JAX cut through (the letters are the lighter's colour)
+#   back  — a drip-edged Night label carrying one of seven lines; the accent word is pink with a white border
+# The front's cut lines and print art come from tools/lighter-cut-trace.py.
+LIGHTER_LINES = [                                      # (line, accent?) top to bottom — Jax's picks, 2026-12-08
+    [('JAX', 0), ('STOLE', 1), ('MY', 0), ('LIGHTER!', 0)],
+    [('STOLEN', 1), ('FROM', 0), ('JAX', 0), ('SPLATTER', 0)],
+    [("YOU'RE", 0), ('GOING TO', 0), ('LOSE', 1), ('THIS', 0)],
+    [('JAX', 0), ('SPLATTER', 0), ('RUINED', 1), ('MY LUNGS', 0)],
+    [('DO NOT USE', 0), ('NEAR OPEN', 0), ('SLUDGE', 1), ('WAVE', 0)],
+    [('CERTIFIED', 0), ('0%', 1), ('SLUDGE', 0)],
+    [('GOT', 0), ('SPLATTER!', 1)],
+]
+LIGHTER_FRONT_W = 1.0                                  # front sticker, cut width in inches — TEST ON A BIC MAXI
+LIGHTER_BACK = (0.83, 1.38, 0.07)                      # back label: width, height above the drips, corner radius
+LIGHTER_DRIPS = [(0.10, 0.12, 0.22), (0.33, 0.10, 0.12), (0.50, 0.13, 0.30), (0.66, 0.09, 0.16)]   # x, width, length
+
+def lighter_front():
+    """Returns (w, h, defs, art, cut): the art is a <use> of one embedded image; cut is the splat outline + J, A, X."""
+    import json, base64
+    d = json.loads((HERE / 'lighter-cut.json').read_text()); x0, y0, x1, y1 = d['box']; m = d['art_margin']
+    k = LIGHTER_FRONT_W / (x1 - x0); w, h = LIGHTER_FRONT_W, (y1 - y0) * k
+    png = base64.b64encode((OUT / 'lighter-stickers/splat-print-art.png').read_bytes()).decode()
+    defs = '<defs><image id="splat-art" x="%.4f" y="%.4f" width="%.4f" height="%.4f" preserveAspectRatio="none" xlink:href="data:image/png;base64,%s"/></defs>' % (-m * k, -m * k, (x1 - x0 + 2 * m) * k, (y1 - y0 + 2 * m) * k, png)
+    def poly(pts): return '<path d="M%sZ"/>' % 'L'.join('%.4f %.4f' % ((x - x0) * k, (y - y0) * k) for x, y in pts)
+    return w, h, defs, '<use xlink:href="#splat-art"/>', poly(d['splat']) + ''.join(poly(l) for l in d['letters'])
+
+def lighter_back_outline():
+    """The label and its drips as one closed path, clockwise from the top left."""
+    W, H, R = LIGHTER_BACK
+    d = 'M%.4f 0H%.4fA%.4f %.4f 0 0 1 %.4f %.4fV%.4fA%.4f %.4f 0 0 1 %.4f %.4f' % (R, W - R, R, R, W, R, H - R, R, R, W - R, H)
+    for x, w, L in sorted(LIGHTER_DRIPS, reverse=True):                    # along the bottom edge, right to left
+        d += 'H%.4fV%.4fA%.4f %.4f 0 0 1 %.4f %.4fV%.4f' % (x + w, H + L - w / 2, w / 2, w / 2, x, H + L - w / 2, H)
+    return d + 'H%.4fA%.4f %.4f 0 0 1 0 %.4fV%.4fA%.4f %.4f 0 0 1 %.4f 0Z' % (R, R, R, H - R, R, R, R, R)
+
+def lighter_back(lines):
+    """Returns (w, h, art, cut) for one back label."""
+    W, H, R = LIGHTER_BACK; BLEED, PADX, PADY, GAP, CAPMAX = 0.04, 0.07, 0.1, 0.07, 0.36
+    outline = lighter_back_outline(); rows = []
+    for text, accent in lines:
+        p, w, _ = text_paths(BEBAS, [(text, PINK if accent else BONE_WHITE)], 1.0, track=0.02)
+        k = min((W - 2 * PADX) / w, CAPMAX); rows.append((p, w * k, k, accent))
+    total = sum(r[2] for r in rows) + GAP * (len(rows) - 1)
+    sc = min(1.0, (H - 2 * PADY) / total)                                 # a tall block shrinks to keep clear of the edges
+    rows = [(p, w * sc, k * sc, accent) for p, w, k, accent in rows]; GAP *= sc; total *= sc; y = (H - total) / 2
+    art = '<path d="%s" fill="%s" stroke="%s" stroke-width="%.4f" stroke-linejoin="round"/>' % (outline, NIGHT, NIGHT, 2 * BLEED)
+    for p, w, k, accent in rows:
+        ring = ''.join('<path d="%s" fill="none" stroke="%s" stroke-width="%.4f" stroke-linejoin="round"/>' % (d, BONE_WHITE, 2 * min(0.02, 0.07 * k) / k) for d, f in p) if accent else ''
+        art += '<g transform="translate(%.4f %.4f) scale(%.5f)">%s%s</g>' % ((W - w) / 2, y, k, ring, ''.join('<path d="%s" fill="%s"/>' % (d, f) for d, f in p))
+        y += k + GAP
+    return W, H + max(L for _, _, L in LIGHTER_DRIPS), art, '<path d="%s"/>' % outline
 
 def lighter_sheet():
-    W, H, B, R, unit = lighter_unit()
-    SW, SH, GUT = 18.5, 12.5, 0.10
-    cols, rows = 6, 5
-    pitch_x, pitch_y = W + 2 * B + GUT, H + 2 * B + GUT
-    ox = (SW - (cols * pitch_x - GUT)) / 2; oy = (SH - (rows * pitch_y - GUT)) / 2
-    body, cut = '', ''
-    for r in range(rows):
-        for c in range(cols):
-            x, y = ox + B + c * pitch_x, oy + B + r * pitch_y
-            body += '<g transform="translate(%.4f %.4f)">%s</g>' % (x, y, unit)
-            cut += rrect_cut(x, y, W, H, R)
-    write('lighter-wrap', 'A011_lighter-wrap_18.5x12.5.svg', svg(SW, SH, body, cut))
-    write('lighter-wrap', 'A011_lighter-wrap_unit.svg', svg(W + 2 * B, H + 2 * B, '<g transform="translate(%.4f %.4f)">%s</g>' % (B, B, unit), '<g transform="translate(%.4f %.4f)">%s</g>' % (B, B, rrect_cut(0, 0, W, H, R))))
-    return cols * rows
+    SW, SH, COLS, ROWS = 18.5, 12.0, 14, 4                                # 56 of each: 50 lighters and six spares
+    fw, fh, defs, fart, fcut = lighter_front()
+    backs = [lighter_back(l) for l in LIGHTER_LINES]; bw, bh = backs[0][0], backs[0][1]
+    bpx, bpy, fpx, fpy, BAND = bw + 0.22, bh + 0.2, fw + 0.2, fh + 0.2, 0.3
+    oy = (SH - (ROWS * bpy - 0.2 + BAND + ROWS * fpy - 0.2)) / 2
+    def at(x, y, inner): return '<g transform="translate(%.4f %.4f)">%s</g>' % (x, y, inner)
+    body, cut = defs, ''
+    ox = (SW - (COLS * bpx - 0.22)) / 2
+    for r in range(ROWS):
+        for c in range(COLS):
+            _, _, art, bc = backs[(c + r) % len(backs)]                  # every line twice a row, staggered row to row
+            body += at(ox + c * bpx, oy + r * bpy, art); cut += at(ox + c * bpx, oy + r * bpy, bc)
+    ox = (SW - (COLS * fpx - 0.2)) / 2; oy += ROWS * bpy - 0.2 + BAND
+    for r in range(ROWS):
+        for c in range(COLS):
+            body += at(ox + c * fpx, oy + r * fpy, fart); cut += at(ox + c * fpx, oy + r * fpy, fcut)
+    write('lighter-stickers', 'A011_lighter-stickers_18.5x12.svg', svg(SW, SH, body, cut))
+    M = 0.15
+    write('lighter-stickers', 'A011_lighter-front_unit.svg', svg(fw + 2 * M, fh + 2 * M, defs + rrect(0, 0, fw + 2 * M, fh + 2 * M, 0, STATIC) + at(M, M, fart), at(M, M, fcut)))
+    n = len(backs); uw = n * (bw + 2 * M)
+    write('lighter-stickers', 'A011_lighter-backs_units.svg', svg(uw, bh + 2 * M, rrect(0, 0, uw, bh + 2 * M, 0, STATIC) + ''.join(at(M + i * (bw + 2 * M), M, b[2]) for i, b in enumerate(backs)), ''.join(at(M + i * (bw + 2 * M), M, b[3]) for i, b in enumerate(backs))))
+    return COLS * ROWS
 
 # ---------------------------------------------------------------- A012 cooler wrap
 def cooler_unit(mirrored):
@@ -229,4 +275,4 @@ def price_card():
 
 if __name__ == '__main__':
     n1 = sticker_sheet(); n2 = button_sheet(); n3 = lighter_sheet(); n4 = cooler_sheet(); price_card()
-    print('per sheet: stickers %d · button faces %d · lighter wraps %d · cooler wraps %d' % (n1, n2, n3, n4))
+    print('per sheet: stickers %d · button faces %d · lighter sticker pairs %d · cooler wraps %d' % (n1, n2, n3, n4))

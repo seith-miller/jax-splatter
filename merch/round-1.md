@@ -70,6 +70,18 @@ a laser-engraved Zippo — one proof unit first. At $22 a blank a $40 Zippo
 runs 45% gross against 65–90% on everything else; the proof tests $50 and
 the engraving before any edition.
 
+**The lighter design (Jax, 2026-12-08).** Decided on a pick sheet
+(<https://claude.ai/artifact/JZSY6xE3X4r3u7DEGVhZMD>, artifact
+`8e32e527-8629-4cc7-85f5-ec7148ce2eb4`): two cut stickers in place of the
+full wrap, because the tray is assorted colours and the body should show.
+On the front JAX is cut through the splat, so on this one item the X is the
+lighter's colour, not Splatter Pink. On the back the accent word is pink
+with a white border. The seven lines, one per lighter:
+JAX STOLE MY LIGHTER! · STOLEN FROM JAX SPLATTER · YOU'RE GOING TO LOSE THIS ·
+JAX SPLATTER RUINED MY LUNGS · DO NOT USE NEAR OPEN SLUDGE WAVE ·
+CERTIFIED 0% SLUDGE · GOT SPLATTER! The lines live in `LIGHTER_LINES` in
+`tools/merch-files.py`. The Zippo proof is out for Dec 19.
+
 **Magnets shelved (Jax, 2026-09-28)** — same press and face as the buttons,
 so they're a one-visit add whenever wanted.
 
@@ -88,7 +100,7 @@ and one face template (2.633" circle) serves buttons — and magnets, if they co
 | **Buttons** — 2.25" only (the one size both branches have); avatar face | either branch, 2.25" button maker | ~$0.36 | $3 · 2/$5 | 50 | ~$18 | ~$125 | ready to file |
 | **Dog tags, sold as a pair** — two DogTagBlanks BDT-01-CO powder-coated stainless blanks, each laser-engraved on one side, with silencers, one long neck chain and one short chain; long tag numbered | CO2 laser, if staff allow coated metal; test one tag first | ~$3.50 + short chain (unpriced) | $15 a pair | 25 pairs (50 blanks, the seller's minimum) | ~$48 blanks + ~$33 chains + silencers + short chains | ~$375 | Jax, 2026-11-04; colour black or pink, not yet picked |
 | **Tote bag** — heavyweight black canvas (10–12 oz, ~15×16"), wordmark in Bone HTV + pink X, or the wall-splat stencil | Cricut HTV / stencil mask + fabric spray, either branch; BYO blanks | ~$3.50 | $15 | 24 | ~$85 | ~$360 | design pick (HTV vs stencil) then file |
-| **Lighters, wrapped** — Bic-style plastic, full vinyl wrap (~2.9×2.1" around the body) | Marksbury Roland: printed on sticker stock, contour-cut, laminated if the branch has it; fallback Cricut permanent vinyl (cut, true neon) | ~$1.00 | $3 | 50 | ~$50 | ~$150 | ready to file |
+| **Lighters, stickered** — Bic Maxi, assorted body colours (Jax, 2026-12-08: a tray of 50 ordered for Dec 19). Two cut stickers, no wrap, so the lighter's colour shows: the A006 splat on the front with JAX cut through, and a drip-edged label on the back carrying one of seven lines | Marksbury Roland: printed on sticker stock, contour-cut, laminated if the branch has it | ~$1.10 | $3 | 50 | ~$55 | ~$150 | files built, not signed; untested on a lighter |
 | **Lighters, Zippo** — genuine matte-black Zippo (218), wordmark laser-engraved on the lid, numbered on the base | either laser; insert out, unfueled, in a jig | ~$22 | $50 | **1 — a proof** (Jax, 2026-09-28) | ~$25 | $50 | one unit to prove the engraving and the price; an edition only if it sells and the blank lands under ~$20 |
 | **Can coolers** — light-ground wordmark + "Get Splattered!" on white neoprene | Marksbury sublimation + heat press; BYO blanks | ~$1.70 | $5 | 24 | ~$41 | ~$120 | ready to file |
 
@@ -192,7 +204,7 @@ series (021–044, 24 pairs: 8 each of red, orange and blue, from 50 blanks, lea
 | JAX-A008 | button-face | one 2.633" face circle for the 2.25" maker |
 | JAX-A009 | tote | the tote art: HTV cut file or stencil mask, placement, blank spec |
 | JAX-A010 | dog-tag | the pair: long tag and short tag marking files, numbering scheme |
-| JAX-A011 | lighter-wrap | full-wrap print+cut file for the Bic body |
+| JAX-A011 | lighter-stickers | the two-sticker print+cut sheet: splat front with JAX cut through, seven slogan backs |
 | JAX-A013 | zippo | lid engraving file + base numbering |
 | JAX-A012 | can-cooler | light-ground sublimation wrap |
 | JAX-A014 | table-banner | 24×72 layout with URL + QR (if confirmed) |
