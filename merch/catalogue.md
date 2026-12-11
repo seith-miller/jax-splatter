@@ -65,7 +65,7 @@ the board or the inventory.
 | `any-location` | wall | SOLD OUT / ITEMS ARE NOT / AVAILABLE AT THIS / OR ANY LOCATION. |
 | `dont-ask` | wall | DO NOT ASK / WHEN IT'S / COMING BACK. / JAX DOESN'T KNOW EITHER. |
 | `shoplifters` | wall | SHOPLIFTERS / WILL BE / PUT IN THE SHOW. |
-| `layaway` | wall | ASK ABOUT OUR / LAYAWAY PLAN. / THE ANSWER IS NO. |
+| `layaway` | wall | ASK ABOUT OUR / LAYAWAY PLAN. / WE GET LAID. / YOU GO AWAY. |
 | `bags` | wall | A STICKER / IN EVERY BAG. / BAGS SOLD OUT. |
 | `limit-one` | wall | LIMIT / ONE / PER CUSTOMER. / WHILE SUPPLIES LAST. / (THEY DIDN'T.) |
 | `restock` | wall | RESTOCK / EXPECTED: / ~~THURSDAY~~ / ~~NEXT THURSDAY~~ / SOON. |

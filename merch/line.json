@@ -47,7 +47,7 @@
     {"id": "any-location", "where": "wall",  "lines": [["SOLD OUT", 1], ["ITEMS ARE NOT", 0], ["AVAILABLE AT THIS", 0], ["OR ANY LOCATION.", 0]]},
     {"id": "dont-ask",     "where": "wall",  "lines": [["DO NOT ASK", 0], ["WHEN IT'S", 0], ["COMING BACK.", 0], ["JAX DOESN'T KNOW EITHER.", 1]]},
     {"id": "shoplifters",  "where": "wall",  "lines": [["SHOPLIFTERS", 0], ["WILL BE", 0], ["PUT IN THE SHOW.", 1]]},
-    {"id": "layaway",      "where": "wall",  "lines": [["ASK ABOUT OUR", 0], ["LAYAWAY PLAN.", 0], ["THE ANSWER IS NO.", 1]]},
+    {"id": "layaway",      "where": "wall",  "lines": [["ASK ABOUT OUR", 0], ["LAYAWAY PLAN.", 0], ["WE GET LAID.", 1], ["YOU GO AWAY.", 1]]},
     {"id": "bags",         "where": "wall",  "lines": [["A STICKER", 0], ["IN EVERY BAG.", 0], ["BAGS SOLD OUT.", 1]]},
     {"id": "limit-one",    "where": "wall",  "lines": [["LIMIT", 0], ["ONE", 1], ["PER CUSTOMER.", 0], ["WHILE SUPPLIES LAST.", 0], ["(THEY DIDN'T.)", 0]]},
     {"id": "restock",      "where": "wall",  "lines": [["RESTOCK", 0], ["EXPECTED:", 0], ["THURSDAY", 2], ["NEXT THURSDAY", 2], ["SOON.", 1]]},
