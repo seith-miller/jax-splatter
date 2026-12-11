@@ -60,6 +60,7 @@ Proposed but **not signed off**.
 | sticker-sheet (→ A007) | wordmark kiss-cut sticker 4×1.25 in, 32-up Roland sheet with CutContour | `../reference/merch/sticker-sheet/` |
 | button-face (→ A008) | JAX-crop face, 2.633 in cut for the 2.25 in maker, 12-up | `../reference/merch/button-face/` |
 | lighter-stickers (→ A011) | two cut stickers per Bic Maxi: A006 splat front with JAX cut through, drip-edged slogan label back (seven lines); 56 of each on one Roland sheet. Replaces the full wrap (Jax, 2026-12-08) | `../reference/merch/lighter-stickers/` |
+| table-banner (→ A014) | merch table front banner 72×24 in: wordmark, GET SPLATTERED!, URL + QR | `../reference/merch/table/` |
 | cooler-wrap (→ A012) | 12 oz can-cooler sublimation wrap 8×4 in, mirrored 2-up | `../reference/merch/cooler-wrap/` |
 
 ## Withdrawn

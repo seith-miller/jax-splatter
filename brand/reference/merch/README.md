@@ -13,6 +13,7 @@ rows in [../../releases/REGISTRY.md](../../releases/REGISTRY.md).
 | `lighter-stickers/` | A011 lighter-stickers | Two cut stickers per Bic Maxi, no wrap. Front: the A006 avatar cut to its splat outline, 1.0 in wide, JAX cut through so the letters are the lighter's colour. Back: a drip-edged label 0.83 × 1.68 in with one of seven lines — **test both on a Bic Maxi and adjust `LIGHTER_FRONT_W` / `LIGHTER_BACK`** | 18.5 × 12 in, 56 fronts + 56 backs (8 of each line) | Same Roland job as the stickers. The front art is an embedded image (`splat-print-art.png`); its cut lines come from `tools/lighter-cut-trace.py`. Three letters to peel out of each front. Ask for laminate. |
 | `cooler-wrap/` | A012 cooler-wrap | 8 × 4 in flat, front panel wordmark, back panel GET SPLATTERED! — **measure the blank** | 8.5 × 14 in, 2-up, **MIRRORED** | Sublimation. The sheet file is mirrored for transfer; the `_unit_preview` is the right-reading view. Cream ground prints as a tint on the white neoprene. |
 | `price-card/` | — (table kit, not a release) | 8.5 × 11 in | 1 | Any printer; laminate pouch $0.15. Venmo handle isn't on it — a QR sticker on the day. |
+| `table/` | table-banner (→ A014) and the unsigned table kit | see [table/README.md](table/README.md) | — | Cards, house signs, price board, waitlist and SOLD OUT stickers from `tools/table-signs.py`. |
 
 Regenerate:
 
