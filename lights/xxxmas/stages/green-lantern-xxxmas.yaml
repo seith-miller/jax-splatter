@@ -48,7 +48,8 @@ fixtures:
   tbarA2: {mount: tbar, at: [-2.55, 8.5, 8.75], aim: {pan: 12,  tilt: -38}, body: none, beam: {angle: 35}}
   tbarB1: {mount: tbar, at: [ 2.75, 8.5, 8.75], aim: {pan: -12, tilt: -38}, body: head, beam: {angle: 35}}
   tbarB2: {mount: tbar, at: [ 2.55, 8.5, 8.75], aim: {pan: -12, tilt: -38}, body: none, beam: {angle: 35}}
-  # THE MERCH TABLE PAIR - both DMX, both held steady all night (show/looks.yaml).
+  # THE MERCH TABLE PAIR - both DMX over the wireless dongle, following the up
+  # lights: the wash rides upSL, the par rides upSR (show/looks.yaml).
   # Which goes on top and which underneath is my choice, not Jax's; swap freely.
   #   the wash ON the table, at the wall side, flat on its back edge and tipped
   #   up the wall behind: the sign and the goods read by its bounce
@@ -65,7 +66,8 @@ dressing:
     - {label: jax, at: [0, 3.0], dress: "#EA3E86"}
   mic: {at: [0, 2.2]}
   # NOT DRAWN, NOT ON DMX: two clamp shop lights, one red bulb and one blue
-  # (Jax, 2026-12-11). Plugged into the wall, on all night. Where they hang is
+  # (Jax, 2026-12-11). Plugged into the wall, on all night: the table's
+  # only light when the stage is dark. Where they hang is
   # not decided. See ../fixtures.md.
   # The EX3210 at the offstage end of the stage left box: 9.4 ft from the
   # middle of the screen, turned 35 degrees toward centre. Zoom wide. See ../README.md for what

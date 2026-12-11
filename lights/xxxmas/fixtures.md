@@ -21,7 +21,8 @@ Walked 2026-11-29, in the room, by Jax's eye.
 
 ## Open
 
-- The merch table pair (Jax, 2026-12-11: "one wash and the par light unused"). Taking the wash to be Backup 2 and the par to be the SlimPAR is a reading, not something read off the units. Check both addresses and modes on their menus, then walk them. The table needs a DMX cable run from the stage; its length depends on where the table stands, which is not decided.
+- The merch table pair (Jax, 2026-12-11: "one wash and the par light unused"). Taking the wash to be Backup 2 and the par to be the SlimPAR is a reading, not something read off the units. Check both addresses and modes on their menus, then walk them. They follow the up lights (wash with stage left, par with stage right).
+- The table gets its DMX over the wireless dongle (Jax, 2026-12-11): transmitter on the end of the stage chain, receiver at the table, one short cable from the wash to the par. Not tried yet: pair it, then walk 11 and 81 through it from where the table will stand, with the room's Wi-Fi and a crowd's phones in mind. Carry a long DMX cable as the fallback.
 - The two shop lights are bulbs on a switch: the console cannot dim or black them out. Where they hang is not decided. Hardware-store red and blue bulbs are not swatch colours (nearest: B Blood Red, G Deep Blue).
 
 - Backup 1 does not match the up lights: sent the 8-channel layout it shows green for red (ch 2) and white for blue (ch 4). Its channel-mode menu item was not found, so it was struck rather than re-moded. To bring it back: find the 8-channel mode, or patch it as a 4-channel RGBW unit.

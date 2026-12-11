@@ -8,15 +8,15 @@
 #   upSR  - the up light in the stage RIGHT box (with the fog machine)
 #           Between them, the only light on Jax's face. Two roles, so one
 #           side can play alone.
+#           THE MERCH TABLE FOLLOWS THE STAGE (Jax, 2026-12-11): the wash on
+#           the table rides upSL and the par under it rides upSR, over the
+#           wireless DMX link. So the table is the up lights' colour, it
+#           alternates top / underneath with the verses, it is white on
+#           `talk`, and it is OUT whenever both up lights are (`dark`,
+#           blackout, the end of a number).
 #   back  - the two pars on the T-bar, over the screen, pointing downstage:
 #           backlight and beams
 #   fog   - the fog machine's own light, up its plume
-#   merchTop   - the wash on the merch table
-#   merchUnder - the par under the merch table
-#           The table is not the stage: both hold the same state in EVERY look,
-#           `dark` included, so the table stays lit when the stage goes out and
-#           when a number ends. Only blackout takes them down. Change them in
-#           one place, the `merch:` block below.
 #
 # The picture comes first: any look that plays under video keeps the up lights at or
 # under 0.6. Site aesthetic (docs/decisions.md D7): black + blue moody,
@@ -26,72 +26,55 @@
 # None of these is ratified; Jax's eye in the pre-visualization decides.
 
 roles:
-  upSL: [parR]         # the handle is the home rig's name; the light is stage LEFT
-  upSR: [parL]
+  upSL: [parR, bar2]       # the handle is the home rig's name; the light is stage LEFT. bar2: the wash ON the merch table
+  upSR: [parL, tbarSlim]   # tbarSlim: the par UNDER the merch table
   back: [tbarA1, tbarA2, tbarB1, tbarB2]
   fog:  [fog]
-  merchTop:   [bar2]
-  merchUnder: [tbarSlim]
-
-# The merch table's standing state, merged into every look (`<<: *merch`).
-# Starting point, not ratified: the one white on the goods so the colours of
-# the merch read true, Splatter Pink from underneath.
-merch: &merch
-  merchTop:   {color: W, level: 0.45, motion: hold}   # at 0.7 its haze greys the room beside a dark stage (previz, with the table guessed 3 ft off the stage)
-  merchUnder: {color: A, level: 1.0, motion: hold}
 
 looks:
-  dark:                # the stage out: only the picture (the merch table stays lit)
-    <<: *merch
+  dark:                # everything out: only the picture
     upSL: {color: N, level: 0.0, motion: hold}
     upSR: {color: N, level: 0.0, motion: hold}
     back: {color: N, level: 0.0, motion: hold}
     fog:  {color: N, level: 0.0, motion: hold}
 
   picture:             # video carries it: a low pink on Jax, the rest out
-    <<: *merch
     upSL: {color: A, level: 0.35, motion: hold}
     upSR: {color: A, level: 0.35, motion: hold}
     back: {color: N, level: 0.0, motion: hold}
     fog:  {color: N, level: 0.0, motion: hold}
 
   pink:                # the signature: pink face, pink beams
-    <<: *merch
     upSL: {color: A, level: 0.6, motion: hold}
     upSR: {color: A, level: 0.6, motion: hold}
     back: {color: A, level: 1.0, motion: hold}
     fog:  {color: A, level: 0.8, motion: hold}
 
   moody:               # black + blue: deep blue beams, electric blue on Jax
-    <<: *merch
     upSL: {color: F, level: 0.45, motion: hold}
     upSR: {color: F, level: 0.45, motion: hold}
     back: {color: G, level: 1.0, motion: hold}
     fog:  {color: G, level: 0.7, motion: hold}
 
   frenetic:            # black + red: blood red beams on the beat, orange underneath
-    <<: *merch
     upSL: {color: C, level: 0.6, motion: hold}
     upSR: {color: C, level: 0.6, motion: hold}
     back: {color: B, level: 1.0, motion: alternate}
     fog:  {color: B, level: 1.0, motion: pulse}
 
   slime:               # the green one
-    <<: *merch
     upSL: {color: D, level: 0.5, motion: hold}
     upSR: {color: D, level: 0.5, motion: hold}
     back: {color: E, level: 1.0, motion: hold}
     fog:  {color: D, level: 0.9, motion: hold}
 
   split:               # pink against blue: Jax pink from below, blue from behind
-    <<: *merch
     upSL: {color: A, level: 0.6, motion: hold}
     upSR: {color: A, level: 0.6, motion: hold}
     back: {color: F, level: 1.0, motion: hold}
     fog:  {color: G, level: 0.6, motion: hold}
 
   talk:                # between numbers: the one white, so a face reads
-    <<: *merch
     upSL: {color: W, level: 0.7, motion: hold}
     upSR: {color: W, level: 0.7, motion: hold}
     back: {color: S, level: 0.3, motion: hold}
@@ -110,16 +93,16 @@ looks:
   #      the screen's own colour.
   # `-sl` / `-sr`: only the stage left / stage right up light.
 
-  screen-G:            {<<: *merch, upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-C:            {<<: *merch, upSL: {color: F, level: 0.6, motion: hold}, upSR: {color: F, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-D:            {<<: *merch, upSL: {color: A, level: 0.6, motion: hold}, upSR: {color: A, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-A:            {<<: *merch, upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-A-hook:       {<<: *merch, upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-A-sl:         {<<: *merch, upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-A-sl-hook:    {<<: *merch, upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-A-sr:         {<<: *merch, upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-A-sr-hook:    {<<: *merch, upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-F-sl:         {<<: *merch, upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-F-sl-hook:    {<<: *merch, upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-F-sr:         {<<: *merch, upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
-  screen-F-sr-hook:    {<<: *merch, upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-G:            {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-C:            {upSL: {color: F, level: 0.6, motion: hold}, upSR: {color: F, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-D:            {upSL: {color: A, level: 0.6, motion: hold}, upSR: {color: A, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A:            {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-hook:       {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sl:         {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sl-hook:    {upSL: {color: D, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sr:         {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-A-sr-hook:    {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: D, level: 0.6, motion: hold}, back: {color: A, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sl:         {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sl-hook:    {upSL: {color: C, level: 0.6, motion: hold}, upSR: {color: N, level: 0.0, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sr:         {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: N, level: 0.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}
+  screen-F-sr-hook:    {upSL: {color: N, level: 0.0, motion: hold}, upSR: {color: C, level: 0.6, motion: hold}, back: {color: F, level: 1.0, motion: hold}, fog: {color: N, level: 0.0, motion: hold}}

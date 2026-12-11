@@ -51,7 +51,8 @@ patch:
   # THE MERCH TABLE (Jax, 2026-12-11): the wash and the par the stage does not use.
   # Which unit is which is NOT read off the fixtures yet: the wash is taken to be
   # the spare at 11 (Backup 2 in fixtures.md), the par the SlimPAR at its home
-  # address 81. Neither has been walked.
+  # address 81. Neither has been walked. They follow the up lights (show/looks.yaml)
+  # and get their DMX over the wireless dongle, not a cable from the stage.
   - name: Merch table wash             # on the table
     handle: bar2
     profile: amazon-rgbw-par
