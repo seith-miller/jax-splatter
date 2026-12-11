@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The merch table kit: item cards, house signs, the price board, the banner,
-the mailing list sheet, SOLD OUT stickers and the table layout drawing.
+the mailing list sheet, SOLD OUT stickers, the table layout drawing, and the
+HAVE YOU SEEN THIS MAN? pieces (poster, sighting report, investigator card).
 
 Reads merch/line.json (the one source for the line) and writes print-ready SVGs
 in real inches to brand/reference/merch/table/, plus merch/catalogue.md. Text is
@@ -219,6 +220,81 @@ def mailing_list():
     b += text('WE WILL EMAIL YOU ABOUT THOSE THREE THINGS. NOTHING ELSE.', W / 2, foot, 0.13, STATIC, 'c', track=0.1)
     return svg(W, H, b)
 
+# ------------------------------------------------------------------ HAVE YOU SEEN THIS MAN? (the watchers; see brand/lore.md)
+CLUB = 'HAVE YOU SEEN THIS MAN?'
+
+def withheld(x, y, w, h):
+    """The photo: there never is one. A Night block with a bar where a face would be."""
+    b = rect(x, y, w, h, NIGHT) + rect(x + w * 0.16, y + h * 0.36, w * 0.68, h * 0.13, SHEET)
+    return b + text('PHOTO WITHHELD', x + w / 2, y + h * 0.80, min(h * 0.055, 0.2), BONE, 'c', track=0.22)
+
+def sighting_poster():
+    W, H, M = 8.5, 11.0, 0.6
+    b = rect(0, 0, W, H, SHEET)
+    wm, wh = wordmark(W / 2, 0.55, 3.0, dark=False); b += wm
+    y = 0.55 + wh + 0.3; b += line(M, y, W - M, y, NIGHT, 0.012); y += 0.4
+    for ln in ('HAVE YOU SEEN', 'THIS MAN?'):
+        cap = fit_cap(ln, W - 2 * M, 1.6); b += text(ln, W / 2, y, cap, NIGHT, 'c'); y += cap + 0.18
+    y += 0.12; ph = 4.1; b += withheld(W / 2 - 1.85, y, 3.7, ph); y += ph + 0.35
+    b += text('HE DOES NOT ALWAYS LOOK LIKE THIS.', W / 2, y, 0.3, NIGHT, 'c', track=0.08); y += 0.3 + 0.3
+    cap = fit_cap('REPORT ALL SIGHTINGS AT THIS TABLE.', W - 2 * M, 0.62); b += text('REPORT ALL SIGHTINGS AT THIS TABLE.', W / 2, y, cap, PINK, 'c')
+    b += text('DO NOT LEND HIM MONEY.', W / 2, H - M - 0.13, 0.13, STATIC, 'c', track=0.2)
+    return svg(W, H, b)
+
+def report_form():
+    """One form, 5.5 x 8.5 in; origin at its top-left."""
+    W, H, M = 5.5, 8.5, 0.4
+    b = rect(0, 0, W, H, SHEET)
+    wm, wh = wordmark(W / 2, 0.38, 2.1, dark=False); b += wm
+    y = 0.38 + wh + 0.28
+    cap = fit_cap(CLUB, W - 2 * M, 0.6); b += text(CLUB, W / 2, y, cap, NIGHT, 'c'); y += cap + 0.14
+    b += text('SIGHTING REPORT', W / 2, y, 0.17, PINK, 'c', track=0.3); y += 0.17 + 0.2
+    b += text('CASE NO.', W - M - 1.25, y + 0.03, 0.1, STATIC, track=0.18) + line(W - M - 0.62, y + 0.15, W - M, y + 0.15, NIGHT, 0.008); y += 0.38
+    def field(label, yy, x0=M, x1=W - M, rows=1):
+        out = text(label, x0, yy, 0.1, STATIC, track=0.18)
+        for r in range(rows): out += line(x0, yy + 0.47 + r * 0.36, x1, yy + 0.47 + r * 0.36, NIGHT, 0.008)
+        return out, yy + 0.47 + (rows - 1) * 0.36 + 0.2
+    f, _ = field('DATE', y, M, M + 1.5); b += f
+    f, y = field('WHERE', y, M + 1.7); b += f
+    f, y = field('WHAT HE LOOKED LIKE THIS TIME', y, rows=2); b += f
+    f, y = field('WHAT HE WAS SELLING', y); b += f
+    b += text('DOES HE OWE YOU MONEY?', M, y, 0.1, STATIC, track=0.18); x = M; yy = y + 0.25
+    for opt in ('YES', 'NO', 'NOT YET'):
+        b += rect(x, yy, 0.17, 0.17, 'none', ' stroke="%s" stroke-width="0.012"' % NIGHT) + text(opt, x + 0.26, yy + 0.02, 0.13, NIGHT, track=0.1)
+        x += 0.26 + measure(opt, 0.13, 0.1) + 0.4
+    y = yy + 0.17 + 0.3
+    f, y = field('WHAT YOU THINK HE IS', y, rows=3); b += f
+    y += 0.08; b += line(M, y, W - M, y, STATIC, 0.008); y += 0.2
+    f, _ = field('WITNESS', y, M, M + 2.0); b += f
+    f, y = field('EMAIL, FOR THE BULLETIN', y, M + 2.2); b += f
+    b += text('THE BULLETIN IS SHOWS, NEW MUSIC AND MERCH THAT EXISTS. NOTHING ELSE.', W / 2, H - M - 0.26, 0.09, STATIC, 'c', track=0.1)
+    b += text('LEAVE THIS FORM AT THE TABLE. TELL NO ONE.', W / 2, H - M - 0.09, 0.09, NIGHT, 'c', track=0.1)
+    return b
+
+def report_sheet():
+    b = rect(0, 0, 11.0, 8.5, '#ffffff') + report_form() + '<g transform="translate(5.5 0)">%s</g>' % report_form()
+    return svg(11.0, 8.5, b + line(5.5, 0, 5.5, 8.5, STATIC, 0.006))
+
+def investigator_card():
+    """Credentials, 3.5 x 2 in."""
+    W, H, P = 3.5, 2.0, 0.16
+    b = rect(0, 0, W, H, SHEET, ' stroke="%s" stroke-width="0.006"' % STATIC)
+    wm, wh = wordmark(P, P, 1.15, dark=False, anchor='l'); b += wm
+    b += text('CASE NO.', W - P - 0.95, P + 0.02, 0.075, STATIC, track=0.18) + line(W - P - 0.5, P + 0.12, W - P, P + 0.12, NIGHT, 0.006)
+    b += withheld(P, 0.52, 0.86, 1.02)
+    x = P + 0.86 + 0.16; cap = fit_cap(CLUB, W - P - x, 0.3); b += text(CLUB, x, 0.52, cap, NIGHT)
+    b += text('FIELD INVESTIGATOR', x, 0.52 + cap + 0.1, 0.13, PINK, track=0.16)
+    b += line(x, 1.4, W - P, 1.4, NIGHT, 0.006) + text('NAME', x, 1.45, 0.07, STATIC, track=0.18)
+    b += text('THIS CARD GRANTS NO AUTHORITY ANYWHERE.', W / 2, H - P - 0.07, 0.07, STATIC, 'c', track=0.14)
+    return b
+
+def card_sheet_small():
+    SW, SH = 8.5, 11.0; ox, oy = (SW - 7.0) / 2, (SH - 10.0) / 2
+    b = rect(0, 0, SW, SH, '#ffffff')
+    for r in range(5):
+        for c in range(2): b += '<g transform="translate(%.4f %.4f)">%s</g>' % (ox + c * 3.5, oy + r * 2.0, investigator_card())
+    return svg(SW, SH, b)
+
 # ------------------------------------------------------------------ SOLD OUT stickers, 30-up letter
 def sold_out_stickers():
     W, H = 8.5, 11.0; sw, sh, cols, rows, gx, gy = 2.6, 0.85, 3, 10, 0.2, 0.12
@@ -321,6 +397,9 @@ if __name__ == '__main__':
     for s in LINE['signs']: made.append(write('sign-%s_8.5x11.svg' % s['id'], house_sign(s)))
     made += [write('price-board_24x36.svg', price_board()), write('A014_table-banner_72x24.svg', banner()),
              write('mailing-list_8.5x11.svg', mailing_list()), write('sold-out-stickers_8.5x11.svg', sold_out_stickers()),
-             write('table-layout.svg', layout())]
+             write('table-layout.svg', layout()), write('seen-poster_8.5x11.svg', sighting_poster()),
+             write('seen-report_11x8.5.svg', report_sheet()), write('seen-cards_8.5x11.svg', card_sheet_small())]
+    if UNITS:
+        (UNITS / 'seen-report.svg').write_text(svg(5.5, 8.5, report_form())); (UNITS / 'seen-card.svg').write_text(svg(3.5, 2.0, investigator_card()))
     catalogue()
     print('wrote %d files to %s and merch/catalogue.md' % (len(made), OUT.relative_to(ROOT)))

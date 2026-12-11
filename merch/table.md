@@ -68,6 +68,17 @@ A sign-up sheet on a clipboard: name and email. It says what the list is
 for (shows, new music, merch that exists) and that nothing else gets sent.
 Changed from a joke waitlist to a plain mailing list by Jax, 2026-12-11.
 
+## Have you seen this man?
+
+In place of a fan club (Jax, 2026-12-11): the people who follow the act are
+investigators tracking a man who never looks the same twice. A show is a
+sighting. The mailing list is their bulletin. Nothing is explained to them;
+they do the explaining. See brand/lore.md.
+
+At the table: the poster on the wall, a stack of sighting report forms by
+the mailing list, and an investigator card for anyone who files one. The
+form's email line is optional and says what the bulletin is.
+
 ## The kit
 
 All from `tools/table-signs.py`, in
@@ -79,6 +90,9 @@ All from `tools/table-signs.py`, in
 | Goods cards | 5 x 3.75 in, 4 to a letter sheet | 2 | any printer; these are solid black, so a laser printer or a copy shop |
 | House signs | 8.5 x 11 in | 16 | any printer |
 | Mailing list | 8.5 x 11 in | 1, plus spares | any printer |
+| Sighting poster | 8.5 x 11 in | 1 | any printer |
+| Sighting report | 5.5 x 8.5 in, 2 to a letter sheet | as many as wanted | any printer, cut in half |
+| Investigator card | 3.5 x 2 in, 10 to a letter sheet | as many as wanted | card stock |
 | SOLD OUT stickers | 2.6 x 0.85 in, 30 to a sheet | 1 | sticker paper; the Marksbury Roland cuts the `CutContour`, or scissors |
 | Price board | 24 x 36 in | 1 | Eastside HP 24 in: 3 ft of plain paper is $1.50, photo paper $6 |
 | Banner (candidate A014) | 72 x 24 in | 1 | Eastside HP 24 in: 6 ft of medium vinyl is $27, plain paper $3 |
@@ -94,7 +108,7 @@ library printer the day before.
 - When a real item sells through, same thing. It is the only time the
   sticker tells the truth.
 - THE PROPRIETOR IS ON STAGE goes up when the table is unattended.
-- After: the mailing list sheet goes home. Emails go into the list.
+- After: the mailing list sheet and the sighting reports go home. Emails go into the list.
 
 ## Open for Jax
 
@@ -102,4 +116,6 @@ library printer the day before.
 - How filthy the copy gets. This draft is mild next to the set list.
 - The banner as release A014: sign it, or change it first.
 - Whether the Green Lantern table has a wall behind it.
+- A sightings page on the site. Not built: the site never claims what isn't
+  so, and an in-fiction page needs a decision first.
 - Who sells while Jax and Bailey are on stage.
