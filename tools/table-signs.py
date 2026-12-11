@@ -223,22 +223,24 @@ def mailing_list():
 # ------------------------------------------------------------------ HAVE YOU SEEN THIS MAN? (the watchers; see brand/lore.md)
 CLUB = 'HAVE YOU SEEN THIS MAN?'
 
-def withheld(x, y, w, h):
-    """The photo: there never is one. A Night block with a bar where a face would be."""
-    b = rect(x, y, w, h, NIGHT) + rect(x + w * 0.16, y + h * 0.36, w * 0.68, h * 0.13, SHEET)
-    return b + text('PHOTO WITHHELD', x + w / 2, y + h * 0.80, min(h * 0.055, 0.2), BONE, 'c', track=0.22)
+def withheld(x, y, w, h, inv=False):
+    """The photo: there never is one. A block with a bar where a face would be."""
+    block, bar, ink = (SHEET, NIGHT, STATIC) if inv else (NIGHT, SHEET, BONE)
+    b = rect(x, y, w, h, block) + rect(x + w * 0.16, y + h * 0.36, w * 0.68, h * 0.13, bar)
+    return b + text('PHOTO WITHHELD', x + w / 2, y + h * 0.80, min(h * 0.055, 0.2), ink, 'c', track=0.22)
 
 def sighting_poster():
+    """Inverted (Jax, 2026-12-11): Night ground, light type, a pale photo block."""
     W, H, M = 8.5, 11.0, 0.6
-    b = rect(0, 0, W, H, SHEET)
-    wm, wh = wordmark(W / 2, 0.55, 3.0, dark=False); b += wm
-    y = 0.55 + wh + 0.3; b += line(M, y, W - M, y, NIGHT, 0.012); y += 0.4
+    b = rect(0, 0, W, H, NIGHT)
+    wm, wh = wordmark(W / 2, 0.55, 3.0, dark=True); b += wm
+    y = 0.55 + wh + 0.3; b += line(M, y, W - M, y, STATIC, 0.012); y += 0.4
     for ln in ('HAVE YOU SEEN', 'THIS MAN?'):
-        cap = fit_cap(ln, W - 2 * M, 1.6); b += text(ln, W / 2, y, cap, NIGHT, 'c'); y += cap + 0.18
-    y += 0.12; ph = 4.1; b += withheld(W / 2 - 1.85, y, 3.7, ph); y += ph + 0.35
-    b += text('HE DOES NOT ALWAYS LOOK LIKE THIS.', W / 2, y, 0.3, NIGHT, 'c', track=0.08); y += 0.3 + 0.3
+        cap = fit_cap(ln, W - 2 * M, 1.6); b += text(ln, W / 2, y, cap, WHITE, 'c'); y += cap + 0.18
+    y += 0.12; ph = 4.1; b += withheld(W / 2 - 1.85, y, 3.7, ph, inv=True); y += ph + 0.35
+    b += text('HE DOES NOT ALWAYS LOOK LIKE THIS.', W / 2, y, 0.3, BONE, 'c', track=0.08); y += 0.3 + 0.3
     cap = fit_cap('REPORT ALL SIGHTINGS AT THIS TABLE.', W - 2 * M, 0.62); b += text('REPORT ALL SIGHTINGS AT THIS TABLE.', W / 2, y, cap, PINK, 'c')
-    b += text('DO NOT LEND HIM MONEY.', W / 2, H - M - 0.13, 0.13, STATIC, 'c', track=0.2)
+    b += text('DO NOT LEND HIM MONEY.', W / 2, H - M - 0.13, 0.13, BONE, 'c', track=0.2)
     return svg(W, H, b)
 
 def report_form():
