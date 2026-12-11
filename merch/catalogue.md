@@ -72,6 +72,6 @@ the board or the inventory.
 | `not-on-tv` | wall | AS / NOT / SEEN ON TV. |
 | `orderly-mob` | wall | PLEASE FORM / AN ORDERLY / MOB. |
 | `payment` | table | CASH. TAP. VENMO. / NO CORE / CREDITS. |
-| `waitlist` | table | JOIN THE / WAITLIST. / BE THE FIRST / TO KNOW NOTHING. |
+| `mailing-list` | table | JOIN THE / MAILING LIST. / BE THE FIRST / TO KNOW NOTHING. |
 | `on-stage` | table | THE PROPRIETOR / IS ON STAGE. / HOLD YOUR MONEY. |
 | `display` | table | DISPLAY MODEL. / NOT FOR SALE. / (ALSO SOLD OUT.) |

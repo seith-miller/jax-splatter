@@ -54,7 +54,7 @@
     {"id": "not-on-tv",    "where": "wall",  "lines": [["AS", 0], ["NOT", 1], ["SEEN ON TV.", 0]]},
     {"id": "orderly-mob",  "where": "wall",  "lines": [["PLEASE FORM", 0], ["AN ORDERLY", 0], ["MOB.", 1]]},
     {"id": "payment",      "where": "table", "lines": [["CASH. TAP. VENMO.", 0], ["NO CORE", 1], ["CREDITS.", 1]]},
-    {"id": "waitlist",     "where": "table", "lines": [["JOIN THE", 0], ["WAITLIST.", 1], ["BE THE FIRST", 0], ["TO KNOW NOTHING.", 0]]},
+    {"id": "mailing-list", "where": "table", "lines": [["JOIN THE", 0], ["MAILING LIST.", 1], ["BE THE FIRST", 0], ["TO KNOW NOTHING.", 0]]},
     {"id": "on-stage",     "where": "table", "lines": [["THE PROPRIETOR", 0], ["IS ON STAGE.", 1], ["HOLD YOUR MONEY.", 0]]},
     {"id": "display",      "where": "table", "lines": [["DISPLAY MODEL.", 0], ["NOT FOR SALE.", 1], ["(ALSO SOLD OUT.)", 0]]}
   ]

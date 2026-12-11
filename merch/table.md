@@ -50,7 +50,7 @@ Left to right: sign up, look, buy, pay.
 | Front of the cloth | The 72 x 24 in banner. The wordmark leads. |
 | Wall, centre | The 24 x 36 in price board: every item with its price, the ghost rows stamped SOLD OUT. Goods rows have a blank space where a sticker goes. |
 | Wall, both sides | Twelve house signs, six a side. |
-| Left end | The waitlist on a clipboard, pen on a string, the WAITLIST sign behind it. |
+| Left end | The mailing list on a clipboard, pen on a string, the MAILING LIST sign behind it. |
 | Back, on a two-step riser | The ghost shelf: up to 18 SOLD OUT cards, each behind an empty stand. |
 | Front centre | The goods, under the one clip light, a dark price card behind each. |
 | Right end | Payment sign, cash box, the free stickers. The seller stands here. |
@@ -62,12 +62,11 @@ The riser is two boards on boxes under the cloth. Empty stands are whatever
 is free: a bare hanger for the tee, an empty jar for the goo, a plate stand
 with no plate, a box with nothing in it.
 
-## The waitlist is real
+## The mailing list
 
-The sheet says "for everything we are out of" and asks for a name, an email
-and what the person wanted. The footer states what happens with the email:
-shows, and merch that exists. That makes it the act's mailing list, and the
-third column is a free count of what people would buy if it existed.
+A sign-up sheet on a clipboard: name and email. It says what the list is
+for (shows, new music, merch that exists) and that nothing else gets sent.
+Changed from a joke waitlist to a plain mailing list by Jax, 2026-12-11.
 
 ## The kit
 
@@ -79,7 +78,7 @@ All from `tools/table-signs.py`, in
 | Ghost cards | 5 x 3.75 in, 4 to a letter sheet | 7 | any printer; heavy paper if there is any |
 | Goods cards | 5 x 3.75 in, 4 to a letter sheet | 2 | any printer; these are solid black, so a laser printer or a copy shop |
 | House signs | 8.5 x 11 in | 16 | any printer |
-| Waitlist | 8.5 x 11 in | 1, plus spares | any printer |
+| Mailing list | 8.5 x 11 in | 1, plus spares | any printer |
 | SOLD OUT stickers | 2.6 x 0.85 in, 30 to a sheet | 1 | sticker paper; the Marksbury Roland cuts the `CutContour`, or scissors |
 | Price board | 24 x 36 in | 1 | Eastside HP 24 in: 3 ft of plain paper is $1.50, photo paper $6 |
 | Banner (candidate A014) | 72 x 24 in | 1 | Eastside HP 24 in: 6 ft of medium vinyl is $27, plain paper $3 |
@@ -95,7 +94,7 @@ library printer the day before.
 - When a real item sells through, same thing. It is the only time the
   sticker tells the truth.
 - THE PROPRIETOR IS ON STAGE goes up when the table is unattended.
-- After: the waitlist sheet goes home. Emails go into the list.
+- After: the mailing list sheet goes home. Emails go into the list.
 
 ## Open for Jax
 

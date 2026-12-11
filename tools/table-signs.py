@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The merch table kit: item cards, house signs, the price board, the banner,
-the waitlist sheet, SOLD OUT stickers and the table layout drawing.
+the mailing list sheet, SOLD OUT stickers and the table layout drawing.
 
 Reads merch/line.json (the one source for the line) and writes print-ready SVGs
 in real inches to brand/reference/merch/table/, plus merch/catalogue.md. Text is
@@ -202,21 +202,21 @@ def banner():
     b += text('JAXSPLATTER.COM', qx - 1.2, y + 1.4, 1.5, WHITE, 'r', track=0.1)
     return svg(W, H, b)
 
-# ------------------------------------------------------------------ waitlist sheet, 8.5 x 11 in
-def waitlist():
+# ------------------------------------------------------------------ mailing list sheet, 8.5 x 11 in
+def mailing_list():
     W, H, M = 8.5, 11.0, 0.6
     b = rect(0, 0, W, H, SHEET)
     wm, wh = wordmark(W / 2, 0.55, 3.0, dark=False); b += wm
     y = 0.55 + wh + 0.4
-    b += text('THE WAITLIST', W / 2, y, 0.95, NIGHT, 'c'); y += 0.95 + 0.2
-    b += text('FOR EVERYTHING WE ARE OUT OF', W / 2, y, 0.2, PINK, 'c', track=0.2); y += 0.2 + 0.5
-    cols = [('NAME', M, 2.2), ('EMAIL', M + 2.35, 2.75), ('WHAT YOU WANTED', M + 5.25, W - M - (M + 5.25))]
+    b += text('THE MAILING LIST', W / 2, y, 0.95, NIGHT, 'c'); y += 0.95 + 0.2
+    b += text('SHOWS. NEW MUSIC. MERCH THAT EXISTS.', W / 2, y, 0.2, PINK, 'c', track=0.2); y += 0.2 + 0.5
+    cols = [('NAME', M, 2.9), ('EMAIL', M + 3.1, W - M - (M + 3.1))]
     for label, x, w in cols: b += text(label, x, y, 0.13, STATIC, track=0.18)
     y += 0.3; foot = H - M - 0.13; rows = 13; rh = (foot - 0.45 - y) / rows
     for r in range(rows):
         yy = y + (r + 1) * rh
         for label, x, w in cols: b += line(x, yy, x + w, yy, NIGHT, 0.008)
-    b += text('WE WILL EMAIL YOU ABOUT SHOWS AND ABOUT MERCH THAT EXISTS. NOTHING ELSE.', W / 2, foot, 0.13, STATIC, 'c', track=0.1)
+    b += text('WE WILL EMAIL YOU ABOUT THOSE THREE THINGS. NOTHING ELSE.', W / 2, foot, 0.13, STATIC, 'c', track=0.1)
     return svg(W, H, b)
 
 # ------------------------------------------------------------------ SOLD OUT stickers, 30-up letter
@@ -266,7 +266,7 @@ def layout():
     for i in range(9):
         b += box(X0 + 12.6 + i * 5.3, TOP - 9.5 - 3.75, 5, 3.75, DIM, SHEET, 0.2) + box(X0 + 12.6 + i * 5.3, TOP - 5 + 0.6, 5, 3.75, DIM, SHEET, 0.2)
     b += box(X0 + 1.5, TOP - 11, 8.5, 11, INK, SHEET, 0.3) + box(X0 + 62, TOP - 11, 8.5, 11, INK, SHEET, 0.3)
-    b += label('WAITLIST', X0 + 5.75, TOP - 6.5, 1.1, NIGHT) + label('PAYMENT', X0 + 66.25, TOP - 6.5, 1.1, NIGHT)
+    b += label('MAILING', X0 + 5.75, TOP - 7.3, 1.1, NIGHT) + label('LIST', X0 + 5.75, TOP - 5.3, 1.1, NIGHT) + label('PAYMENT', X0 + 66.25, TOP - 6.5, 1.1, NIGHT)
     b += line(X0, FLOOR + 4, X0 + 72, FLOOR + 4, DIM, 0.2) + label('72 IN', X0 + 36, FLOOR + 5.2, 1.3, DIM)
     # plan view
     PY = 122.0
@@ -277,8 +277,8 @@ def layout():
     for i in range(9):
         b += box(X0 + 12.6 + i * 5.3, PY + 1.8, 5, 3.75, DIM, SHEET, 0.2) + box(X0 + 12.6 + i * 5.3, PY + 8, 5, 3.75, DIM, SHEET, 0.2)
     b += label('THE GHOST SHELF: 18 SOLD OUT CARDS ON TWO STEPS, EACH BEHIND AN EMPTY STAND', X0 + 36, PY + 13.8, 1.0, DIM)
-    # left: waitlist
-    b += box(X0 + 1.5, PY + 6, 9, 12.5, INK, SHEET, 0.3) + label('WAITLIST', X0 + 6, PY + 10.5, 1.1, NIGHT) + label('CLIPBOARD', X0 + 6, PY + 12.5, 0.9, STATIC)
+    # left: mailing list
+    b += box(X0 + 1.5, PY + 6, 9, 12.5, INK, SHEET, 0.3) + label('MAILING', X0 + 6, PY + 9.2, 1.1, NIGHT) + label('LIST', X0 + 6, PY + 11.2, 1.1, NIGHT) + label('CLIPBOARD', X0 + 6, PY + 13.6, 0.9, STATIC)
     b += label('PEN ON', X0 + 5.2, PY + 26, 0.8, DIM) + label('A STRING', X0 + 5.2, PY + 27.5, 0.8, DIM)
     # centre front: the goods
     b += box(X0 + 13, PY + 16.5, 46, 12, PINK, 'none', 0.4, '1.2 0.8')
@@ -320,7 +320,7 @@ if __name__ == '__main__':
     made = card_sheets(LINE['ghosts'], ghost_card, 'ghost-cards') + card_sheets(LINE['goods'], good_card, 'goods-cards')
     for s in LINE['signs']: made.append(write('sign-%s_8.5x11.svg' % s['id'], house_sign(s)))
     made += [write('price-board_24x36.svg', price_board()), write('A014_table-banner_72x24.svg', banner()),
-             write('waitlist_8.5x11.svg', waitlist()), write('sold-out-stickers_8.5x11.svg', sold_out_stickers()),
+             write('mailing-list_8.5x11.svg', mailing_list()), write('sold-out-stickers_8.5x11.svg', sold_out_stickers()),
              write('table-layout.svg', layout())]
     catalogue()
     print('wrote %d files to %s and merch/catalogue.md' % (len(made), OUT.relative_to(ROOT)))

@@ -14,7 +14,7 @@ a candidate for JAX-A014.
 | `ghost-cards_11x8.5_p1..7.svg` | letter landscape, 4 cards of 5 x 3.75 in | the ghost line, printed SOLD OUT |
 | `goods-cards_11x8.5_p1..2.svg` | same | price cards for the real items |
 | `sign-<id>_8.5x11.svg` | letter | the sixteen house signs |
-| `waitlist_8.5x11.svg` | letter | the sign-up sheet |
+| `mailing-list_8.5x11.svg` | letter | the mailing list sign-up sheet |
 | `sold-out-stickers_8.5x11.svg` | letter, 30-up, `CutContour` layer | stickers for goods that are gone |
 | `price-board_24x36.svg` | 24 x 36 in | the wall board |
 | `A014_table-banner_72x24.svg` | 72 x 24 in | the front banner |
