@@ -18,6 +18,8 @@ a candidate for JAX-A014.
 | `seen-poster_8.5x11.svg` | letter | HAVE YOU SEEN THIS MAN? wall poster |
 | `seen-report_11x8.5.svg` | letter landscape, 2 forms of 5.5 x 8.5 in | the sighting report |
 | `seen-cards_8.5x11.svg` | letter, 10 cards of 3.5 x 2 in | the field investigator card |
+| `disloyalty-cards_8.5x11.svg` | letter, 10 cards of 3.5 x 2 in | the disloyalty card, ten spots |
+| `jaxed-stickers_8.5x11.svg` | letter, 192-up, `CutContour` layer | 0.44 in JAXED rounds for the card |
 | `sold-out-stickers_8.5x11.svg` | letter, 30-up, `CutContour` layer | stickers for goods that are gone |
 | `price-board_24x36.svg` | 24 x 36 in | the wall board |
 | `A014_table-banner_72x24.svg` | 72 x 24 in | the front banner |

@@ -79,6 +79,16 @@ At the table: the poster on the wall, a stack of sighting report forms by
 the mailing list, and an investigator card for anyone who files one. The
 form's email line is optional and says what the bulletin is.
 
+## The disloyalty card
+
+Jax, 2026-12-11: a little card that gets a JAXED sticker each time someone
+buys something. Ten spots: nine to fill and the tenth marked FREE.
+
+**Draft, Jax to confirm:** the reward. The card says the next small thing
+is free after nine, meaning a $2 to $5 item. Nine and "small thing" are my
+placeholders. The stickers are 0.44 in rounds, 192 to a sheet; a rubber
+stamp would do the same job with no cutting.
+
 ## The kit
 
 All from `tools/table-signs.py`, in
@@ -93,6 +103,8 @@ All from `tools/table-signs.py`, in
 | Sighting poster | 8.5 x 11 in | 1 | any printer |
 | Sighting report | 5.5 x 8.5 in, 2 to a letter sheet | as many as wanted | any printer, cut in half |
 | Investigator card | 3.5 x 2 in, 10 to a letter sheet | as many as wanted | card stock |
+| Disloyalty card | 3.5 x 2 in, 10 to a letter sheet | as many as wanted | card stock |
+| JAXED stickers | 0.44 in round, 192 to a sheet | 1 | sticker paper; the Marksbury Roland cuts the `CutContour` |
 | SOLD OUT stickers | 2.6 x 0.85 in, 30 to a sheet | 1 | sticker paper; the Marksbury Roland cuts the `CutContour`, or scissors |
 | Price board | 24 x 36 in | 1 | Eastside HP 24 in: 3 ft of plain paper is $1.50, photo paper $6 |
 | Banner (candidate A014) | 72 x 24 in | 1 | Eastside HP 24 in: 6 ft of medium vinyl is $27, plain paper $3 |

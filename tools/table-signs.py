@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The merch table kit: item cards, house signs, the price board, the banner,
 the mailing list sheet, SOLD OUT stickers, the table layout drawing, and the
-HAVE YOU SEEN THIS MAN? pieces (poster, sighting report, investigator card).
+HAVE YOU SEEN THIS MAN? pieces (poster, sighting report, investigator card),
+and the disloyalty card with its JAXED stickers.
 
 Reads merch/line.json (the one source for the line) and writes print-ready SVGs
 in real inches to brand/reference/merch/table/, plus merch/catalogue.md. Text is
@@ -297,6 +298,52 @@ def card_sheet_small():
         for c in range(2): b += '<g transform="translate(%.4f %.4f)">%s</g>' % (ox + c * 3.5, oy + r * 2.0, investigator_card())
     return svg(SW, SH, b)
 
+# ------------------------------------------------------------------ the disloyalty card and its JAXED stickers
+SPOT = 0.44                                                # sticker and card spot diameter, inches
+
+def jaxed(cx, y, cap, ink):
+    """JAXED, centred on cx, the X pink as in the mark."""
+    runs = [('JA', ink), ('X', PINK), ('ED', ink)]; gap = TRACK * cap / BEBAS.cap() * BEBAS.upem
+    w = sum(measure(t, cap) for t, _ in runs) + gap * 2; x = cx - w / 2; out = ''
+    for t, f in runs: out += text(t, x, y, cap, f); x += measure(t, cap) + gap
+    return out
+
+def disloyalty_card():
+    """3.5 x 2 in. Nine spots to fill, the tenth is the free one."""
+    W, H, P = 3.5, 2.0, 0.16
+    b = rect(0, 0, W, H, SHEET, ' stroke="%s" stroke-width="0.006"' % STATIC)
+    wm, wh = wordmark(P, P, 1.15, dark=False, anchor='l'); b += wm
+    b += text('DISLOYALTY CARD', W - P, P + 0.01, 0.15, PINK, 'r', track=0.14)
+    gap = 0.15; x0 = (W - 5 * SPOT - 4 * gap) / 2
+    for i in range(10):
+        cx, cy = x0 + (i % 5) * (SPOT + gap) + SPOT / 2, 0.56 + (i // 5) * (SPOT + 0.1) + SPOT / 2
+        last = i == 9
+        b += '<circle cx="%.4f" cy="%.4f" r="%.4f" fill="none" stroke="%s" stroke-width="%.4f"%s/>' % (cx, cy, SPOT / 2, PINK if last else NIGHT, 0.02 if last else 0.008, '' if last else ' stroke-dasharray="0.03 0.03"')
+        b += text('FREE', cx, cy - 0.055, 0.11, PINK, 'c') if last else text(str(i + 1), cx, cy - 0.04, 0.08, STATIC, 'c')
+    b += text('BUY A THING, GET JAXED. NINE TIMES AND THE NEXT SMALL THING IS FREE.', W / 2, 1.66, 0.07, NIGHT, 'c', track=0.1)
+    b += text('NOT VALID IN THE GALACTIC CORE. LOYALTY NOT REQUIRED.', W / 2, 1.79, 0.06, STATIC, 'c', track=0.14)
+    return b
+
+def disloyalty_sheet():
+    SW, SH = 8.5, 11.0; ox, oy = (SW - 7.0) / 2, (SH - 10.0) / 2
+    b = rect(0, 0, SW, SH, '#ffffff')
+    for r in range(5):
+        for c in range(2): b += '<g transform="translate(%.4f %.4f)">%s</g>' % (ox + c * 3.5, oy + r * 2.0, disloyalty_card())
+    return svg(SW, SH, b)
+
+def jaxed_sticker(cx, cy):
+    return '<circle cx="%.4f" cy="%.4f" r="%.4f" fill="%s"/>' % (cx, cy, SPOT / 2 + 0.03, NIGHT) + jaxed(cx, cy - 0.06, 0.12, WHITE)
+
+def jaxed_stickers():
+    W, H, pitch = 8.5, 11.0, 0.62; cols, rows = 12, 16
+    ox, oy = (W - (cols - 1) * pitch) / 2, (H - (rows - 1) * pitch) / 2
+    b, cut = rect(0, 0, W, H, '#ffffff'), ''
+    for r in range(rows):
+        for c in range(cols):
+            cx, cy = ox + c * pitch, oy + r * pitch
+            b += jaxed_sticker(cx, cy); cut += '<circle cx="%.4f" cy="%.4f" r="%.4f"/>' % (cx, cy, SPOT / 2)
+    return svg(W, H, b, cut)
+
 # ------------------------------------------------------------------ SOLD OUT stickers, 30-up letter
 def sold_out_stickers():
     W, H = 8.5, 11.0; sw, sh, cols, rows, gx, gy = 2.6, 0.85, 3, 10, 0.2, 0.12
@@ -400,8 +447,11 @@ if __name__ == '__main__':
     made += [write('price-board_24x36.svg', price_board()), write('A014_table-banner_72x24.svg', banner()),
              write('mailing-list_8.5x11.svg', mailing_list()), write('sold-out-stickers_8.5x11.svg', sold_out_stickers()),
              write('table-layout.svg', layout()), write('seen-poster_8.5x11.svg', sighting_poster()),
-             write('seen-report_11x8.5.svg', report_sheet()), write('seen-cards_8.5x11.svg', card_sheet_small())]
+             write('seen-report_11x8.5.svg', report_sheet()), write('seen-cards_8.5x11.svg', card_sheet_small()),
+             write('disloyalty-cards_8.5x11.svg', disloyalty_sheet()), write('jaxed-stickers_8.5x11.svg', jaxed_stickers())]
     if UNITS:
         (UNITS / 'seen-report.svg').write_text(svg(5.5, 8.5, report_form())); (UNITS / 'seen-card.svg').write_text(svg(3.5, 2.0, investigator_card()))
+        (UNITS / 'disloyalty-card.svg').write_text(svg(3.5, 2.0, disloyalty_card()))
+        (UNITS / 'jaxed-sticker.svg').write_text(svg(0.6, 0.6, jaxed_sticker(0.3, 0.3)))
     catalogue()
     print('wrote %d files to %s and merch/catalogue.md' % (len(made), OUT.relative_to(ROOT)))
