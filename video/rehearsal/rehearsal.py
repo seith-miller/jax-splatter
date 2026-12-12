@@ -3,6 +3,11 @@
     uv run --with numpy --with pyyaml --with pillow python rehearsal.py rickys_hand --project JS_rickys-hand
     ... --start 60 --seconds 20     a piece of it, quickly
     ... --no-audio                  picture only
+    ... --master rickys-hand        the audio is JS_set-player/masters/"rickys-hand REHEARSAL v<n>.wav" (newest);
+                                    --audio-offset says how long after bar 1 its first sample is (0 = bounced from bar 1)
+    ... --world track --swap ice    THE PICTURE under the words: a sprite world (video/sprites), driven by the reading
+    ... --under clean.mp4 --under-offset 0     ...or a video that already exists (its first frame that long after bar 1)
+    ... --world highway --world-in verse,outro --under matte.mp4    both: the world in those kinds of section, the film elsewhere
     ... --audio x.wav --audio-offset 5.72   some other audio, its first sample that many seconds after bar 1.
                                     A stand-in: the band on the video says so.
 
@@ -76,7 +81,37 @@ def load(track):
     return m
 
 
-def frame(m, t, slate):
+class Under:
+    """A video that already exists, read a frame at a time. `offset`: its first frame is that long after bar 1."""
+    def __init__(self, path, offset, start):
+        self.wait = max(0, int(round((offset - start) * FPS)))                 # frames of black before it begins
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{max(0.0, start - offset):.3f}", "-i", path, "-vf",
+                                   f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    def next(self):
+        if self.wait > 0:
+            self.wait -= 1; return np.zeros((H, W, 3), np.uint8)
+        b = self.p.stdout.read(W * H * 3)
+        return np.frombuffer(b, np.uint8).reshape(H, W, 3) if len(b) == W * H * 3 else np.zeros((H, W, 3), np.uint8)
+
+
+class World:
+    """A sprite world (video/sprites) drawn from this number's reading, through the tape pass and the glitch filter."""
+    def __init__(self, name, swap, reading):
+        sys.path.insert(0, os.path.join(HERE, "..", "sprites"))
+        import nes, glitch, track, highway, palette
+        self.nes, self.glitch, self.palette, self.swap = nes, glitch, palette, swap
+        self.mod = {"chase": nes, "track": track, "highway": highway}[name]
+        self.show = self.mod.direct(reading); self.events = glitch.from_marks(reading); self.key = None
+        self.yi = (np.arange(H) * nes.LH // H)[:, None]; self.xi = (np.arange(W) * nes.LW // W)[None, :]
+    def frame(self, t, n):
+        k = int(t * 12)
+        if k != self.key:
+            self.key, self.lo = k, self.palette.swap(self.mod.low(t, self.show), self.swap)
+        lo = self.glitch.glitch_low(self.lo, t, self.events)
+        return self.glitch.glitch_big(self.nes.tape(lo[self.yi, self.xi], n), t, n, self.events)
+
+
+def frame(m, t, slate, base=None):
     beat = 60.0 / m["bpm"]; bar = beat * m["bpb"]
     img = np.empty((H, W, 3), np.float32); img[:] = NIGHT
     secs = m["sections"]
@@ -84,14 +119,19 @@ def frame(m, t, slate):
     if i is not None and t < m["dur"]:
         s = secs[i]; end = s["end"]
         k = min(1.0, (t - s["at"]) / (FADE_UP * beat), max(0.0, (end - t) / (FADE_DOWN * beat)))
-        img[:] = NIGHT + (s["rgb"] - NIGHT) * k
+        if base is None:
+            img[:] = NIGHT + (s["rgb"] - NIGHT) * k
+        else:                                           # the picture, and the section's colour as a strip down the left
+            img[:] = base.astype(np.float32) / 255; img[:, :22] = NIGHT + (s["rgb"] - NIGHT) * k
         put(img, label(s["name"], 280), W * 0.40, int(H * 0.06))
         bars = max(1, int(round((end - s["at"]) / bar))); now = min(bars, int((t - s["at"]) / bar) + 1)
         put(img, label(f"BAR {now} OF {bars}", 96), W * 0.40, int(H * 0.36))
         nxt = secs[i + 1]["name"] if i + 1 < len(secs) else "END"
         left = bars - now + 1
         put(img, label(f"{nxt} IN {left} BAR{'S' if left != 1 else ''}", 96), W * 0.40, int(H * 0.47))
-    elif t < m["dur"] and secs:
+    elif base is not None:
+        img[:] = base.astype(np.float32) / 255
+    if not (i is not None and t < m["dur"]) and t < m["dur"] and secs:
         left = int((secs[0]["at"] - t) / bar) + 1
         put(img, label(f"{secs[0]['name']} IN {left} BAR{'S' if left != 1 else ''}", 96), W * 0.40, int(H * 0.47))
     live, level = [], None
@@ -123,7 +163,16 @@ def main():
     ap.add_argument("track"); ap.add_argument("--title"); ap.add_argument("--audio"); ap.add_argument("--audio-offset", type=float, default=0.0)
     ap.add_argument("--note", default=""); ap.add_argument("--start", type=float, default=0.0); ap.add_argument("--seconds", type=float)
     ap.add_argument("--out"); ap.add_argument("--project"); ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--master"); ap.add_argument("--world", choices=["chase", "track", "highway"]); ap.add_argument("--swap", default="night")
+    ap.add_argument("--world-in", default=""); ap.add_argument("--under"); ap.add_argument("--under-offset", type=float, default=0.0)
     a = ap.parse_args()
+    if a.master:                                        # the set player's rehearsal masters (Jax's mixes, 2026-12-12)
+        import glob, re
+        folder = os.path.expanduser("~/Documents/Bitwig Studio/Projects/JS_set-player/masters")
+        mixes = sorted(glob.glob(os.path.join(folder, f"{a.master} REHEARSAL v*.wav")), key=lambda f: int(re.search(r"v(\d+)\.wav$", f).group(1)))
+        if not mixes:
+            sys.exit(f"no rehearsal master: nothing named '{a.master} REHEARSAL v<n>.wav' in {folder}")
+        a.audio = mixes[-1]; a.note = a.note or re.search(r"(REHEARSAL v\d+)\.wav$", mixes[-1]).group(1).upper().replace("REHEARSAL", "MIX")
     if a.audio:
         a.note = a.note or "STAND-IN AUDIO"
     elif not a.no_audio:
@@ -150,8 +199,21 @@ def main():
         cmd += ["-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    reading = yaml.safe_load(open(os.path.join(SHOW, "marks", f"{a.track}.yaml")))
+    world = World(a.world, a.swap, reading) if a.world else None
+    under = Under(a.under, a.under_offset, a.start) if a.under else None
+    kinds = set(filter(None, a.world_in.split(",")))
+    def family(t):
+        fam = None
+        for s in m["sections"]:
+            if t >= s["at"] - 1e-6: fam = s["family"]
+        return fam
     for n in range(int(dur * FPS)):
-        p.stdin.write(frame(m, a.start + n / FPS, slate))
+        t = a.start + n / FPS
+        base = under.next() if under else None
+        if world and (not under or family(t) in kinds or (not kinds)):
+            base = world.frame(t, int(round(t * FPS)))
+        p.stdin.write(frame(m, t, slate, base))
     p.stdin.close(); p.wait()
     print(f"wrote {out} ({dur:.1f} s)")
 
