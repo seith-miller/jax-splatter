@@ -160,6 +160,9 @@ def wolf_body(d, a, hx, hy, wounds=()):
     # the back: a hump of shoulder behind the head, ragged with fur
     back = [(-12, 42), (-2, 32), (12, 26), (28, 26), (42, 34), (50, 52), (46, 72), (30, 86), (8, 90), (-12, 88)]
     d.polygon(o(back), fill=C["Y"])
+    d.ellipse(o([(-28, 40), (4, 90)]), fill=C["Y"]); d.arc(o([(-28, 40), (4, 90)]), 180, 285, fill=C["B"])      # the rump and a rag of tail:
+    d.polygon(o([(-24, 58), (-46, 44 + st // 2), (-40, 62 + st // 2), (-26, 72)]), fill=C["Y"])                       # off the screen's edge in the chase,
+    d.line(o([(-24, 58), (-46, 44 + st // 2)]), fill=C["B"])                                                          # seen whole on the track
     for i, (x, y) in enumerate([(-8, 38), (0, 31), (8, 27), (16, 25), (24, 25), (32, 28), (38, 32)]):
         d.polygon(o([(x - 3, y + 3), (x + (i % 2) * 2 - 2, y - 5 - (i % 3)), (x + 3, y + 3)]), fill=C["Y"])
         d.line(o([(x - 3, y + 2), (x + (i % 2) * 2 - 2, y - 5 - (i % 3))]), fill=C["B"])
