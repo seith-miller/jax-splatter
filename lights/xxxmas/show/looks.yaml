@@ -8,6 +8,12 @@
 #   upSR  - the up light in the stage RIGHT box (with the fog machine)
 #           Between them, the only light on Jax's face. Two roles, so one
 #           side can play alone.
+#           THE MERCH TABLE FOLLOWS THE STAGE (Jax, 2026-12-11): the wash on
+#           the table rides upSL and the par under it rides upSR, over the
+#           wireless DMX link. So the table is the up lights' colour, it
+#           alternates top / underneath with the verses, it is white on
+#           `talk`, and it is OUT whenever both up lights are (`dark`,
+#           blackout, the end of a number).
 #   back  - the two pars on the T-bar, over the screen, pointing downstage:
 #           backlight and beams
 #   fog   - the fog machine's own light, up its plume
@@ -20,8 +26,8 @@
 # None of these is ratified; Jax's eye in the pre-visualization decides.
 
 roles:
-  upSL: [parR]         # the handle is the home rig's name; the light is stage LEFT
-  upSR: [parL]
+  upSL: [parR, bar2]       # the handle is the home rig's name; the light is stage LEFT. bar2: the wash ON the merch table
+  upSR: [parL, tbarSlim]   # tbarSlim: the par UNDER the merch table
   back: [tbarA1, tbarA2, tbarB1, tbarB2]
   fog:  [fog]
 

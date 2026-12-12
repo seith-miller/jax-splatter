@@ -21,6 +21,11 @@ mounts:
   boxL: {kind: table, at: [ 5.0, 1.0], size: [1.83, 1.17], height: 0.75}
   # crossbar just over the top of the picture (deck 1.5 + 3.0 + 4.1); the screen hangs from it
   tbar: {kind: tbar, at: [0, 8.7], height: 8.9, span: 6.0}
+  # THE MERCH TABLE (Jax, 2026-12-11). WHERE it stands is a GUESS: on the floor
+  # against the stage left wall, its near end 3 ft out from the front of the
+  # stage. A 6 x 2.5 ft folding table, top 2.5 ft off the floor (the builder
+  # measures a table from the deck, hence height 1.0; its legs stop short).
+  merch: {kind: table, at: [9.5, -6.0], size: [2.5, 6.0], height: 1.0}
 
 fixtures:
   # THE UP LIGHTS - one per box, firing ACROSS the stage, never upstage.
@@ -43,6 +48,16 @@ fixtures:
   tbarA2: {mount: tbar, at: [-2.55, 8.5, 8.75], aim: {pan: 12,  tilt: -38}, body: none, beam: {angle: 35}}
   tbarB1: {mount: tbar, at: [ 2.75, 8.5, 8.75], aim: {pan: -12, tilt: -38}, body: head, beam: {angle: 35}}
   tbarB2: {mount: tbar, at: [ 2.55, 8.5, 8.75], aim: {pan: -12, tilt: -38}, body: none, beam: {angle: 35}}
+  # THE MERCH TABLE PAIR - both DMX over the wireless dongle, following the up
+  # lights: the wash rides upSL, the par rides upSR (show/looks.yaml).
+  # Which goes on top and which underneath is my choice, not Jax's; swap freely.
+  #   the wash ON the table, at the wall side, flat on its back edge and tipped
+  #   up the wall behind: the sign and the goods read by its bounce
+  #   the par UNDER the table, on the floor, firing out toward the room along
+  #   the floor: a glow from below, nothing above knee height
+  # Both point away from the stage; neither can reach the screen.
+  bar2:     {mount: merch, at: [10.4, -6.0, 2.65], aim: {pan: 90,  tilt: 55}, body: bar,  beam: {power: 40}}
+  tbarSlim: {mount: merch, at: [10.0, -6.0, 0.4],  aim: {pan: -90, tilt: -8}, body: slim, beam: {angle: 23, power: 60}}
   # THE FOG - in the stage right box, straight up through the grate; its own light fires up the plume
   fog: {mount: boxR, at: [-5.5, 1.0, 2.1], aim: {pan: 0, tilt: 90}, body: fog, beam: {angle: 75}}
 
@@ -50,6 +65,10 @@ dressing:
   performers:
     - {label: jax, at: [0, 3.0], dress: "#EA3E86"}
   mic: {at: [0, 2.2]}
+  # NOT DRAWN, NOT ON DMX: two clamp shop lights, one red bulb and one blue
+  # (Jax, 2026-12-11). Plugged into the wall, on all night: the table's
+  # only light when the stage is dark. Where they hang is
+  # not decided. See ../fixtures.md.
   # The EX3210 at the offstage end of the stage left box: 9.4 ft from the
   # middle of the screen, turned 35 degrees toward centre. Zoom wide. See ../README.md for what
   # this costs in keystone and where the picture really lands.

@@ -81,6 +81,18 @@ Roles ([show/looks.yaml](show/looks.yaml)); the up lights are two roles, `upSL` 
   make beams in the fog, and their centres land on the front edge of the
   stage, below the crowd's eyes.
 - **fog** — the machine's own light, straight up its plume.
+- **the merch table** (Jax, 2026-12-11) — the wash on the table and the
+  par under it **follow the stage**, over the wireless DMX dongle. The
+  wash is in the `upSL` role and the par in `upSR`, so the table takes the
+  up lights' colour and level, swaps top for underneath as the verses swap
+  sides, goes white on `talk`, and goes out whenever both up lights do:
+  `dark`, blackout, and the end of a number. Which light is on top and
+  where the table stands are starting points. The wireless link is not
+  tested.
+
+Two clamp shop lights with a red and a blue bulb also come. They are on
+wall power, not DMX, and are not drawn: when the stage is dark they are
+the only light on the table.
 
 **The picture comes first:** any look that plays under video keeps `ups`
 at or under 0.6.
@@ -161,7 +173,7 @@ right channels, right beats, locked to the player's position).
 | | What | How |
 |---|---|---|
 | 1 | The cable is seen | `./run.sh --check` prints a `/dev/tty.usbserial…` port |
-| 2 | Each light answers its address | open http://127.0.0.1:8730 and raise one fixture at a time. The patch is this show's own [rig.yaml](rig.yaml), read off the fixtures 2026-11-29: up light stage left 21, stage right 51 (8-channel RGBW); T-bar stage right 61 (+64), stage left 71 (+74); fog 91 |
+| 2 | Each light answers its address | open http://127.0.0.1:8730 and raise one fixture at a time. The patch is this show's own [rig.yaml](rig.yaml), read off the fixtures 2026-11-29: up light stage left 21, stage right 51 (8-channel RGBW); T-bar stage right 61 (+64), stage left 71 (+74); fog 91. Merch table: wash 11, par 81, neither read off the unit |
 | 3 | Which unit is `parR` | never identified: the rig file says "which physical light is this?" It must be the stage LEFT up light |
 | 4 | The up lights are in 8-channel RGBW mode, program channel at 0 | on the units' menus; any other mode means wrong colours at the same address |
 | 5 | The T-bar pars' pixel addresses | `rig.yaml` has 61/66/71/74; at MULTIPASS the same units answered 61/64/71/74 |
