@@ -4,7 +4,8 @@ him turning round to throw things, and Snarlemange in the rear-view mirror. Same
     a new section     the country changes (city / works / falls)
     a chorus starts   a gantry goes over exactly on the note; a moment later he comes through it, in the mirror
     TITLE, odd        his eyes flare in the mirror, and the beams come over the roof and land on the road ahead
-    TITLE, even       Dead Air turns round and throws something over our heads; in the mirror it goes off on him, and the hide comes away there
+    TITLE, even       by turns: Dead Air turns round and throws something over our heads, or Jax turns round and puts three
+                      shots into him, still driving; in the mirror it lands, and the hide comes away there
     every other bar   something slower in the lane; the car is round it on the downbeat"""
 import math
 from pathlib import Path
@@ -25,7 +26,7 @@ LANDS = {"city": "G", "works": "R", "falls": "K"}
 def direct(reading):
     show = nes.direct(reading)
     secs = reading["sections"]; bar = (secs[-1]["at"] - secs[0]["at"]) / (secs[-1]["bar"] - secs[0]["bar"])
-    show["traffic"] = []; k = 0; at = secs[0]["at"] + 2 * bar
+    show["beat"] = bar / 4; show["traffic"] = []; k = 0; at = secs[0]["at"] + 2 * bar
     while at < secs[-1]["at"]:
         if all(abs(at - la) > 1.5 for la, _ in show["laser"]) and all(not (-3.2 < at - st < 1.0) for st in show["stairs"]):
             show["traffic"].append((at, 1 if k % 2 else -1)); k += 1
@@ -54,10 +55,10 @@ def face(w, wounds, flare):
         _faces[key] = sprite(["".join(r) for r in rows])
     return _faces[key]
 
-def next_throw(show, t):                              # which rocket she is winding up for
-    return next((i for i, (at, _) in enumerate(show["rocket"]) if at - 1.1 <= t < at), 0)
+def next_throw(show, t):                              # which one she is winding up for
+    return next((i for i, (at, _) in enumerate(show["rocket"]) if i % 2 == 0 and at - 1.1 <= t < at), 0)
 def landed_now(show, t):                              # just thrown: her arm stays through
-    return any(at <= t < at + 0.6 for at, _ in show["rocket"])
+    return any(i % 2 == 0 and at <= t < at + 0.6 for i, (at, _) in enumerate(show["rocket"]))
 def thing(d, x, y, s, i):
     """What Dead Air throws: a video tape, a bottle, a remote, a boot. Whatever is in the car."""
     k = i % 4
@@ -68,7 +69,7 @@ def thing(d, x, y, s, i):
 
 def low(t, show=None):
     a = int(t * 12); tt = a / 12
-    turned = False; scene = "city"; charge, fire, k_fire, rocket, boom, landed, gantry, steer, traffic = 0, False, 0.0, None, None, [], None, 0.0, []
+    turned = False; jturn = False; flash = None; scene = "city"; charge, fire, k_fire, rocket, boom, landed, gantry, steer, traffic = 0, False, 0.0, None, None, [], None, 0.0, []
     if show:
         for at, name in show["scenes"]:
             if at <= t: scene = name
@@ -77,9 +78,14 @@ def low(t, show=None):
             if at - 0.08 <= t < at + dur: fire, k_fire = True, (t - at + 0.08) / (dur + 0.08)
             if at <= t < at + 0.5: steer += 0.35 * math.sin((t - at) / 0.5 * math.pi)
         for i, (at, dur) in enumerate(show["rocket"]):
-            if at - 0.6 <= t < at: rocket = ((t - (at - 0.6)) / 0.6, i)
             if at <= t < at + 0.45: boom = ((t - at) / 0.45, i)
             if at <= t: landed.append(i)
+            if i % 2:                                 # Jax's turn: three shots, a half-beat apart, the first on the note
+                if at - 0.7 <= t < at + show["beat"] + 0.5: jturn = True
+                for n in range(3):
+                    if 0 <= t - (at + n * show["beat"] / 2) < 0.13: flash = (n, i)
+                continue
+            if at - 0.6 <= t < at: rocket = ((t - (at - 0.6)) / 0.6, i)
             if at - 1.1 <= t < at + 0.6: turned = True
         for at in show["stairs"]:
             if at - 3.0 <= t < at + 1.2: gantry = at
@@ -164,20 +170,39 @@ def low(t, show=None):
     wx_, wy_ = 64, 97
     d.ellipse([wx_ - 30, wy_ - 18, wx_ + 30, wy_ + 18], outline=C["Y"], width=3); d.ellipse([wx_ - 30, wy_ - 18, wx_ + 30, wy_ + 18], outline=C["T"])
     han = math.radians(-32) + steer * 0.7; hx_, hy_ = wx_ + 30 * math.cos(han), wy_ + 18 * math.sin(han)
-    # Jax, from behind: the cap, bare shoulders, the harness across his back
     jx = 64 + lean
-    d.line([(jx - 20, 106), (18, 108), (6, 113)], fill=C["T"], width=5); d.line([(22, 107), (15, 109)], fill=C["Y"], width=6)      # his left arm, along the door
-    d.rectangle([3, 111, 8, 116], fill=C["T"])
-    d.polygon([(jx - 26, 116), (jx - 20, 101), (jx + 20, 101), (jx + 26, 116)], fill=C["T"])
-    d.line([(jx - 14, 101), (jx, 110), (jx + 14, 101)], fill=C["I"], width=2); d.line([(jx - 24, 111), (jx + 24, 111)], fill=C["I"], width=2); d.line([(jx, 110), (jx, 116)], fill=C["I"], width=2)
-    d.ellipse([jx - 2, 108, jx + 2, 112], outline=C["W"])
-    d.rectangle([jx - 4, 95, jx + 4, 101], fill=C["T"]); d.rectangle([jx - 10, 82, jx + 10, 96], fill=C["T"]); d.line([(jx - 10, 82), (jx - 10, 96)], fill=C["Y"])
-    d.point([(jx - 11, 89), (jx + 11, 89)], C["T"])
-    d.rectangle([jx - 11, 78, jx + 11, 84], fill=C["Y"]); d.rectangle([jx - 13, 73, jx + 13, 78], fill=C["Y"]); d.line([(jx - 11, 84), (jx + 11, 84)], fill=C["I"]); d.line([(jx - 13, 73), (jx + 13, 73)], fill=C["T"])
-    d.line([(jx - 11, 81), (jx + 11, 81)], fill=C["I"])
-    d.line([(jx + 21, 104), (hx_ + 3, hy_ + 9), (hx_, hy_)], fill=C["T"], width=5); d.line([(hx_ + 2, hy_ + 7), (hx_ + 1, hy_ + 3)], fill=C["Y"], width=6)     # the driving arm
-    d.rectangle([hx_ - 4, hy_ - 4, hx_ + 3, hy_ + 2], fill=C["T"])
-    for i in range(3): d.line([hx_ - 3 + i * 3, hy_ - 4, hx_ - 3 + i * 3, hy_ - 1], fill=C["Y"])
+    if not jturn:
+        # Jax, from behind: the cap, bare shoulders, the harness across his back
+        d.line([(jx - 20, 106), (18, 108), (6, 113)], fill=C["T"], width=5); d.line([(22, 107), (15, 109)], fill=C["Y"], width=6)      # his left arm, along the door
+        d.rectangle([3, 111, 8, 116], fill=C["T"])
+        d.polygon([(jx - 26, 116), (jx - 20, 101), (jx + 20, 101), (jx + 26, 116)], fill=C["T"])
+        d.line([(jx - 14, 101), (jx, 110), (jx + 14, 101)], fill=C["I"], width=2); d.line([(jx - 24, 111), (jx + 24, 111)], fill=C["I"], width=2); d.line([(jx, 110), (jx, 116)], fill=C["I"], width=2)
+        d.ellipse([jx - 2, 108, jx + 2, 112], outline=C["W"])
+        d.rectangle([jx - 4, 95, jx + 4, 101], fill=C["T"]); d.rectangle([jx - 10, 82, jx + 10, 96], fill=C["T"]); d.line([(jx - 10, 82), (jx - 10, 96)], fill=C["Y"])
+        d.point([(jx - 11, 89), (jx + 11, 89)], C["T"])
+        d.rectangle([jx - 11, 78, jx + 11, 84], fill=C["Y"]); d.rectangle([jx - 13, 73, jx + 13, 78], fill=C["Y"]); d.line([(jx - 11, 84), (jx + 11, 84)], fill=C["I"]); d.line([(jx - 13, 73), (jx + 13, 73)], fill=C["T"])
+        d.line([(jx - 11, 81), (jx + 11, 81)], fill=C["I"])
+        d.line([(jx + 21, 104), (hx_ + 3, hy_ + 9), (hx_, hy_)], fill=C["T"], width=5); d.line([(hx_ + 2, hy_ + 7), (hx_ + 1, hy_ + 3)], fill=C["Y"], width=6)     # the driving arm
+        d.rectangle([hx_ - 4, hy_ - 4, hx_ + 3, hy_ + 2], fill=C["T"])
+        for i in range(3): d.line([hx_ - 3 + i * 3, hy_ - 4, hx_ - 3 + i * 3, hy_ - 1], fill=C["Y"])
+    else:                                             # Jax turned round in his seat: the left hand has the wheel, the right has a gun
+        lx_, ly_ = wx_ + 30 * math.cos(math.radians(200) + steer * 0.7), wy_ + 18 * math.sin(math.radians(200) + steer * 0.7)
+        d.line([(jx - 21, 105), (lx_ + 2, ly_ + 6), (lx_, ly_)], fill=C["T"], width=5); d.rectangle([lx_ - 3, ly_ - 4, lx_ + 4, ly_ + 2], fill=C["T"]); d.line([(lx_ + 1, ly_ + 5), (lx_ + 1, ly_ + 3)], fill=C["Y"], width=6)
+        d.polygon([(jx - 26, 116), (jx - 20, 101), (jx + 20, 101), (jx + 26, 116)], fill=C["T"])
+        d.line([(jx - 15, 101), (jx, 109)], fill=C["I"], width=2); d.line([(jx + 15, 101), (jx, 109)], fill=C["I"], width=2); d.line([(jx - 24, 112), (jx + 24, 112)], fill=C["I"], width=2)
+        d.ellipse([jx - 2, 107, jx + 2, 111], fill=C["T"], outline=C["W"])
+        d.rectangle([jx - 4, 95, jx + 4, 101], fill=C["T"]); d.rectangle([jx - 10, 83, jx + 10, 96], fill=C["T"]); d.line([(jx - 10, 97), (jx + 10, 97)], fill=C["Y"])
+        d.rectangle([jx - 9, 86, jx + 9, 89], fill=C["N"]); d.point([(jx - 6, 87), (jx + 4, 87)], C["W"]); d.line([(jx - 3, 93), (jx + 3, 93)], fill=C["Y"])     # shades, a straight mouth
+        d.rectangle([jx - 13, 73, jx + 13, 79], fill=C["Y"]); d.rectangle([jx - 11, 79, jx + 11, 82], fill=C["I"]); d.line([(jx - 13, 73), (jx + 13, 73)], fill=C["T"]); d.point((jx, 76), C["W"])
+        d.rectangle([jx - 12, 82, jx + 12, 84], fill=C["I"]); d.line([(jx - 8, 82), (jx - 3, 82)], fill=C["W"])                                           # the peak of the cap
+        kick = 3 if flash is not None else 0; gx_, gy_ = jx + 33, 96 - kick                                                                      # the gun, at us - past us, at him
+        d.line([(jx + 21, 105), (gx_ - 1, gy_ + 12)], fill=C["T"], width=6); d.line([(gx_ - 3, gy_ + 13), (gx_ - 1, gy_ + 10)], fill=C["Y"], width=7)
+        d.rectangle([gx_ - 5, gy_ + 1, gx_ + 4, gy_ + 9], fill=C["T"])
+        for k in range(3): d.line([gx_ - 4 + k * 3, gy_ + 5, gx_ - 4 + k * 3, gy_ + 9], fill=C["Y"])
+        d.rectangle([gx_ - 4, gy_ - 7, gx_ + 4, gy_ + 2], fill=C["Y"], outline=C["I"]); d.rectangle([gx_ - 1, gy_ - 4, gx_ + 1, gy_ - 2], fill=C["N"]); d.point((gx_, gy_ - 8), C["T"])
+        if flash is not None:
+            for k in range(8): an = k * math.pi / 4 + flash[0]; d.line([(gx_, gy_ - 3), (gx_ + 13 * math.cos(an), gy_ - 3 + 13 * math.sin(an))], fill=C["O"], width=2)
+            d.ellipse([gx_ - 6, gy_ - 9, gx_ + 6, gy_ + 3], fill=C["W"]); d.ellipse([gx_ - 2, gy_ - 5, gx_ + 2, gy_ - 1], fill=C["P"])
     # Dead Air beside him: the back of the set - or, when she turns to throw, the screen
     ax, ay = 136, 72 + bob
     d.polygon([(ax - 24, 116), (ax - 18, 102), (ax + 18, 102), (ax + 24, 116)], fill=C["T"]); d.rectangle([ax - 4, ay + 26, ax + 4, 102], fill=C["T"])
@@ -223,6 +248,9 @@ def low(t, show=None):
         k, i = boom; bx_, by_ = spot(i); r = int(3 + k * 9)
         for rr, c in ((r, "O"), (max(1, r - 3), "W" if k < 0.4 else "O"), (max(1, r - 6), "P")):
             if k < 0.75 or rr == r: md.ellipse([bx_ - rr, by_ - rr, bx_ + rr, by_ + rr], outline=C[c] if k > 0.5 else None, fill=None if k > 0.5 else C[c])
+    if flash is not None:                             # each shot lands, in the mirror
+        n, i = flash; bx_, by_ = spot(i); bx_ += (n - 1) * 5; by_ += (n % 2) * 3 - 1
+        for k in range(6): md.point((bx_ + (k * 5) % 7 - 3, by_ + (k * 3) % 5 - 2), C["W"] if k % 2 else C["O"])
     mf = np.asarray(mim)
     f[MY0:MY1, MX0:MX1] = mf[MY0:MY1, MX0:MX1]
     f[MY0 - 2:MY0, MX0 - 2:MX1 + 2] = C["Y"]; f[MY1:MY1 + 2, MX0 - 2:MX1 + 2] = C["Y"]; f[MY0:MY1, MX0 - 2:MX0] = C["Y"]; f[MY0:MY1, MX1:MX1 + 2] = C["Y"]
