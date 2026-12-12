@@ -1,0 +1,28 @@
+# nice_n_sleazy: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro G, inst C, break D, verse F, chorus D, outro A), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: nice_n_sleazy
+version: 0
+duration: 206.576
+bpm: 103.4
+first_beat: 0.0
+
+sections:
+  - {name: FI, kind: intro, family: intro, bar: 9, at: 18.569, color: G}
+  - {name: INST1, kind: inst, family: inst, bar: 13, at: 27.853, color: C}
+  - {name: BRK, kind: break, family: break, bar: 17, at: 37.137, color: D}
+  - {name: V1, kind: verse, family: verse, bar: 21, at: 46.422, color: F}
+  - {name: INST2, kind: inst, family: inst, bar: 35, at: 78.917, color: C}
+  - {name: CH1, kind: chorus, family: chorus, bar: 39, at: 88.201, color: D}
+  - {name: V2, kind: verse, family: verse, bar: 50, at: 113.733, color: F}
+  - {name: INST3, kind: inst, family: inst, bar: 58, at: 132.302, color: C}
+  - {name: CH2, kind: chorus, family: chorus, bar: 62, at: 141.586, color: D}
+  - {name: V3, kind: verse, family: verse, bar: 73, at: 167.118, color: F}
+  - {name: FO, kind: outro, family: outro, bar: 85, at: 194.971, color: A}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

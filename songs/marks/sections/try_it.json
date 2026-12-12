@@ -1,0 +1,76 @@
+{
+ "bpm": 130,
+ "source": "JS_try-it/TEMPO-KEY.txt",
+ "markers": [
+  {
+   "name": "INTRO",
+   "beats": 32,
+   "bar": 9
+  },
+  {
+   "name": "V1",
+   "beats": 96,
+   "bar": 25
+  },
+  {
+   "name": "PRE",
+   "beats": 128,
+   "bar": 33
+  },
+  {
+   "name": "CH1",
+   "beats": 144,
+   "bar": 37
+  },
+  {
+   "name": "V2",
+   "beats": 176,
+   "bar": 45
+  },
+  {
+   "name": "CH2",
+   "beats": 208,
+   "bar": 53
+  },
+  {
+   "name": "V3",
+   "beats": 272,
+   "bar": 69
+  },
+  {
+   "name": "INST",
+   "beats": 336,
+   "bar": 85
+  },
+  {
+   "name": "BR",
+   "beats": 368,
+   "bar": 93
+  },
+  {
+   "name": "V4",
+   "beats": 416,
+   "bar": 105
+  },
+  {
+   "name": "BRK",
+   "beats": 480,
+   "bar": 121
+  },
+  {
+   "name": "CH3",
+   "beats": 544,
+   "bar": 137
+  },
+  {
+   "name": "OUTRO",
+   "beats": 560,
+   "bar": 141
+  },
+  {
+   "name": "END",
+   "beats": 628,
+   "bar": 158
+  }
+ ]
+}

@@ -78,14 +78,64 @@ call.
 |---|---|---|
 | 1.0 | 2026-12-12 | First version. Draft until one number has been lit from it. |
 
+## Reading a track
+
+```bash
+# check a track and print what it says
+uv run --with mido --with pyyaml python songs/marks/marks.py "<project>/aligned/22 MARKS v1 midi.mid"
+
+# turn it into the number's lighting markers file, then the lighting timeline
+cd lights/xxxmas
+uv run --with mido --with pyyaml python from_marks.py rickys_hand "<project>/aligned/22 MARKS v1 midi.mid"
+uv run --with pyyaml python light_cues.py rickys_hand
+```
+
+[marks.py](marks.py) is the reader. It loads `marks.yaml`, reads the notes
+from the MIDI file and the sections from the cue markers, and lists
+everything wrong at once; it repairs nothing.
+
+**Where the cue markers and tempo come from:** a `markers.json` beside the
+MIDI file (what `bw markers` prints, plus `"bpm"`), or `--markers` and
+`--bpm`. To make that file, open **this song's** project in Bitwig and run
+the reader once with `--bridge`: it reads the markers and tempo off the open
+project and saves `markers.json`. The Bridge is never used without that
+flag. It reads whichever project is on screen, and on 2026-12-12 it paired
+Ricky's Hand's notes with another song's sections without any error.
+
+`lights/xxxmas/from_marks.py` writes the full reading to
+`lights/xxxmas/show/marks/<track>.yaml` and updates the number's markers
+file: sections move to their cue markers, and `hooks:` is rewritten from
+the `TITLE` notes, each with the length it was drawn. Colours, looks, fog
+and comments in that file are untouched. A song with no markers file gets a
+new one with a colour proposed for each kind of section, marked as a
+proposal.
+
+What lights do with each note today: sections and `TITLE` drive the
+timeline. The other notes are read, checked and saved in the reading, and
+nothing acts on them yet.
+
 ## Not built yet
 
-- **The reader.** Nothing loads `marks.yaml` or a `MARKS v1` file yet. It
-  will replace `video/rickys-hand/tools/hooks_from_midi.py` and the hand copy
-  of the sections in `lights/xxxmas/show/markers/`.
-- **Proof on Ricky's Hand.** Its sections, 24 title lines and two dark
-  sections already exist, so a clip drawn to this schema can be checked
-  against the lighting already built. Its `HOOKS` track becomes the `TITLE`
-  notes.
+- **Rules for the other notes** (`SILENCE`, `PEAK`, `ENTER`, `ENERGY` and
+  the rest): read, not yet acted on.
+- **Video**: `video/rehearsal/rehearsal.py` draws a rehearsal video for
+  any number straight from its reading. Each number's own video package
+  still takes its hooks from the lighting markers file, which
+  `from_marks.py` now writes.
+- **Ricky's Hand's cue markers from its own project.** Its real `MARKS v1`
+  track is read (24 title lines, at the times already on file), but against
+  the sections already in its markers file: no `markers.json` has been saved
+  from the project yet. `video/rickys-hand/tools/hooks_from_midi.py` is
+  superseded and goes when that is done.
 - **Sending the track live** to the rig over a MIDI port, in place of the
   export. That is when the reserved white keys get written.
+
+## Before a number's MARKS track exists
+
+[sections/](sections/) holds the sections of the eight numbers with no MARKS
+export yet, copied from the charts and project notes (2026-12-12). `-` in place
+of the MIDI file reads sections alone, so every number has a rehearsal video
+and a lighting timeline now. Those readings say `notes: NONE`; nothing in them
+says what happens inside a section. Colours in the new markers files are
+proposals by rule, not Jax's choices.
+

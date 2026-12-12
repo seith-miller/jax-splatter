@@ -1,0 +1,27 @@
+# be_your_man: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro A, verse F, chorus A, break D, outro G), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: be_your_man
+version: 0
+duration: 288.0
+bpm: 110
+first_beat: 0.0
+
+sections:
+  - {name: INTRO, kind: intro, family: intro, bar: 5, at: 8.727, color: A}
+  - {name: V1, kind: verse, family: verse, bar: 13, at: 26.182, color: F}
+  - {name: CH1, kind: chorus, family: chorus, bar: 29, at: 61.091, color: A}
+  - {name: BRK1, kind: break, family: break, bar: 45, at: 96.0, color: D}
+  - {name: V2, kind: verse, family: verse, bar: 53, at: 113.455, color: F}
+  - {name: CH2, kind: chorus, family: chorus, bar: 69, at: 148.364, color: A}
+  - {name: CH3, kind: chorus, family: chorus, bar: 85, at: 183.273, color: A}
+  - {name: BRK2, kind: break, family: break, bar: 101, at: 218.182, color: D}
+  - {name: CH4, kind: chorus, family: chorus, bar: 109, at: 235.636, color: A}
+  - {name: OUTRO, kind: outro, family: outro, bar: 125, at: 270.545, color: G}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

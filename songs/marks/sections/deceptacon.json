@@ -1,0 +1,76 @@
+{
+ "bpm": 160.45,
+ "source": "JS_deceptacon/TEMPO-KEY.txt",
+ "markers": [
+  {
+   "name": "INTRO",
+   "beats": 32,
+   "bar": 9
+  },
+  {
+   "name": "INST1",
+   "beats": 48,
+   "bar": 13
+  },
+  {
+   "name": "V1",
+   "beats": 144,
+   "bar": 37
+  },
+  {
+   "name": "CH1",
+   "beats": 176,
+   "bar": 45
+  },
+  {
+   "name": "INST2",
+   "beats": 208,
+   "bar": 53
+  },
+  {
+   "name": "V2",
+   "beats": 240,
+   "bar": 61
+  },
+  {
+   "name": "CH2",
+   "beats": 288,
+   "bar": 73
+  },
+  {
+   "name": "BRK1",
+   "beats": 320,
+   "bar": 81
+  },
+  {
+   "name": "INST3",
+   "beats": 352,
+   "bar": 89
+  },
+  {
+   "name": "V3",
+   "beats": 384,
+   "bar": 97
+  },
+  {
+   "name": "CH3",
+   "beats": 432,
+   "bar": 109
+  },
+  {
+   "name": "BRK2",
+   "beats": 456,
+   "bar": 115
+  },
+  {
+   "name": "OUTRO",
+   "beats": 488,
+   "bar": 123
+  },
+  {
+   "name": "END",
+   "beats": 520,
+   "bar": 131
+  }
+ ]
+}

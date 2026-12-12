@@ -62,27 +62,27 @@ cues:
 # vocal take, overrule all of it: move them in the HOOKS MIDI track
 # (JS_rickys-hand/aligned/21 HOOKS midi.mid) or here.
 hooks:
-  - {bar: 15, at: 37.333, section: V1, measured: true}
-  - {bar: 16, at: 40.0, section: V1, measured: true}
-  - {bar: 19, at: 48.0, section: V1, measured: true}
-  - {bar: 20, at: 50.667, section: V1, measured: true}
-  - {bar: 23, at: 58.667, section: V1, measured: true}
-  - {bar: 24, at: 61.333, section: V1, measured: true}
-  - {bar: 27, at: 69.333, section: CH1, measured: true}
-  - {bar: 28, at: 72.0, section: CH1, measured: true}
-  - {bar: 31, at: 80.0, section: CH1, measured: true}
-  - {bar: 32, at: 82.667, section: CH1, measured: true}
-  - {bar: 47, at: 122.667, section: V2, measured: true}
-  - {bar: 48, at: 125.333, section: V2, measured: true}
-  - {bar: 51, at: 133.333, section: V2, measured: true}
-  - {bar: 52, at: 136.0, section: V2, measured: true}
-  - {bar: 55, at: 144.0, section: V2, measured: true}
-  - {bar: 56, at: 146.667, section: V2, measured: true}
-  - {bar: 59, at: 154.667, section: CH2, measured: true}
-  - {bar: 60, at: 157.333, section: CH2, measured: true}
-  - {bar: 63, at: 165.333, section: CH2, measured: false}
-  - {bar: 64, at: 168.0, section: CH2, measured: false}
-  - {bar: 67, at: 176.0, section: CH2, measured: false}
-  - {bar: 68, at: 178.667, section: CH2, measured: false}
-  - {bar: 84, at: 221.333, section: TAG, measured: false}
-  - {bar: 85, at: 224.0, section: TAG, measured: false}
+  - {bar: 15, beat: 1.0, at: 37.333, dur: 1.0, section: V1, source: marks}
+  - {bar: 16, beat: 1.0, at: 40.0, dur: 1.0, section: V1, source: marks}
+  - {bar: 19, beat: 1.0, at: 48.0, dur: 1.0, section: V1, source: marks}
+  - {bar: 20, beat: 1.0, at: 50.667, dur: 1.0, section: V1, source: marks}
+  - {bar: 23, beat: 1.0, at: 58.667, dur: 1.0, section: V1, source: marks}
+  - {bar: 24, beat: 1.0, at: 61.333, dur: 1.0, section: V1, source: marks}
+  - {bar: 27, beat: 1.0, at: 69.333, dur: 1.0, section: CH1, source: marks}
+  - {bar: 28, beat: 1.0, at: 72.0, dur: 1.0, section: CH1, source: marks}
+  - {bar: 31, beat: 1.0, at: 80.0, dur: 1.0, section: CH1, source: marks}
+  - {bar: 32, beat: 1.0, at: 82.667, dur: 1.0, section: CH1, source: marks}
+  - {bar: 47, beat: 1.0, at: 122.667, dur: 1.0, section: V2, source: marks}
+  - {bar: 48, beat: 1.0, at: 125.333, dur: 1.0, section: V2, source: marks}
+  - {bar: 51, beat: 1.0, at: 133.333, dur: 1.0, section: V2, source: marks}
+  - {bar: 52, beat: 1.0, at: 136.0, dur: 1.0, section: V2, source: marks}
+  - {bar: 55, beat: 1.0, at: 144.0, dur: 1.0, section: V2, source: marks}
+  - {bar: 56, beat: 1.0, at: 146.667, dur: 1.0, section: V2, source: marks}
+  - {bar: 59, beat: 1.0, at: 154.667, dur: 1.0, section: CH2, source: marks}
+  - {bar: 60, beat: 1.0, at: 157.333, dur: 1.0, section: CH2, source: marks}
+  - {bar: 63, beat: 1.0, at: 165.333, dur: 1.0, section: CH2, source: marks}
+  - {bar: 64, beat: 1.0, at: 168.0, dur: 1.0, section: CH2, source: marks}
+  - {bar: 67, beat: 1.0, at: 176.0, dur: 1.0, section: CH2, source: marks}
+  - {bar: 68, beat: 1.0, at: 178.667, dur: 1.0, section: CH2, source: marks}
+  - {bar: 84, beat: 1.0, at: 221.333, dur: 1.0, section: TAG, source: marks}
+  - {bar: 85, beat: 1.0, at: 224.0, dur: 1.0, section: TAG, source: marks}
