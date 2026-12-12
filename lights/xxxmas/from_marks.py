@@ -1,7 +1,8 @@
 """A number's MARKS track -> its markers file, the one light_cues.py and the video read.
 
     uv run --with mido --with pyyaml python from_marks.py rickys_hand "<project>/aligned/22 MARKS v1 midi.mid"
-    ... --markers markers.json --bpm 90        as songs/marks/marks.py (default: markers.json beside it, else the Bridge)
+    ... --markers markers.json --bpm 90        as songs/marks/marks.py (default: markers.json beside the MIDI file)
+    ... --bridge                               take them from the project OPEN in Bitwig now, and save markers.json
     python3 light_cues.py rickys_hand          then: the lighting timeline
 
 It reads the track with songs/marks/marks.py (schema: songs/marks/marks.yaml) and
@@ -25,7 +26,7 @@ SHOW = HERE / "show"
 def hooks_block(reading):
     rows = reading["notes"].get("TITLE") or []
     return "hooks:\n" + "".join(
-        f"  - {{bar: {h['bar']}, beat: {h['beat']}, at: {h['at']}, dur: {h['dur']}, section: {h['section']}, measured: ear}}\n"
+        f"  - {{bar: {h['bar']}, beat: {h['beat']}, at: {h['at']}, dur: {h['dur']}, section: {h['section']}, source: marks}}\n"
         for h in rows)
 
 
@@ -63,11 +64,11 @@ def update(text, reading):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("track"); ap.add_argument("midi"); ap.add_argument("--markers"); ap.add_argument("--bpm", type=float)
-    ap.add_argument("--beats-per-bar", type=int, default=4)
+    ap.add_argument("--beats-per-bar", type=int, default=4); ap.add_argument("--bridge", action="store_true")
     a = ap.parse_args()
     path = SHOW / "markers" / f"{a.track}.yaml"
     try:
-        rows, bpm, src = marks.find_inputs(a.midi, a.markers, a.bpm)
+        rows, bpm, src = marks.find_inputs(a.midi, a.markers, a.bpm, a.bridge)
         reading = marks.read(a.midi, rows, bpm, beats_per_bar=a.beats_per_bar)
         new = update(path.read_text(), reading) if path.exists() else scaffold(a.track, reading)
     except marks.MarksError as err:

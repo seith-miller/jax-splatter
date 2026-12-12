@@ -5,9 +5,14 @@
     ... --bpm 90                   the tempo, when it is not in the markers file
     ... --out reading.yaml         write the reading there (default: print it)
 
-Where the markers and the tempo come from, in order: --markers / --bpm; a `markers.json` beside the MIDI
-file (it may carry "bpm"); the Bitwig Bridge - which reads whatever project is OPEN in Bitwig right now,
-so the right project has to be the one on screen. The reader says which it used.
+    ... --bridge                   take the markers and tempo from the project OPEN in Bitwig right now, and
+                                   save them as markers.json beside the MIDI file for every later read
+
+Where the markers and the tempo come from: --markers / --bpm, else a `markers.json` beside the MIDI file
+(what `bw markers` prints, plus "bpm"). The Bitwig Bridge is used ONLY with --bridge: it reads whichever
+project is on screen, and with a different song open it would marry one song's notes to another's sections
+without complaint (it did, 2026-12-12). So --bridge is run once, with the right project open, and the
+snapshot it saves is what every later read uses.
 
 It prints a READING: sections (from the markers) and notes (from the track), in bars, beats and seconds.
 Everything wrong is listed at once and then it stops with status 1; nothing is guessed or repaired.
@@ -36,13 +41,13 @@ def _bridge():
     return Bridge(timeout=2.0)
 
 
-def find_inputs(midi, markers=None, bpm=None):
-    """(markers list, bpm, where they came from). See the module docstring for the order."""
+def find_inputs(midi, markers=None, bpm=None, bridge=False):
+    """(markers list, bpm, where they came from). See the module docstring."""
     src, doc = None, None
     beside = Path(midi).with_name("markers.json")
     if markers:
         doc, src = json.loads(Path(markers).read_text()), str(markers)
-    elif beside.exists():
+    elif beside.exists() and not bridge:
         doc, src = json.loads(beside.read_text()), str(beside)
     if doc is not None:
         rows = doc["markers"] if isinstance(doc, dict) else doc
@@ -50,11 +55,15 @@ def find_inputs(midi, markers=None, bpm=None):
         if not bpm:
             raise MarksError([f"no tempo: pass --bpm or put \"bpm\" in {src}"])
         return rows, float(bpm), src
+    if not bridge:
+        raise MarksError([f"no cue markers: there is no markers.json beside {Path(midi).name}. With THIS song's project "
+                          f"open in Bitwig, run again with --bridge (it saves markers.json), or pass --markers and --bpm"])
     b = _bridge()
     rows = b.call("markers")["markers"]
     if not bpm:
         bpm = float(re.match(r"[\d.]+", str(b.call("transport")["tempo"])).group())
-    return rows, float(bpm), "the Bitwig Bridge (the project OPEN in Bitwig now)"
+    beside.write_text(json.dumps({"bpm": float(bpm), "markers": rows}, indent=1) + "\n")
+    return rows, float(bpm), f"the project open in Bitwig, saved to {beside}"
 
 
 def read_notes(midi):
@@ -190,9 +199,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("midi"); ap.add_argument("--markers"); ap.add_argument("--bpm", type=float)
     ap.add_argument("--out"); ap.add_argument("--beats-per-bar", type=int, default=4)
+    ap.add_argument("--bridge", action="store_true")
     a = ap.parse_args()
     try:
-        rows, bpm, src = find_inputs(a.midi, a.markers, a.bpm)
+        rows, bpm, src = find_inputs(a.midi, a.markers, a.bpm, a.bridge)
         reading = read(a.midi, rows, bpm, beats_per_bar=a.beats_per_bar)
     except MarksError as err:
         print(f"NOT READ - {len(err.problems)} problem(s):", file=sys.stderr)

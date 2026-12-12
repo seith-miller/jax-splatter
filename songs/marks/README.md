@@ -94,12 +94,13 @@ uv run --with pyyaml python light_cues.py rickys_hand
 from the MIDI file and the sections from the cue markers, and lists
 everything wrong at once; it repairs nothing.
 
-**Where the cue markers and tempo come from**, in order: `--markers` and
-`--bpm`; a `markers.json` beside the MIDI file (what `bw markers` prints,
-plus `"bpm"`); the Bitwig Bridge. The Bridge reads whichever project is
-**open in Bitwig at that moment**, so with no `markers.json` the right
-project has to be on screen. Saving `markers.json` into `aligned/` with the
-export removes that risk.
+**Where the cue markers and tempo come from:** a `markers.json` beside the
+MIDI file (what `bw markers` prints, plus `"bpm"`), or `--markers` and
+`--bpm`. To make that file, open **this song's** project in Bitwig and run
+the reader once with `--bridge`: it reads the markers and tempo off the open
+project and saves `markers.json`. The Bridge is never used without that
+flag. It reads whichever project is on screen, and on 2026-12-12 it paired
+Ricky's Hand's notes with another song's sections without any error.
 
 `lights/xxxmas/from_marks.py` writes the full reading to
 `lights/xxxmas/show/marks/<track>.yaml` and updates the number's markers
