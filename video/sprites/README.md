@@ -14,7 +14,7 @@ share the swatch, the tape pass, the glitch filter and the wounds.
 |---|---|---|
 | chase | [nes.py](nes.py) | a belt-scroller: Jax and Dead Air on foot down a floor with depth |
 | track | [track.py](track.py) | one car on a circuit seen from up and to the side, Snarlemange behind it |
-| highway | [highway.py](highway.py) | out through the windscreen: Jax's hands on the wheel, Dead Air beside him, Snarlemange in the rear-view mirror |
+| highway | [highway.py](highway.py) | from the back seat of a convertible: Jax driving one-handed, Dead Air beside him turning round to throw things, Snarlemange in the rear-view mirror |
 
 **Palette swaps** ([palette.py](palette.py)) recolour any world the way a
 cartridge reuses a sprite: `night` (as drawn), `blood`, `toxic`, `ice`,
