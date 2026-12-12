@@ -33,6 +33,6 @@ Direction only; nothing here is built unless it says so. Set order is in
 | 4 | Dead Souls | Variations on the moiré effect, tried in black and white. Stage dark except white spots, one light at a time. Fog before this number. |
 | 5 | Ricky's Hand | Keep the swirl and the hands; a track-racer cameo in the chant. |
 | 6 | Put Your Pussy On My Face | Swirls and glitter. |
-| 7 | Try It | Take the look of Urine Lux's MULTIPASS video (interzone `events/multipass/video/`, media in `gather:multipass/urine-lux/`). Her sung parts on screen if clips exist; Jax is bringing the lyrics. |
+| 7 | Try It | "Just throw something together" (Jax): the track racer in the `ice` palette swap. The Urine Lux footage idea is dropped; no video of her for it was found. |
 | 8 | Deceptacon | Fun and dancing: a 60s hippie dancing girl mixed with the video games. |
 | 9 | Be Your Man | Not decided. |
