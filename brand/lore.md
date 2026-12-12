@@ -75,6 +75,17 @@ feel, not a text. It leaks out through:
 
 If someone asks, Jax is from out of town.
 
+## Have you seen this man? (Jax, 2026-12-11)
+
+There is no fan club. The people who follow the act are investigators
+tracking a man who turns up, sells something and leaves, and who never
+looks the same twice. Shows are sightings, the mailing list is their
+bulletin, and their theories are never confirmed. It keeps the rule above:
+the act explains nothing, so they do. There is never a photo of him.
+
+Tone reference only: the amateur who tracks a stranger through history.
+Our own jokes, nobody else's characters or lines.
+
 ## Voice
 
 - Filthy, joyful, in on the joke. Never mean, never sad about it.
