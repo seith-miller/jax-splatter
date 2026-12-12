@@ -1,0 +1,27 @@
+# dead_souls: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro G, inst D, verse F, chorus A, break D, outro G), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: dead_souls
+version: 0
+duration: 286.154
+bpm: 104
+first_beat: 0.0
+
+sections:
+  - {name: INTRO, kind: intro, family: intro, bar: 9, at: 18.462, color: G}
+  - {name: INST1, kind: inst, family: inst, bar: 33, at: 73.846, color: D}
+  - {name: V1, kind: verse, family: verse, bar: 41, at: 92.308, color: F}
+  - {name: CH1, kind: chorus, family: chorus, bar: 49, at: 110.769, color: A}
+  - {name: INST2, kind: inst, family: inst, bar: 57, at: 129.231, color: D}
+  - {name: V2, kind: verse, family: verse, bar: 61, at: 138.462, color: F}
+  - {name: CH2, kind: chorus, family: chorus, bar: 69, at: 156.923, color: A}
+  - {name: BRK, kind: break, family: break, bar: 77, at: 175.385, color: D}
+  - {name: CH3, kind: chorus, family: chorus, bar: 93, at: 212.308, color: A}
+  - {name: OUTRO, kind: outro, family: outro, bar: 109, at: 249.231, color: G}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

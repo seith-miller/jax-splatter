@@ -1,0 +1,86 @@
+{
+ "bpm": 97,
+ "source": "record-producer-hq sessions/lust-for-life chart v2 (from the Bitwig cue markers). Renamed to schema names: INT->INTRO, BD->BRK, BD2->BRK2, PRE4->PRE3, HT (half time, sung)->OUTRO",
+ "markers": [
+  {
+   "name": "INTRO",
+   "beats": 32,
+   "bar": 9
+  },
+  {
+   "name": "RIFF",
+   "beats": 64,
+   "bar": 17
+  },
+  {
+   "name": "V1",
+   "beats": 80,
+   "bar": 21
+  },
+  {
+   "name": "PRE1",
+   "beats": 136,
+   "bar": 35
+  },
+  {
+   "name": "CH1",
+   "beats": 152,
+   "bar": 39
+  },
+  {
+   "name": "BRK",
+   "beats": 176,
+   "bar": 45
+  },
+  {
+   "name": "RIFF2",
+   "beats": 208,
+   "bar": 53
+  },
+  {
+   "name": "V2",
+   "beats": 224,
+   "bar": 57
+  },
+  {
+   "name": "PRE2",
+   "beats": 280,
+   "bar": 71
+  },
+  {
+   "name": "CH2",
+   "beats": 296,
+   "bar": 75
+  },
+  {
+   "name": "BRK2",
+   "beats": 320,
+   "bar": 81
+  },
+  {
+   "name": "CH3",
+   "beats": 352,
+   "bar": 89
+  },
+  {
+   "name": "PRE3",
+   "beats": 384,
+   "bar": 97
+  },
+  {
+   "name": "CH4",
+   "beats": 400,
+   "bar": 101
+  },
+  {
+   "name": "OUTRO",
+   "beats": 432,
+   "bar": 109
+  },
+  {
+   "name": "END",
+   "beats": 496,
+   "bar": 125
+  }
+ ]
+}

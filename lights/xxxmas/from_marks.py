@@ -2,6 +2,7 @@
 
     uv run --with mido --with pyyaml python from_marks.py rickys_hand "<project>/aligned/22 MARKS v1 midi.mid"
     ... --markers markers.json --bpm 90        as songs/marks/marks.py (default: markers.json beside the MIDI file)
+    python from_marks.py try_it - --markers ../../songs/marks/sections/try_it.json     no MARKS track yet: sections only
     ... --bridge                               take them from the project OPEN in Bitwig now, and save markers.json
     python3 light_cues.py rickys_hand          then: the lighting timeline
 
@@ -104,7 +105,7 @@ def main():
             print(f"  - {p}", file=sys.stderr)
         return 1
     (SHOW / "marks").mkdir(exist_ok=True)
-    (SHOW / "marks" / f"{a.track}.yaml").write_text(marks.dump(reading, Path(a.midi).name, src))
+    (SHOW / "marks" / f"{a.track}.yaml").write_text(marks.dump(reading, a.midi if a.midi == '-' else Path(a.midi).name, src))
     made = not path.exists()
     path.write_text(new)
     print(f"read: {marks.summary(reading)}")

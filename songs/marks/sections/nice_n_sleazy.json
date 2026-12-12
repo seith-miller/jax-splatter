@@ -1,0 +1,66 @@
+{
+ "bpm": 103.4,
+ "source": "record-producer-hq sessions/nice-n-sleazy log 2026-11-29 (markers re-placed in the project). A first guess from the bass line; INST numbered",
+ "markers": [
+  {
+   "name": "FI",
+   "beats": 32,
+   "bar": 9
+  },
+  {
+   "name": "INST1",
+   "beats": 48,
+   "bar": 13
+  },
+  {
+   "name": "BRK",
+   "beats": 64,
+   "bar": 17
+  },
+  {
+   "name": "V1",
+   "beats": 80,
+   "bar": 21
+  },
+  {
+   "name": "INST2",
+   "beats": 136,
+   "bar": 35
+  },
+  {
+   "name": "CH1",
+   "beats": 152,
+   "bar": 39
+  },
+  {
+   "name": "V2",
+   "beats": 196,
+   "bar": 50
+  },
+  {
+   "name": "INST3",
+   "beats": 228,
+   "bar": 58
+  },
+  {
+   "name": "CH2",
+   "beats": 244,
+   "bar": 62
+  },
+  {
+   "name": "V3",
+   "beats": 288,
+   "bar": 73
+  },
+  {
+   "name": "FO",
+   "beats": 336,
+   "bar": 85
+  },
+  {
+   "name": "END",
+   "beats": 356,
+   "bar": 90
+  }
+ ]
+}
