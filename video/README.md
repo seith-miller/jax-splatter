@@ -19,3 +19,20 @@ pipeline. What belongs here is direction and act-level material.
   rehearsal mix, `<project>/aligned/REHEARSAL MIX v<n>.wav`, exported from
   bar 1. `rehearsal.py <track> --project JS_<song>`.
 - [preprod.py](preprod.py) — the pre-production band every working copy carries.
+
+## Per number — what Jax has decided (2026-12-12)
+
+Direction only; nothing here is built unless it says so. Set order is in
+[record-producer-hq/setlist.md](https://github.com/seith-miller/record-producer-hq/blob/main/setlist.md).
+
+| # | Number | Decided |
+|---|---|---|
+| 1 | Lust For Life | The highway racer in parts, and a swinging go-go dancer psychedelic moment. Earlier work (film matte, v3) is on `video/lust-for-life`. |
+| 2 | Nice 'n' Sleazy | Stay with the film matte: ships, the bass line as a sea horizon. No sprites. |
+| 3 | Piss On Me | Played straight as an educational film: the Army hygiene film, Olympic diving and swimming. |
+| 4 | Dead Souls | Variations on the moiré effect, tried in black and white. Stage dark except white spots, one light at a time. Fog before this number. |
+| 5 | Ricky's Hand | Keep the swirl and the hands; a track-racer cameo in the chant. |
+| 6 | Put Your Pussy On My Face | Swirls and glitter. |
+| 7 | Try It | Take the look of Urine Lux's MULTIPASS video (interzone `events/multipass/video/`, media in `gather:multipass/urine-lux/`). Her sung parts on screen if clips exist; Jax is bringing the lyrics. |
+| 8 | Deceptacon | Fun and dancing: a 60s hippie dancing girl mixed with the video games. |
+| 9 | Be Your Man | Not decided. |
