@@ -1,0 +1,31 @@
+# piss_on_me: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro G, inst D, verse F, chorus A, break D, outro G), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: piss_on_me
+version: 0
+duration: 272.0
+bpm: 120
+first_beat: 0.0
+
+sections:
+  - {name: FI1, kind: intro, family: intro, bar: 7, at: 12.0, color: G}
+  - {name: FI2, kind: intro, family: intro, bar: 9, at: 16.0, color: G}
+  - {name: INST1, kind: inst, family: inst, bar: 17, at: 32.0, color: D}
+  - {name: V1, kind: verse, family: verse, bar: 25, at: 48.0, color: F}
+  - {name: CH1, kind: chorus, family: chorus, bar: 33, at: 64.0, color: A}
+  - {name: INST2, kind: inst, family: inst, bar: 41, at: 80.0, color: D}
+  - {name: V2, kind: verse, family: verse, bar: 49, at: 96.0, color: F}
+  - {name: CH2, kind: chorus, family: chorus, bar: 57, at: 112.0, color: A}
+  - {name: INST3, kind: inst, family: inst, bar: 65, at: 128.0, color: D}
+  - {name: CH3, kind: chorus, family: chorus, bar: 81, at: 160.0, color: A}
+  - {name: BRK, kind: break, family: break, bar: 89, at: 176.0, color: D}
+  - {name: V3, kind: verse, family: verse, bar: 105, at: 208.0, color: F}
+  - {name: CH4, kind: chorus, family: chorus, bar: 113, at: 224.0, color: A}
+  - {name: FO, kind: outro, family: outro, bar: 129, at: 256.0, color: G}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

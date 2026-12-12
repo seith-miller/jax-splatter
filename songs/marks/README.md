@@ -129,3 +129,13 @@ nothing acts on them yet.
   superseded and goes when that is done.
 - **Sending the track live** to the rig over a MIDI port, in place of the
   export. That is when the reserved white keys get written.
+
+## Before a number's MARKS track exists
+
+[sections/](sections/) holds the sections of the eight numbers with no MARKS
+export yet, copied from the charts and project notes (2026-12-12). `-` in place
+of the MIDI file reads sections alone, so every number has a rehearsal video
+and a lighting timeline now. Those readings say `notes: NONE`; nothing in them
+says what happens inside a section. Colours in the new markers files are
+proposals by rule, not Jax's choices.
+

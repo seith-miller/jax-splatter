@@ -1,0 +1,81 @@
+{
+ "bpm": 120,
+ "source": "record-producer-hq sessions/piss-on-me chart map (from the Bitwig cue markers, which are still mixed case). Renamed: FI Drums->FI1, FI All->FI2, INST CH->INST1-3, BD->BRK, FO ALL->FO",
+ "markers": [
+  {
+   "name": "FI1",
+   "beats": 24,
+   "bar": 7
+  },
+  {
+   "name": "FI2",
+   "beats": 32,
+   "bar": 9
+  },
+  {
+   "name": "INST1",
+   "beats": 64,
+   "bar": 17
+  },
+  {
+   "name": "V1",
+   "beats": 96,
+   "bar": 25
+  },
+  {
+   "name": "CH1",
+   "beats": 128,
+   "bar": 33
+  },
+  {
+   "name": "INST2",
+   "beats": 160,
+   "bar": 41
+  },
+  {
+   "name": "V2",
+   "beats": 192,
+   "bar": 49
+  },
+  {
+   "name": "CH2",
+   "beats": 224,
+   "bar": 57
+  },
+  {
+   "name": "INST3",
+   "beats": 256,
+   "bar": 65
+  },
+  {
+   "name": "CH3",
+   "beats": 320,
+   "bar": 81
+  },
+  {
+   "name": "BRK",
+   "beats": 352,
+   "bar": 89
+  },
+  {
+   "name": "V3",
+   "beats": 416,
+   "bar": 105
+  },
+  {
+   "name": "CH4",
+   "beats": 448,
+   "bar": 113
+  },
+  {
+   "name": "FO",
+   "beats": 512,
+   "bar": 129
+  },
+  {
+   "name": "END",
+   "beats": 544,
+   "bar": 137
+  }
+ ]
+}

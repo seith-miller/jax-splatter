@@ -1,0 +1,30 @@
+# deceptacon: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro G, inst C, verse D, chorus F, break D, outro G), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: deceptacon
+version: 0
+duration: 194.453
+bpm: 160.45
+first_beat: 0.0
+
+sections:
+  - {name: INTRO, kind: intro, family: intro, bar: 9, at: 11.966, color: G}
+  - {name: INST1, kind: inst, family: inst, bar: 13, at: 17.95, color: C}
+  - {name: V1, kind: verse, family: verse, bar: 37, at: 53.849, color: D}
+  - {name: CH1, kind: chorus, family: chorus, bar: 45, at: 65.815, color: F}
+  - {name: INST2, kind: inst, family: inst, bar: 53, at: 77.781, color: C}
+  - {name: V2, kind: verse, family: verse, bar: 61, at: 89.748, color: D}
+  - {name: CH2, kind: chorus, family: chorus, bar: 73, at: 107.697, color: F}
+  - {name: BRK1, kind: break, family: break, bar: 81, at: 119.663, color: D}
+  - {name: INST3, kind: inst, family: inst, bar: 89, at: 131.63, color: C}
+  - {name: V3, kind: verse, family: verse, bar: 97, at: 143.596, color: D}
+  - {name: CH3, kind: chorus, family: chorus, bar: 109, at: 161.546, color: F}
+  - {name: BRK2, kind: break, family: break, bar: 115, at: 170.52, color: D}
+  - {name: OUTRO, kind: outro, family: outro, bar: 123, at: 182.487, color: G}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

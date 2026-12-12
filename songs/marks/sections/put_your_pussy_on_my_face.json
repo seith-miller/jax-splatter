@@ -1,0 +1,46 @@
+{
+ "bpm": 107,
+ "source": "record-producer-hq sessions/put-your-pussy-on-my-face log 2026-11-28 (form from the mix; cue markers set to match)",
+ "markers": [
+  {
+   "name": "INTRO",
+   "beats": 32,
+   "bar": 9
+  },
+  {
+   "name": "V1",
+   "beats": 48,
+   "bar": 13
+  },
+  {
+   "name": "CH1",
+   "beats": 112,
+   "bar": 29
+  },
+  {
+   "name": "BRK",
+   "beats": 144,
+   "bar": 37
+  },
+  {
+   "name": "V2",
+   "beats": 176,
+   "bar": 45
+  },
+  {
+   "name": "CH2",
+   "beats": 240,
+   "bar": 61
+  },
+  {
+   "name": "OUTRO",
+   "beats": 304,
+   "bar": 77
+  },
+  {
+   "name": "END",
+   "beats": 320,
+   "bar": 81
+  }
+ ]
+}

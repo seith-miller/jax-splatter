@@ -1,0 +1,32 @@
+# lust_for_life: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro G, riff C, verse F, pre C, chorus F, break D, outro A), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: lust_for_life
+version: 0
+duration: 306.804
+bpm: 97
+first_beat: 0.0
+
+sections:
+  - {name: INTRO, kind: intro, family: intro, bar: 9, at: 19.794, color: G}
+  - {name: RIFF, kind: riff, family: inst, bar: 17, at: 39.588, color: C}
+  - {name: V1, kind: verse, family: verse, bar: 21, at: 49.485, color: F}
+  - {name: PRE1, kind: pre, family: pre, bar: 35, at: 84.124, color: C}
+  - {name: CH1, kind: chorus, family: chorus, bar: 39, at: 94.021, color: F}
+  - {name: BRK, kind: break, family: break, bar: 45, at: 108.866, color: D}
+  - {name: RIFF2, kind: riff, family: inst, bar: 53, at: 128.66, color: C}
+  - {name: V2, kind: verse, family: verse, bar: 57, at: 138.557, color: F}
+  - {name: PRE2, kind: pre, family: pre, bar: 71, at: 173.196, color: C}
+  - {name: CH2, kind: chorus, family: chorus, bar: 75, at: 183.093, color: F}
+  - {name: BRK2, kind: break, family: break, bar: 81, at: 197.938, color: D}
+  - {name: CH3, kind: chorus, family: chorus, bar: 89, at: 217.732, color: F}
+  - {name: PRE3, kind: pre, family: pre, bar: 97, at: 237.526, color: C}
+  - {name: CH4, kind: chorus, family: chorus, bar: 101, at: 247.423, color: F}
+  - {name: OUTRO, kind: outro, family: outro, bar: 109, at: 267.216, color: A}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

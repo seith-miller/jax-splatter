@@ -1,0 +1,24 @@
+# put_your_pussy_on_my_face: structure read from its MARKS track by lights/xxxmas/from_marks.py.
+# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.
+# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by
+# Jax: one colour per kind of section (intro A, verse F, chorus A, break D, outro G), and neighbouring
+# sections from different colour families. Change a letter here and build again.
+track: put_your_pussy_on_my_face
+version: 0
+duration: 179.439
+bpm: 107
+first_beat: 0.0
+
+sections:
+  - {name: INTRO, kind: intro, family: intro, bar: 9, at: 17.944, color: A}
+  - {name: V1, kind: verse, family: verse, bar: 13, at: 26.916, color: F}
+  - {name: CH1, kind: chorus, family: chorus, bar: 29, at: 62.804, color: A}
+  - {name: BRK, kind: break, family: break, bar: 37, at: 80.748, color: D}
+  - {name: V2, kind: verse, family: verse, bar: 45, at: 98.692, color: F}
+  - {name: CH2, kind: chorus, family: chorus, bar: 61, at: 134.579, color: A}
+  - {name: OUTRO, kind: outro, family: outro, bar: 77, at: 170.467, color: G}
+
+cues: []
+
+# Every title line, from the TITLE notes. Generated: move the notes, not these.
+hooks:

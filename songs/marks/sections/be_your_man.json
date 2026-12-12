@@ -1,0 +1,61 @@
+{
+ "bpm": 110,
+ "source": "the cue markers of JS_your-man, read from the open project over the Bitwig Bridge 2026-12-12 (the producer thread's reading of the 2024 stems, set 12-11). BRK twice -> BRK1, BRK2",
+ "markers": [
+  {
+   "name": "INTRO",
+   "beats": 16,
+   "bar": 5
+  },
+  {
+   "name": "V1",
+   "beats": 48,
+   "bar": 13
+  },
+  {
+   "name": "CH1",
+   "beats": 112,
+   "bar": 29
+  },
+  {
+   "name": "BRK1",
+   "beats": 176,
+   "bar": 45
+  },
+  {
+   "name": "V2",
+   "beats": 208,
+   "bar": 53
+  },
+  {
+   "name": "CH2",
+   "beats": 272,
+   "bar": 69
+  },
+  {
+   "name": "CH3",
+   "beats": 336,
+   "bar": 85
+  },
+  {
+   "name": "BRK2",
+   "beats": 400,
+   "bar": 101
+  },
+  {
+   "name": "CH4",
+   "beats": 432,
+   "bar": 109
+  },
+  {
+   "name": "OUTRO",
+   "beats": 496,
+   "bar": 125
+  },
+  {
+   "name": "END",
+   "beats": 528,
+   "bar": 133
+  }
+ ]
+}
