@@ -24,7 +24,8 @@ import yaml
 
 SHOW = Path(__file__).resolve().parent / "show"
 ACCENTS = "ABCDEFG"
-HOOK_LEN = 1.08      # seconds: 1.6 beats at 90, measured off the reference vocal
+HOOK_LEN = 1.08      # seconds: 1.6 beats at 90, measured off the reference vocal. Only for a hook with no `dur` of
+                     # its own; hooks read from a MARKS track (from_marks.py) carry the length Jax drew.
 TAIL = 2.0           # beats of dark at the end of every section, as the picture fades
 
 
@@ -46,6 +47,7 @@ def build(track):
     out.append({"name": "top", "at": 0.0, "look": "dark"})
     for i, s in enumerate(secs):
         end = secs[i + 1]["at"] if i + 1 < len(secs) else float(m["duration"])
+        assert s.get("color"), f"{s['name']}: no colour chosen yet (color: in markers/{track}.yaml)"
         base = f"screen-{s['color']}"
         if s["kind"] == "verse":
             base += "-sl" if verse % 2 == 0 else "-sr"       # rule 2: stage left first
@@ -55,14 +57,14 @@ def build(track):
             out.append({"name": s["name"], "at": round(s["at"], 3), "look": "dark"})
             continue
         if str(s.get("ups", "")).lower() == "quarters":                                          # rule 2b
-            hooks = [h["at"] for h in m.get("hooks") or [] if s["at"] <= h["at"] < end]
+            hooks = [(h["at"], float(h.get("dur", HOOK_LEN))) for h in m.get("hooks") or [] if s["at"] <= h["at"] < end]
             stop = end - TAIL * beat
             times = sorted({round(s["at"] + k * beat, 3) for k in range(int(round((stop - s["at"]) / beat)))}
-                           | {round(h, 3) for h in hooks} | {round(h + HOOK_LEN, 3) for h in hooks if h + HOOK_LEN < stop})
+                           | {round(h, 3) for h, _ in hooks} | {round(h + d, 3) for h, d in hooks if h + d < stop})
             last = None
             for t in times:
                 side = "-sl" if int((t - s["at"]) / beat + 0.01) % 2 == 0 else "-sr"
-                look = base + side + ("-hook" if any(h <= t + 1e-6 < h + HOOK_LEN for h in hooks) else "")
+                look = base + side + ("-hook" if any(h <= t + 1e-6 < h + d for h, d in hooks) else "")
                 assert look in looks, f"{look} is not a look"
                 assert looks[look]["upSL" if side == "-sl" else "upSR"]["color"] == complement(s["color"], palette)
                 if look != last:
@@ -75,7 +77,7 @@ def build(track):
         for h in (h for h in m.get("hooks") or [] if s["at"] <= h["at"] < end):                  # rule 3
             assert f"{base}-hook" in looks, f"{base}-hook is not a look"
             out.append({"name": f"{s['name']} hook bar {h['bar']}", "at": round(h["at"], 3), "look": f"{base}-hook"})
-            out.append({"name": s["name"], "at": round(h["at"] + HOOK_LEN, 3), "look": base})
+            out.append({"name": s["name"], "at": round(h["at"] + float(h.get("dur", HOOK_LEN)), 3), "look": base})
         out.append({"name": f"{s['name']} tail", "at": round(end - TAIL * beat, 3), "look": "dark"})   # rule 4
     out.sort(key=lambda x: x["at"])
     return m, out
