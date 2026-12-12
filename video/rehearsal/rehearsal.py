@@ -1,11 +1,14 @@
 """The rehearsal video for a number: what to play on the screen while it is rehearsed, before its own video exists.
 
-    uv run --with numpy --with pyyaml --with pillow python rehearsal.py rickys_hand --title "RICKY'S HAND" [--audio mix.wav]
-    ... --audio-offset 5.72     seconds from bar 1 to the first sample of the audio (a bounce with its head cut)
-    ... --set-player rickys-hand   title, audio and offset from the set player (JS_set-player/tracks.js): its
-                                bounce, and its cutHead as the offset. That ASSUMES the bounce it was cut from
-                                started at bar 1; check the first hit against the bar clock.
-    ... --start 60 --seconds 20 a piece of it, quickly
+    uv run --with numpy --with pyyaml --with pillow python rehearsal.py rickys_hand --project JS_rickys-hand
+    ... --start 60 --seconds 20     a piece of it, quickly
+    ... --no-audio                  picture only
+    ... --audio x.wav --audio-offset 5.72   some other audio, its first sample that many seconds after bar 1.
+                                    A stand-in: the band on the video says so.
+
+THE AUDIO IS THE NUMBER'S OFFICIAL REHEARSAL MIX (Jax, 2026-12-12): the newest
+`<project>/aligned/REHEARSAL MIX v<n>.wav`, exported from bar 1, so it needs no offset. With no such file the
+video is not made - a rehearsal video does not go out over a sketch bounce by accident.
 
 It is drawn from the number's MARKS reading and nothing else, so every number can have one the day its track is
 exported (lights/xxxmas/from_marks.py first). Frame 0 is bar 1, the same as the show video will be, so the lights
@@ -119,14 +122,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("track"); ap.add_argument("--title"); ap.add_argument("--audio"); ap.add_argument("--audio-offset", type=float, default=0.0)
     ap.add_argument("--note", default=""); ap.add_argument("--start", type=float, default=0.0); ap.add_argument("--seconds", type=float)
-    ap.add_argument("--out"); ap.add_argument("--set-player")
+    ap.add_argument("--out"); ap.add_argument("--project"); ap.add_argument("--no-audio", action="store_true")
     a = ap.parse_args()
-    if a.set_player:
-        sp = os.path.expanduser("~/Documents/Bitwig Studio/Projects/JS_set-player")
-        txt = open(os.path.join(sp, "tracks.js")).read()
-        row = next(r for r in json.loads(txt[txt.index("["):txt.rindex("]") + 1]) if r["id"] == a.set_player)
-        a.audio, a.audio_offset = os.path.join(sp, row["file"]), float(row.get("cutHead") or 0.0)
-        a.title = a.title or row["title"].upper(); a.note = a.note or f"BOUNCE {row['src'].rsplit('.', 1)[0][-15:]}"
+    if a.audio:
+        a.note = a.note or "STAND-IN AUDIO"
+    elif not a.no_audio:
+        if not a.project:
+            sys.exit("which project? --project JS_<song> (its aligned/REHEARSAL MIX v<n>.wav is the audio), or --no-audio")
+        import glob, re
+        folder = os.path.expanduser(os.path.join("~/Documents/Bitwig Studio/Projects", a.project, "aligned"))
+        mixes = sorted(glob.glob(os.path.join(folder, "REHEARSAL MIX v*.wav")), key=lambda f: int(re.search(r"v(\d+)", os.path.basename(f)).group(1)))
+        if not mixes:
+            sys.exit(f"no rehearsal mix: nothing named 'REHEARSAL MIX v<n>.wav' in {folder}. Export one from bar 1, or --no-audio")
+        a.audio, a.audio_offset = mixes[-1], 0.0
+        a.note = a.note or os.path.splitext(os.path.basename(mixes[-1]))[0]
     m = load(a.track)
     today = datetime.date.today().isoformat()
     slate = dict(title=a.title or a.track.replace("_", " ").upper(), version="REHEARSAL", date=today,

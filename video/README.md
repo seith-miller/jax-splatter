@@ -12,5 +12,7 @@ pipeline. What belongs here is direction and act-level material.
 - [rehearsal/](rehearsal/) — the rehearsal video for any number, drawn from
   its MARKS reading: section colour, section name, bars to the next section,
   a flag for each note sounding, the lights. What plays on the screen until
-  the number's own video exists. `rehearsal.py <track> --set-player <id>`.
+  the number's own video exists. Its audio is the number's official
+  rehearsal mix, `<project>/aligned/REHEARSAL MIX v<n>.wav`, exported from
+  bar 1. `rehearsal.py <track> --project JS_<song>`.
 - [preprod.py](preprod.py) — the pre-production band every working copy carries.
