@@ -1,0 +1,108 @@
+# MARKS - what is happening in a song, written as MIDI notes.
+#
+# THE SCHEMA. This file is the one definition; readers load it, and no tool or
+# document keeps its own copy of the tables. How to use it, why it is shaped
+# this way, and what changed between versions: README.md beside this file.
+#
+# The idea: every JS_<song> Bitwig project has one MIDI track of notes that
+# describe the MUSIC and the STAGE - never the lights, never the picture. The
+# lighting and video sides read the notes and decide what to do about them.
+schema: marks
+version: "1.0"          # MAJOR.MINOR - see README.md "Versions"
+status: draft           # draft until a number has been lit from it and Jax has seen it
+
+# ---- the track ---------------------------------------------------------------
+track:
+  name: "MARKS v1"      # "MARKS v" + the MAJOR version. The name travels into the
+                        # exported file, so a reader knows which meanings to apply.
+  clip: one clip, from bar 1 to the END marker
+  export:
+    where: "<bitwig project>/aligned/"
+    file: "any one .mid whose name contains 'MARKS v1'"    # Bitwig names it, e.g. '22 MARKS v1 midi.mid'
+    rules:
+      - starts at bar 1
+      - no tempo events (as every other MIDI file in aligned/)
+
+# ---- how a note reads --------------------------------------------------------
+note:
+  start: when it begins. Placed by ear and read as placed - a reader never snaps it to the grid.
+  length: how long it is true. Read on `held` pitches; ignored on `moment` pitches.
+  pitch: what it is. MIDI numbers below are the definition; key names are Bitwig's (60 = C3).
+  velocity: read ONLY on ENERGY. Ignored everywhere else in 1.x, so nobody has to think about it.
+  overlap: two notes of the same pitch never overlap. Different pitches overlap freely.
+  absence: >
+    A pitch that is not used anywhere in a clip means "not marked in this song",
+    not "never happens". A reader falls back to its own default for it.
+
+# ---- structure comes from the cue markers, not from notes --------------------
+# The arranger cue markers are the ONE source of a song's sections. A marker is
+# a stem and an optional number (V1, CH2, CHANT). The stem gives the KIND; every
+# kind belongs to one of seven FAMILIES. A reader may act on the kind (so a riff
+# and a chant can each have their own treatment) or only on the family.
+# Counting is by the number in the name, else by order: the second verse is verse 2.
+sections:
+  source: arranger cue markers, read through the Bitwig Bridge (`markers`)
+  name: "^[A-Z]+[0-9]*$"
+  end: END                # required: where the number stops. Not a section.
+  unknown_stem: an error  # the reader stops and names the marker; add the stem here in a MINOR version
+  stems:
+    INTRO: {kind: intro,  family: intro}
+    FI:    {kind: intro,  family: intro}
+    V:     {kind: verse,  family: verse}
+    PRE:   {kind: pre,    family: pre}
+    CH:    {kind: chorus, family: chorus}
+    TAG:   {kind: tag,    family: chorus}
+    POST:  {kind: post,   family: chorus}
+    BR:    {kind: bridge, family: break}
+    BRK:   {kind: break,  family: break}
+    DROP:  {kind: drop,   family: break}
+    CHANT: {kind: chant,  family: break}
+    INST:  {kind: inst,   family: inst}
+    SOLO:  {kind: solo,   family: inst}
+    RIFF:  {kind: riff,   family: inst}
+    OUTRO: {kind: outro,  family: outro}
+    FO:    {kind: outro,  family: outro}
+
+# ---- the notes ---------------------------------------------------------------
+# Two octaves with an octave between them, so they sit as two lanes in the
+# piano roll. `held`: the length matters. `moment`: only the start matters.
+pitches:
+
+  # LOWER OCTAVE, MIDI 36-47 (C1-B1) - CONTEXT: what is true right now.
+  #
+  # The seven white keys belong to the seven section families. They are
+  # RESERVED and NOT DRAWN in 1.x: the cue markers already say this, and a
+  # second copy in the notes would drift. They are held for the day the track
+  # is sent live to the rig, when a tool will write them from the markers.
+  36: {key: C1,  name: INTRO,  state: reserved, family: intro}
+  38: {key: D1,  name: VERSE,  state: reserved, family: verse}
+  40: {key: E1,  name: PRE,    state: reserved, family: pre}
+  41: {key: F1,  name: CHORUS, state: reserved, family: chorus}
+  43: {key: G1,  name: BREAK,  state: reserved, family: break}
+  45: {key: A1,  name: INST,   state: reserved, family: inst}
+  47: {key: B1,  name: OUTRO,  state: reserved, family: outro}
+  # The black keys: who is carrying it, and how big it is.
+  37: {key: "C#1", name: VOX,    state: active, type: held, means: "the lead voice is singing, phrase by phrase"}
+  39: {key: "D#1", name: GROUP,  state: active, type: held, means: "more than one voice: gang, choir, chant"}
+  42: {key: "F#1", name: LEAD,   state: active, type: held, means: "an instrument has the lead line"}
+  44: {key: "G#1", name: ENERGY, state: active, type: held,
+       means: "how big the music is from here until the next ENERGY note; velocity 1-127 is the level",
+       default: 80}       # a song with no ENERGY notes is 80 throughout
+  46: {key: "A#1", state: spare}
+
+  # UPPER OCTAVE, MIDI 60-71 (C3-B3) - EVENTS: what just happened.
+  60: {key: C3,  state: spare}
+  62: {key: D3,  state: spare}
+  64: {key: E3,  state: spare}
+  65: {key: F3,  state: spare}
+  67: {key: G3,  state: spare}
+  69: {key: A3,  name: TITLE,   state: active, type: held,   means: "the title line is being sung"}
+  71: {key: B3,  name: SILENCE, state: active, type: held,   means: "everything stops"}
+  61: {key: "C#3", name: HIT,    state: active, type: moment, means: "an accent worth answering - a few per song, never every beat"}
+  63: {key: "D#3", name: BUILD,  state: active, type: held,   means: "the tension is rising"}
+  66: {key: "F#3", name: PEAK,   state: active, type: moment, means: "the biggest moment of the number; once, at most twice"}
+  68: {key: "G#3", name: ENTER,  state: active, type: held,   means: "someone enters: a guest, a puppet, a new voice; held while they are on"}
+  70: {key: "A#3", name: BIT,    state: active, type: held,   means: "stage business: a prop or a bit; held while it is out"}
+
+# Any note outside 36-47 and 60-71, or on a `spare` or `reserved` pitch, is an
+# error in 1.x: the reader stops and names the note.

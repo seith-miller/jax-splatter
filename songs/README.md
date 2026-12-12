@@ -20,3 +20,8 @@ Covers get a **dossier** before anyone plays them —
 [covers/](covers/): who wrote it, how it was made, every tab and
 transcription that exists (linked, never copied), and what our own analysis
 found. Know the song before you touch it.
+
+Every song's Bitwig project carries a **MARKS** track: MIDI notes that say
+what the music and the stage are doing, for lights and video to interpret.
+The versioned schema is [marks/marks.yaml](marks/marks.yaml); how to mark a
+song is in [marks/README.md](marks/README.md).
