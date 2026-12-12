@@ -10,7 +10,8 @@ It reads the track with songs/marks/marks.py (schema: songs/marks/marks.yaml) an
   - in show/markers/<track>.yaml: moves each section to where its cue marker is, sets duration and bpm, and
     rewrites `hooks:` from the TITLE notes (each with its own length). Colours, looks, `ups:`, fog cues and
     every comment are left alone: those are lighting decisions and are made in that file.
-A song with no markers file yet gets a new one, with every section's colour left to choose.
+A song with no markers file yet gets a new one, with a colour PROPOSED for each kind of section by Jax's
+rule (one colour per kind, neighbours from different colour families). The proposal is marked as one.
 It stops, changing nothing, if the track and the file disagree about which sections exist.
 """
 import argparse, re, sys
@@ -30,13 +31,39 @@ def hooks_block(reading):
         for h in rows)
 
 
+# The swatch's three colour families, and where each kind of section starts from (Ricky's Hand, Jax 2026-11-28).
+HUE = {"A": "warm", "B": "warm", "C": "warm", "D": "green", "E": "green", "F": "blue", "G": "blue"}
+FIRST = {"intro": "G", "verse": "F", "pre": "C", "chorus": "A", "tag": "A", "post": "A", "bridge": "D", "break": "D",
+         "drop": "B", "chant": "D", "inst": "C", "solo": "C", "riff": "C", "outro": "G"}
+
+
+def propose_colours(sections):
+    """{kind: letter}: one colour per kind, and where two different families of section meet, the colours come
+    from different colour families. Stays as close to FIRST as that allows."""
+    import itertools
+    kinds = list(dict.fromkeys(s["kind"] for s in sections))
+    pairs = {(a["kind"], b["kind"]) for a, b in zip(sections, sections[1:]) if a["family"] != b["family"]}
+    options = [[FIRST[k]] + [c for c in "ACFDGBE" if c != FIRST[k]] for k in kinds]
+    best = None
+    for combo in itertools.product(*[range(7)] * len(kinds)):
+        pick = {k: options[i][j] for i, (k, j) in enumerate(zip(kinds, combo))}
+        if any(HUE[pick[a]] == HUE[pick[b]] for a, b in pairs):
+            continue
+        cost = sum(combo)
+        if best is None or cost < best[0]:
+            best = (cost, pick)
+    return best[1] if best else {k: FIRST[k] for k in kinds}
+
+
 def scaffold(track, reading):
-    rows = "".join(f"  - {{name: {s['name']}, kind: {s['kind']}, family: {s['family']}, bar: {s['bar']}, at: {s['at']}, color: null}}\n"
+    col = propose_colours(reading["sections"])
+    rows = "".join(f"  - {{name: {s['name']}, kind: {s['kind']}, family: {s['family']}, bar: {s['bar']}, at: {s['at']}, color: {col[s['kind']]}}}\n"
                    for s in reading["sections"])
     return (f"# {track}: structure read from its MARKS track by lights/xxxmas/from_marks.py.\n"
             f"# Sections move with the cue markers (run from_marks.py again); everything else here is edited by hand.\n"
-            f"# `color` is each section's swatch letter (palettes/jax.json) and is NOT CHOSEN yet: light_cues.py\n"
-            f"# will not run until every section has one. Neighbouring sections take dramatically different colours.\n"
+            f"# `color` is each section's swatch letter (palettes/jax.json). These are PROPOSED by rule, not chosen by\n"
+            f"# Jax: one colour per kind of section ({', '.join(f'{k} {v}' for k, v in col.items())}), and neighbouring\n"
+            f"# sections from different colour families. Change a letter here and build again.\n"
             f"track: {track}\nversion: 0\nduration: {reading['duration']}\nbpm: {reading['bpm']:g}\nfirst_beat: 0.0\n\n"
             f"sections:\n{rows}\ncues: []\n\n# Every title line, from the TITLE notes. Generated: move the notes, not these.\n" + hooks_block(reading))
 
@@ -84,7 +111,7 @@ def main():
     print(f"markers and tempo from: {src}")
     for w in reading["warnings"]:
         print(f"warning: {w}")
-    print(f"{'NEW ' if made else ''}{path.relative_to(HERE)}" + (": choose each section's colour, then light_cues.py" if made else f": now python3 light_cues.py {a.track}"))
+    print(f"{'NEW ' if made else ''}{path.relative_to(HERE)}" + (f": colours are a proposal; now python3 light_cues.py {a.track}" if made else f": now python3 light_cues.py {a.track}"))
     return 0
 
 

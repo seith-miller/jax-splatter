@@ -9,3 +9,8 @@ pipeline. What belongs here is direction and act-level material.
   core's entertainment news covering Jax as a C-list has-been.
 - [playback-rig.md](playback-rig.md) — the rig that runs tracks, video
   packages and cues.
+- [rehearsal/](rehearsal/) — the rehearsal video for any number, drawn from
+  its MARKS reading: section colour, section name, bars to the next section,
+  a flag for each note sounding, the lights. What plays on the screen until
+  the number's own video exists. `rehearsal.py <track> --set-player <id>`.
+- [preprod.py](preprod.py) — the pre-production band every working copy carries.

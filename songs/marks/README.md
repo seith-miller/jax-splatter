@@ -107,7 +107,8 @@ Ricky's Hand's notes with another song's sections without any error.
 file: sections move to their cue markers, and `hooks:` is rewritten from
 the `TITLE` notes, each with the length it was drawn. Colours, looks, fog
 and comments in that file are untouched. A song with no markers file gets a
-new one with every colour left to choose.
+new one with a colour proposed for each kind of section, marked as a
+proposal.
 
 What lights do with each note today: sections and `TITLE` drive the
 timeline. The other notes are read, checked and saved in the reading, and
@@ -117,11 +118,14 @@ nothing acts on them yet.
 
 - **Rules for the other notes** (`SILENCE`, `PEAK`, `ENTER`, `ENERGY` and
   the rest): read, not yet acted on.
-- **Video** still takes its hooks from the lighting markers file, which
+- **Video**: `video/rehearsal/rehearsal.py` draws a rehearsal video for
+  any number straight from its reading. Each number's own video package
+  still takes its hooks from the lighting markers file, which
   `from_marks.py` now writes.
-- **Ricky's Hand on a real `MARKS v1` track.** The reader was proved on a
-  test file made from its `HOOKS` export: 9 sections and all 24 title lines
-  came back at the times already in its markers file. Once the real track
-  is exported, `video/rickys-hand/tools/hooks_from_midi.py` is retired.
+- **Ricky's Hand's cue markers from its own project.** Its real `MARKS v1`
+  track is read (24 title lines, at the times already on file), but against
+  the sections already in its markers file: no `markers.json` has been saved
+  from the project yet. `video/rickys-hand/tools/hooks_from_midi.py` is
+  superseded and goes when that is done.
 - **Sending the track live** to the rig over a MIDI port, in place of the
   export. That is when the reserved white keys get written.
