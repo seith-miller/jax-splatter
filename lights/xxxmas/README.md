@@ -117,7 +117,8 @@ timeline (`show/markers/<track>_lights.yaml`, generated, never edited):
 4. **Nothing pulses with the music.** A section goes dark over its last two
    beats; the next comes up on its bar line.
 
-First number: Ricky's Hand.
+First number: Ricky's Hand. Second: Lust for Life (2026-12-01) - its screen colour per section is the first colour of
+that section's wash, the intro plays dark, and there are no hooks yet, so the T-bar stays out. `./run.sh lust_for_life`.
 
 ![Ricky's Hand, six moments](out/rickys-hand-lights.png)
 

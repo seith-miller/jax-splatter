@@ -1,0 +1,103 @@
+# nice_n_sleazy: the shot picked for each section, written by video/shot-picker (server.py). Edit there, or here.
+# file/start/end: the shot in its film (seconds); thr: the grey level that counts as white (0..1);
+# speed: playback speed (a shot shorter than its section plays forward and back to fill it); mirror: flipped.
+picks:
+  FI:
+    shot: old-ironsides-1926-by-james-cruze/0882
+    file: ~/gather/silent-film/old-ironsides-1926-by-james-cruze.mp4
+    start: 4603.83
+    end: 4617.0
+    thr: 0.131
+    speed: 1.0
+    mirror: false
+    title: Old Ironsides (1926) (1926).
+  RIFF:
+    shot: the-sea-hawk-1924-with-sync-symphonic-music/0406
+    file: ~/gather/silent-film/the-sea-hawk-1924-with-sync-symphonic-music.mp4
+    start: 3718.67
+    end: 3725.0
+    thr: 0.237
+    speed: 1.0
+    mirror: false
+    title: THE SEA HAWK ( 1924) With SYNC SYMPHONIC MUSIC (1924).
+  BRK:
+    shot: TheBlackPirate1926DouglasFairbanksSRAndy/0557
+    file: ~/gather/silent-film/TheBlackPirate1926DouglasFairbanksSRAndy.mp4
+    start: 3690.0
+    end: 3698.5
+    thr: 0.406
+    speed: 1.0
+    mirror: false
+    title: The Black Pirate (1926).
+  V1:
+    shot: the-man-who-smiles-stab-chf-3-prob-3/0007
+    file: ~/gather/silent-film/the-man-who-smiles-stab-chf-3-prob-3.mp4
+    start: 141.67
+    end: 151.17
+    thr: 0.233
+    speed: 0.5
+    mirror: false
+    title: THE MAN WHO LAUGHS - 1928 REMASTER (1928).
+  RIFF2:
+    shot: TheBlackPirate1926DouglasFairbanksSRAndy/0040
+    file: ~/gather/silent-film/TheBlackPirate1926DouglasFairbanksSRAndy.mp4
+    start: 392.0
+    end: 413.33
+    thr: 0.516
+    speed: 1.0
+    mirror: true
+    title: The Black Pirate (1926).
+  CH1:
+    shot: haxan_1922_silent/0065
+    file: ~/gather/silent-film/haxan_1922_silent.mp4
+    start: 1598.83
+    end: 1612.33
+    thr: 0.206
+    speed: 0.5
+    mirror: false
+    title: Häxan (1922) (1922-09-18).
+  V2:
+    shot: SirenOfTheTropics-josephineBaker1927-silentFilm/0306
+    file: ~/gather/silent-film/SirenOfTheTropics-josephineBaker1927-silentFilm.mp4
+    start: 2259.33
+    end: 2306.17
+    thr: 0.245
+    speed: 1.0
+    mirror: false
+    title: siren of the tropics-josephine baker (1927)-silent film (None).
+  RIFF3:
+    shot: TheBlackPirate1926DouglasFairbanksSRAndy/0551
+    file: ~/gather/silent-film/TheBlackPirate1926DouglasFairbanksSRAndy.mp4
+    start: 3635.67
+    end: 3652.17
+    thr: 0.386
+    speed: 1.0
+    mirror: false
+    title: The Black Pirate (1926).
+  CH2:
+    shot: nosferatu-1922/0184
+    file: ~/gather/silent-film/nosferatu-1922.mp4
+    start: 1898.67
+    end: 1907.67
+    thr: 0.245
+    speed: 0.5
+    mirror: true
+    title: Nosferatu ( 1922) (1922-03-04).
+  V3:
+    shot: silent-ben-hur-a-tale-of-the-christ-1925/0068
+    file: ~/gather/silent-film/silent-ben-hur-a-tale-of-the-christ-1925.mp4
+    start: 801.17
+    end: 807.67
+    thr: 0.253
+    speed: 0.5
+    mirror: false
+    title: Ben Hur, A Tale Of The Christ (1925) (1925).
+  FO:
+    shot: the-sea-hawk-1924-with-sync-symphonic-music/0898
+    file: ~/gather/silent-film/the-sea-hawk-1924-with-sync-symphonic-music.mp4
+    start: 7336.33
+    end: 7339.67
+    thr: 0.084
+    speed: 1.0
+    mirror: false
+    title: THE SEA HAWK ( 1924) With SYNC SYMPHONIC MUSIC (1924).

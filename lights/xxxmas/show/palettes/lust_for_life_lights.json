@@ -1,0 +1,15 @@
+{"name": "jax",
+ "comment": "The signed swatch, JAX-A001 v1 (brand/releases/JAX-A001_swatch_v1.png). Letters are fixed: never add a colour here that is not on the swatch. led: the hexes are sRGB and are linearised for the LEDs. W (One-Sheet) also rides the white emitter.",
+ "led": true,
+ "colors": {
+  "A": "#EA3E86",
+  "B": "#C70F38",
+  "C": "#FF6A1F",
+  "D": "#39FF14",
+  "E": "#1F9E06",
+  "F": "#46B3FF",
+  "G": "#1668D6",
+  "N": "#05060A",
+  "S": "#11141F",
+  "W": {"hex": "#F2EFE9", "white": 0.8}
+ }}
