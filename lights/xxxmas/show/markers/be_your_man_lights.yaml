@@ -7,26 +7,26 @@ bpm: 110
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-A}
   - {name: "INTRO", at: 8.727, look: screen-A}
-  - {name: "INTRO tail", at: 25.091, look: dark}
+  - {name: "INTRO tail", at: 25.091, look: dark-A}
   - {name: "V1", at: 26.182, look: screen-F-sl}
-  - {name: "V1 tail", at: 60.0, look: dark}
+  - {name: "V1 tail", at: 60.0, look: dark-F}
   - {name: "CH1", at: 61.091, look: screen-A}
-  - {name: "CH1 tail", at: 94.909, look: dark}
+  - {name: "CH1 tail", at: 94.909, look: dark-A}
   - {name: "BRK1", at: 96.0, look: screen-D}
-  - {name: "BRK1 tail", at: 112.364, look: dark}
+  - {name: "BRK1 tail", at: 112.364, look: dark-D}
   - {name: "V2", at: 113.455, look: screen-F-sr}
-  - {name: "V2 tail", at: 147.273, look: dark}
+  - {name: "V2 tail", at: 147.273, look: dark-F}
   - {name: "CH2", at: 148.364, look: screen-A}
-  - {name: "CH2 tail", at: 182.182, look: dark}
+  - {name: "CH2 tail", at: 182.182, look: dark-A}
   - {name: "CH3", at: 183.273, look: screen-A}
-  - {name: "CH3 tail", at: 217.091, look: dark}
+  - {name: "CH3 tail", at: 217.091, look: dark-A}
   - {name: "BRK2", at: 218.182, look: screen-D}
-  - {name: "BRK2 tail", at: 234.545, look: dark}
+  - {name: "BRK2 tail", at: 234.545, look: dark-D}
   - {name: "CH4", at: 235.636, look: screen-A}
-  - {name: "CH4 tail", at: 269.454, look: dark}
+  - {name: "CH4 tail", at: 269.454, look: dark-A}
   - {name: "OUTRO", at: 270.545, look: screen-G}
-  - {name: "OUTRO tail", at: 286.909, look: dark}
+  - {name: "OUTRO tail", at: 286.909, look: dark-G}
 
 cues: []

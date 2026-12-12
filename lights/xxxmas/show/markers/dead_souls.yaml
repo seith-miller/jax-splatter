@@ -8,6 +8,10 @@ version: 0
 duration: 286.154
 bpm: 104
 first_beat: 0.0
+# Jax, 2026-12-12: only white light, one light at a time; at the big build at the end all the lights come on in
+# waves, a half note apart. `build_from` is the section the waves start in - a guess (the last chorus); move it.
+plan: white
+build_from: CH3
 
 sections:
   - {name: INTRO, kind: intro, family: intro, bar: 9, at: 18.462, color: G}
@@ -21,7 +25,13 @@ sections:
   - {name: CH3, kind: chorus, family: chorus, bar: 93, at: 212.308, color: A}
   - {name: OUTRO, kind: outro, family: outro, bar: 109, at: 249.231, color: G}
 
-cues: []
+# FOG (Jax, 2026-12-12): a LOT of fog before this number, so the single white lights have something to cut.
+# The long hit is in the lead-in, before the intro (bar 9, 18.5 s); it starts as Piss On Me fades (its own cue).
+# The second tops it up under the break, ahead of the build. Lengths are guesses: the machine's burst and
+# re-heat times have not been measured.
+cues:
+  - {name: fog, at: 0.0, dur: 12.0}
+  - {name: fog, at: 200.769, dur: 6.0}      # bar 88, five bars before CH3
 
 # Every title line, from the TITLE notes. Generated: move the notes, not these.
 hooks:

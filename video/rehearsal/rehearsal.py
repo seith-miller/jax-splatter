@@ -8,6 +8,10 @@
     ... --world track --swap ice    THE PICTURE under the words: a sprite world (video/sprites), driven by the reading
     ... --under clean.mp4 --under-offset 0     ...or a video that already exists (its first frame that long after bar 1)
     ... --world highway --world-in verse,outro --under matte.mp4    both: the world in those kinds of section, the film elsewhere
+    ... --bare --out picture.mp4    THE STORED PICTURE: the world alone, from bar 1, no words, no sound. Make it once,
+                                    then every later run is `--under picture.mp4` and takes minutes (build.sh does this)
+    ... --lead 1                    the video starts this many bars before the first section (default 1: no long
+                                    count-in to sit through, Jax 2026-12-12); --start 0 for the whole file from bar 1
     ... --audio x.wav --audio-offset 5.72   some other audio, its first sample that many seconds after bar 1.
                                     A stand-in: the band on the video says so.
 
@@ -16,8 +20,8 @@ THE AUDIO IS THE NUMBER'S OFFICIAL REHEARSAL MIX (Jax, 2026-12-12): the newest
 video is not made - a rehearsal video does not go out over a sketch bounce by accident.
 
 It is drawn from the number's MARKS reading and nothing else, so every number can have one the day its track is
-exported (lights/xxxmas/from_marks.py first). Frame 0 is bar 1, the same as the show video will be, so the lights
-and Bitwig follow it the same way.
+exported (lights/xxxmas/from_marks.py first). The stored picture's frame 0 is bar 1, the same as the show video will be, so
+the lights and Bitwig follow it the same way; the rehearsal video itself starts a bar before the music.
 
 What is on it: the section's colour as a field (down over the section's last two beats, up over the next one's
 first - nothing pulses), the section's name, which bar of it this is, what comes next and in how many bars, a flag
@@ -38,6 +42,7 @@ W, H, FPS = 1440, 1080, 30
 NIGHT = np.array([5, 6, 10], np.float32) / 255
 ONE_SHEET = (242, 239, 233)
 FADE_DOWN, FADE_UP = 2.0, 1.0          # beats, as the show video
+LEFT = int(W * 0.035)                   # the words' left edge
 MOMENT = 0.6                           # seconds a moment note (HIT, PEAK) stays on the screen
 _lab = {}
 
@@ -55,14 +60,15 @@ def label(text, size, box=False):
     return _lab[key]
 
 
-def put(img, lab, cx, y):
-    a, rgb = lab; h, w = a.shape[:2]; x = int(cx - w / 2)
+def put(img, lab, cx, y, left=False):
+    a, rgb = lab; h, w = a.shape[:2]; x = int(cx if left else cx - w / 2)
     x0, x1 = max(0, x), min(W, x + w)
     img[y:y + h, x0:x1] = img[y:y + h, x0:x1] * (1 - a[:, x0 - x:x1 - x]) + rgb[:, x0 - x:x1 - x] * a[:, x0 - x:x1 - x]
 
 
 def load(track):
-    pal = json.load(open(os.path.join(SHOW, "palettes", "jax.json")))["colors"]
+    own = os.path.join(SHOW, "palettes", f"{track}_lights.json")              # the number's own: the swatch, and its merch pair
+    pal = json.load(open(own if os.path.exists(own) else os.path.join(SHOW, "palettes", "jax.json")))["colors"]
     hexof = lambda c: c if isinstance(c, str) else c["hex"]
     rgb = lambda letter: tuple(int(hexof(pal[letter])[i:i + 2], 16) for i in (1, 3, 5))
     reading = yaml.safe_load(open(os.path.join(SHOW, "marks", f"{track}.yaml")))
@@ -121,19 +127,19 @@ def frame(m, t, slate, base=None):
         k = min(1.0, (t - s["at"]) / (FADE_UP * beat), max(0.0, (end - t) / (FADE_DOWN * beat)))
         if base is None:
             img[:] = NIGHT + (s["rgb"] - NIGHT) * k
-        else:                                           # the picture, and the section's colour as a strip down the left
-            img[:] = base.astype(np.float32) / 255; img[:, :22] = NIGHT + (s["rgb"] - NIGHT) * k
-        put(img, label(s["name"], 280), W * 0.40, int(H * 0.06))
+        else:                                           # the picture; the words are small, top left (Jax, 2026-12-12)
+            img[:] = base.astype(np.float32) / 255
+        put(img, label(s["name"], 104), LEFT, int(H * 0.045), True)
         bars = max(1, int(round((end - s["at"]) / bar))); now = min(bars, int((t - s["at"]) / bar) + 1)
-        put(img, label(f"BAR {now} OF {bars}", 96), W * 0.40, int(H * 0.36))
+        put(img, label(f"BAR {now} OF {bars}", 50), LEFT, int(H * 0.045) + 118, True)
         nxt = secs[i + 1]["name"] if i + 1 < len(secs) else "END"
         left = bars - now + 1
-        put(img, label(f"{nxt} IN {left} BAR{'S' if left != 1 else ''}", 96), W * 0.40, int(H * 0.47))
+        put(img, label(f"{nxt} IN {left} BAR{'S' if left != 1 else ''}", 50), LEFT, int(H * 0.045) + 176, True)
     elif base is not None:
         img[:] = base.astype(np.float32) / 255
     if not (i is not None and t < m["dur"]) and t < m["dur"] and secs:
         left = int((secs[0]["at"] - t) / bar) + 1
-        put(img, label(f"{secs[0]['name']} IN {left} BAR{'S' if left != 1 else ''}", 96), W * 0.40, int(H * 0.47))
+        put(img, label(f"{secs[0]['name']} IN {left} BAR{'S' if left != 1 else ''}", 50), LEFT, int(H * 0.045) + 176, True)
     live, level = [], None
     for name, rows in m["notes"].items():
         for r in rows:
@@ -142,11 +148,11 @@ def frame(m, t, slate, base=None):
                     level = r["level"]
             elif r["at"] <= t < r["at"] + r.get("dur", MOMENT):
                 live.append(name); break
-    x = W * 0.06
+    x = LEFT
     for name in live:                                   # a flag for each MARKS note sounding now
-        lab = label(name, 110, box=True); put(img, lab, x + lab[0].shape[1] / 2, int(H * 0.64)); x += lab[0].shape[1] + 24
+        lab = label(name, 54, box=True); put(img, lab, x, int(H * 0.84), True); x += lab[0].shape[1] + 14
     if level is not None:
-        put(img, label(f"ENERGY {level}", 70), W * 0.14, int(H * 0.80))
+        put(img, label(f"ENERGY {level}", 44), LEFT, int(H * 0.78), True)
     if m["lights"]:
         look = "dark"
         for s in m["lights"]:
@@ -161,7 +167,7 @@ def frame(m, t, slate, base=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("track"); ap.add_argument("--title"); ap.add_argument("--audio"); ap.add_argument("--audio-offset", type=float, default=0.0)
-    ap.add_argument("--note", default=""); ap.add_argument("--start", type=float, default=0.0); ap.add_argument("--seconds", type=float)
+    ap.add_argument("--note", default=""); ap.add_argument("--start", type=float); ap.add_argument("--lead", type=float, default=1.0); ap.add_argument("--bare", action="store_true"); ap.add_argument("--seconds", type=float)
     ap.add_argument("--out"); ap.add_argument("--project"); ap.add_argument("--no-audio", action="store_true")
     ap.add_argument("--master"); ap.add_argument("--world", choices=["chase", "track", "highway"]); ap.add_argument("--swap", default="night")
     ap.add_argument("--world-in", default=""); ap.add_argument("--under"); ap.add_argument("--under-offset", type=float, default=0.0)
@@ -175,7 +181,7 @@ def main():
         a.audio = mixes[-1]; a.note = a.note or re.search(r"(REHEARSAL v\d+)\.wav$", mixes[-1]).group(1).upper().replace("REHEARSAL", "MIX")
     if a.audio:
         a.note = a.note or "STAND-IN AUDIO"
-    elif not a.no_audio:
+    elif not a.no_audio and not a.bare:
         if not a.project:
             sys.exit("which project? --project JS_<song> (its aligned/REHEARSAL MIX v<n>.wav is the audio), or --no-audio")
         import glob, re
@@ -186,6 +192,10 @@ def main():
         a.audio, a.audio_offset = mixes[-1], 0.0
         a.note = a.note or os.path.splitext(os.path.basename(mixes[-1]))[0]
     m = load(a.track)
+    if a.bare:
+        a.start, a.audio = 0.0, None
+    elif a.start is None:                               # a bar of count-in before the first section, no more
+        a.start = max(0.0, m["sections"][0]["at"] - a.lead * m["bpb"] * 60.0 / m["bpm"]) if m["sections"] else 0.0
     today = datetime.date.today().isoformat()
     slate = dict(title=a.title or a.track.replace("_", " ").upper(), version="REHEARSAL", date=today,
                  note=a.note or ("NO AUDIO" if not a.audio else "BOUNCE"))
@@ -213,7 +223,7 @@ def main():
         base = under.next() if under else None
         if world and (not under or family(t) in kinds or (not kinds)):
             base = world.frame(t, int(round(t * FPS)))
-        p.stdin.write(frame(m, t, slate, base))
+        p.stdin.write(base.tobytes() if a.bare else frame(m, t, slate, base))
     p.stdin.close(); p.wait()
     print(f"wrote {out} ({dur:.1f} s)")
 

@@ -7,32 +7,32 @@ bpm: 160.45
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-G}
   - {name: "INTRO", at: 11.966, look: screen-G}
-  - {name: "INTRO tail", at: 17.202, look: dark}
+  - {name: "INTRO tail", at: 17.202, look: dark-G}
   - {name: "INST1", at: 17.95, look: screen-C}
-  - {name: "INST1 tail", at: 53.101, look: dark}
+  - {name: "INST1 tail", at: 53.101, look: dark-C}
   - {name: "V1", at: 53.849, look: screen-D-sl}
-  - {name: "V1 tail", at: 65.067, look: dark}
+  - {name: "V1 tail", at: 65.067, look: dark-D}
   - {name: "CH1", at: 65.815, look: screen-F}
-  - {name: "CH1 tail", at: 77.033, look: dark}
+  - {name: "CH1 tail", at: 77.033, look: dark-F}
   - {name: "INST2", at: 77.781, look: screen-C}
-  - {name: "INST2 tail", at: 89.0, look: dark}
+  - {name: "INST2 tail", at: 89.0, look: dark-C}
   - {name: "V2", at: 89.748, look: screen-D-sr}
-  - {name: "V2 tail", at: 106.949, look: dark}
+  - {name: "V2 tail", at: 106.949, look: dark-D}
   - {name: "CH2", at: 107.697, look: screen-F}
-  - {name: "CH2 tail", at: 118.915, look: dark}
+  - {name: "CH2 tail", at: 118.915, look: dark-F}
   - {name: "BRK1", at: 119.663, look: screen-D}
-  - {name: "BRK1 tail", at: 130.882, look: dark}
+  - {name: "BRK1 tail", at: 130.882, look: dark-D}
   - {name: "INST3", at: 131.63, look: screen-C}
-  - {name: "INST3 tail", at: 142.848, look: dark}
+  - {name: "INST3 tail", at: 142.848, look: dark-C}
   - {name: "V3", at: 143.596, look: screen-D-sl}
-  - {name: "V3 tail", at: 160.798, look: dark}
+  - {name: "V3 tail", at: 160.798, look: dark-D}
   - {name: "CH3", at: 161.546, look: screen-F}
-  - {name: "CH3 tail", at: 169.772, look: dark}
+  - {name: "CH3 tail", at: 169.772, look: dark-F}
   - {name: "BRK2", at: 170.52, look: screen-D}
-  - {name: "BRK2 tail", at: 181.739, look: dark}
+  - {name: "BRK2 tail", at: 181.739, look: dark-D}
   - {name: "OUTRO", at: 182.487, look: screen-G}
-  - {name: "OUTRO tail", at: 193.705, look: dark}
+  - {name: "OUTRO tail", at: 193.705, look: dark-G}
 
 cues: []

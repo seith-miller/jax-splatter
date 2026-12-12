@@ -77,14 +77,14 @@ def rig_panel(img, state, key):
             d.text(((x0 + x1) / 2, ph * 0.64), "FOG ON", font=f, fill=NIGHT, anchor="ma")
         _static[k] = np.asarray(im).astype(np.float32) / 255
     img[m:m + ph, W - m - pw:W - m] = _static[k]
-    # The merch table's two lights, in a box of their own: they are in the room, not on the stage. They follow the
-    # stage (looks.yaml roles): the wash ON the table is with the stage-left up light, the par UNDER it with stage right.
-    k2 = ("merch", W, H, state.get("upSL"), state.get("upSR")); mh = int(ph * 0.62); gap = int(H * 0.012)
+    # The merch table's two lights, in a box of their own: they are in the room, not on the stage, and they stay on
+    # (looks.yaml roles merchTop, merchUnder) in the number's two colours, whatever the stage does.
+    k2 = ("merch", W, H, state.get("merchTop"), state.get("merchUnder")); mh = int(ph * 0.62); gap = int(H * 0.012)
     if k2 not in _static:
         im = Image.new("RGB", (pw, mh), NIGHT); d = ImageDraw.Draw(im)
         f = ImageFont.truetype(FONT, int(ph * 0.17)); small = ImageFont.truetype(FONT, int(ph * 0.13)); r = int(ph * 0.11)
         d.rectangle([0, 0, pw - 1, mh - 1], outline=ONE_SHEET, width=2); d.text((10, 4), "MERCH TABLE", font=f, fill=ONE_SHEET)
-        for x, role, name in ((pw * 0.30, "upSL", "ON TABLE"), (pw * 0.70, "upSR", "UNDER")):
+        for x, role, name in ((pw * 0.30, "merchTop", "ON TABLE"), (pw * 0.70, "merchUnder", "UNDER")):
             c = state.get(role); y = mh * 0.50
             d.ellipse([x - r, y - r, x + r, y + r], fill=c if c else NIGHT, outline=ONE_SHEET if c else (69, 76, 92), width=2)
             d.text((x, mh * 0.74), name, font=small, fill=ONE_SHEET, anchor="ma")

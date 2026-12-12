@@ -81,14 +81,15 @@ Roles ([show/looks.yaml](show/looks.yaml)); the up lights are two roles, `upSL` 
   make beams in the fog, and their centres land on the front edge of the
   stage, below the crowd's eyes.
 - **fog** — the machine's own light, straight up its plume.
-- **the merch table** (Jax, 2026-12-11) — the wash on the table and the
-  par under it **follow the stage**, over the wireless DMX dongle. The
-  wash is in the `upSL` role and the par in `upSR`, so the table takes the
-  up lights' colour and level, swaps top for underneath as the verses swap
-  sides, goes white on `talk`, and goes out whenever both up lights do:
-  `dark`, blackout, and the end of a number. Which light is on top and
-  where the table stands are starting points. The wireless link is not
-  tested.
+- **the merch table** (Jax, 2026-12-11; changed 2026-12-12) — the wash on
+  the table (`merchTop`) and the par under it (`merchUnder`), over the
+  wireless DMX dongle. They stay on (only the `blackout` look puts them
+  out) in two complementary colours that change with the number's
+  sections: the screen's colour on the table, its complement under it.
+  They are calmer than the stage - no going dark at a section's tail, no
+  trading sides - and they answer the big moments: on every hook the two
+  swap colours at full. Which light is on top and where the
+  table stands are starting points. The wireless link is not tested.
 
 Two clamp shop lights with a red and a blue bulb also come. They are on
 wall power, not DMX, and are not drawn: when the stage is dark they are

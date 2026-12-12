@@ -7,34 +7,35 @@ bpm: 120
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-G}
   - {name: "FI1", at: 12.0, look: screen-G}
-  - {name: "FI1 tail", at: 15.0, look: dark}
+  - {name: "FI1 tail", at: 15.0, look: dark-G}
   - {name: "FI2", at: 16.0, look: screen-G}
-  - {name: "FI2 tail", at: 31.0, look: dark}
+  - {name: "FI2 tail", at: 31.0, look: dark-G}
   - {name: "INST1", at: 32.0, look: screen-D}
-  - {name: "INST1 tail", at: 47.0, look: dark}
+  - {name: "INST1 tail", at: 47.0, look: dark-D}
   - {name: "V1", at: 48.0, look: screen-F-sl}
-  - {name: "V1 tail", at: 63.0, look: dark}
+  - {name: "V1 tail", at: 63.0, look: dark-F}
   - {name: "CH1", at: 64.0, look: screen-A}
-  - {name: "CH1 tail", at: 79.0, look: dark}
+  - {name: "CH1 tail", at: 79.0, look: dark-A}
   - {name: "INST2", at: 80.0, look: screen-D}
-  - {name: "INST2 tail", at: 95.0, look: dark}
+  - {name: "INST2 tail", at: 95.0, look: dark-D}
   - {name: "V2", at: 96.0, look: screen-F-sr}
-  - {name: "V2 tail", at: 111.0, look: dark}
+  - {name: "V2 tail", at: 111.0, look: dark-F}
   - {name: "CH2", at: 112.0, look: screen-A}
-  - {name: "CH2 tail", at: 127.0, look: dark}
+  - {name: "CH2 tail", at: 127.0, look: dark-A}
   - {name: "INST3", at: 128.0, look: screen-D}
-  - {name: "INST3 tail", at: 159.0, look: dark}
+  - {name: "INST3 tail", at: 159.0, look: dark-D}
   - {name: "CH3", at: 160.0, look: screen-A}
-  - {name: "CH3 tail", at: 175.0, look: dark}
+  - {name: "CH3 tail", at: 175.0, look: dark-A}
   - {name: "BRK", at: 176.0, look: screen-D}
-  - {name: "BRK tail", at: 207.0, look: dark}
+  - {name: "BRK tail", at: 207.0, look: dark-D}
   - {name: "V3", at: 208.0, look: screen-F-sl}
-  - {name: "V3 tail", at: 223.0, look: dark}
+  - {name: "V3 tail", at: 223.0, look: dark-F}
   - {name: "CH4", at: 224.0, look: screen-A}
-  - {name: "CH4 tail", at: 255.0, look: dark}
+  - {name: "CH4 tail", at: 255.0, look: dark-A}
   - {name: "FO", at: 256.0, look: screen-G}
-  - {name: "FO tail", at: 271.0, look: dark}
+  - {name: "FO tail", at: 271.0, look: dark-G}
 
-cues: []
+cues:
+  - {name: fog, at: 256.0, dur: 8.0}

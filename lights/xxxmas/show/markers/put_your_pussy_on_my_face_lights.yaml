@@ -7,20 +7,20 @@ bpm: 107
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-A}
   - {name: "INTRO", at: 17.944, look: screen-A}
-  - {name: "INTRO tail", at: 25.795, look: dark}
+  - {name: "INTRO tail", at: 25.795, look: dark-A}
   - {name: "V1", at: 26.916, look: screen-F-sl}
-  - {name: "V1 tail", at: 61.683, look: dark}
+  - {name: "V1 tail", at: 61.683, look: dark-F}
   - {name: "CH1", at: 62.804, look: screen-A}
-  - {name: "CH1 tail", at: 79.627, look: dark}
+  - {name: "CH1 tail", at: 79.627, look: dark-A}
   - {name: "BRK", at: 80.748, look: screen-D}
-  - {name: "BRK tail", at: 97.571, look: dark}
+  - {name: "BRK tail", at: 97.571, look: dark-D}
   - {name: "V2", at: 98.692, look: screen-F-sr}
-  - {name: "V2 tail", at: 133.458, look: dark}
+  - {name: "V2 tail", at: 133.458, look: dark-F}
   - {name: "CH2", at: 134.579, look: screen-A}
-  - {name: "CH2 tail", at: 169.346, look: dark}
+  - {name: "CH2 tail", at: 169.346, look: dark-A}
   - {name: "OUTRO", at: 170.467, look: screen-G}
-  - {name: "OUTRO tail", at: 178.318, look: dark}
+  - {name: "OUTRO tail", at: 178.318, look: dark-G}
 
 cues: []

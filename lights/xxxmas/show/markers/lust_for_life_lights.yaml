@@ -7,36 +7,36 @@ bpm: 97
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-G}
   - {name: "INTRO", at: 19.794, look: screen-G}
-  - {name: "INTRO tail", at: 38.351, look: dark}
+  - {name: "INTRO tail", at: 38.351, look: dark-G}
   - {name: "RIFF", at: 39.588, look: screen-C}
-  - {name: "RIFF tail", at: 48.248, look: dark}
+  - {name: "RIFF tail", at: 48.248, look: dark-C}
   - {name: "V1", at: 49.485, look: screen-F-sl}
-  - {name: "V1 tail", at: 82.887, look: dark}
+  - {name: "V1 tail", at: 82.887, look: dark-F}
   - {name: "PRE1", at: 84.124, look: screen-C}
-  - {name: "PRE1 tail", at: 92.784, look: dark}
+  - {name: "PRE1 tail", at: 92.784, look: dark-C}
   - {name: "CH1", at: 94.021, look: screen-F}
-  - {name: "CH1 tail", at: 107.629, look: dark}
+  - {name: "CH1 tail", at: 107.629, look: dark-F}
   - {name: "BRK", at: 108.866, look: screen-D}
-  - {name: "BRK tail", at: 127.423, look: dark}
+  - {name: "BRK tail", at: 127.423, look: dark-D}
   - {name: "RIFF2", at: 128.66, look: screen-C}
-  - {name: "RIFF2 tail", at: 137.32, look: dark}
+  - {name: "RIFF2 tail", at: 137.32, look: dark-C}
   - {name: "V2", at: 138.557, look: screen-F-sr}
-  - {name: "V2 tail", at: 171.959, look: dark}
+  - {name: "V2 tail", at: 171.959, look: dark-F}
   - {name: "PRE2", at: 173.196, look: screen-C}
-  - {name: "PRE2 tail", at: 181.856, look: dark}
+  - {name: "PRE2 tail", at: 181.856, look: dark-C}
   - {name: "CH2", at: 183.093, look: screen-F}
-  - {name: "CH2 tail", at: 196.701, look: dark}
+  - {name: "CH2 tail", at: 196.701, look: dark-F}
   - {name: "BRK2", at: 197.938, look: screen-D}
-  - {name: "BRK2 tail", at: 216.495, look: dark}
+  - {name: "BRK2 tail", at: 216.495, look: dark-D}
   - {name: "CH3", at: 217.732, look: screen-F}
-  - {name: "CH3 tail", at: 236.289, look: dark}
+  - {name: "CH3 tail", at: 236.289, look: dark-F}
   - {name: "PRE3", at: 237.526, look: screen-C}
-  - {name: "PRE3 tail", at: 246.186, look: dark}
+  - {name: "PRE3 tail", at: 246.186, look: dark-C}
   - {name: "CH4", at: 247.423, look: screen-F}
-  - {name: "CH4 tail", at: 265.979, look: dark}
+  - {name: "CH4 tail", at: 265.979, look: dark-F}
   - {name: "OUTRO", at: 267.216, look: screen-A}
-  - {name: "OUTRO tail", at: 305.567, look: dark}
+  - {name: "OUTRO tail", at: 305.567, look: dark-A}
 
 cues: []

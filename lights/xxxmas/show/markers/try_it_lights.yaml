@@ -7,32 +7,32 @@ bpm: 130
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-A}
   - {name: "INTRO", at: 14.769, look: screen-A}
-  - {name: "INTRO tail", at: 43.385, look: dark}
+  - {name: "INTRO tail", at: 43.385, look: dark-A}
   - {name: "V1", at: 44.308, look: screen-F-sl}
-  - {name: "V1 tail", at: 58.154, look: dark}
+  - {name: "V1 tail", at: 58.154, look: dark-F}
   - {name: "PRE", at: 59.077, look: screen-D}
-  - {name: "PRE tail", at: 65.539, look: dark}
+  - {name: "PRE tail", at: 65.539, look: dark-D}
   - {name: "CH1", at: 66.462, look: screen-A}
-  - {name: "CH1 tail", at: 80.308, look: dark}
+  - {name: "CH1 tail", at: 80.308, look: dark-A}
   - {name: "V2", at: 81.231, look: screen-F-sr}
-  - {name: "V2 tail", at: 95.077, look: dark}
+  - {name: "V2 tail", at: 95.077, look: dark-F}
   - {name: "CH2", at: 96.0, look: screen-A}
-  - {name: "CH2 tail", at: 124.615, look: dark}
+  - {name: "CH2 tail", at: 124.615, look: dark-A}
   - {name: "V3", at: 125.538, look: screen-F-sl}
-  - {name: "V3 tail", at: 154.154, look: dark}
+  - {name: "V3 tail", at: 154.154, look: dark-F}
   - {name: "INST", at: 155.077, look: screen-C}
-  - {name: "INST tail", at: 168.923, look: dark}
+  - {name: "INST tail", at: 168.923, look: dark-C}
   - {name: "BR", at: 169.846, look: screen-D}
-  - {name: "BR tail", at: 191.077, look: dark}
+  - {name: "BR tail", at: 191.077, look: dark-D}
   - {name: "V4", at: 192.0, look: screen-F-sr}
-  - {name: "V4 tail", at: 220.615, look: dark}
+  - {name: "V4 tail", at: 220.615, look: dark-F}
   - {name: "BRK", at: 221.538, look: screen-D}
-  - {name: "BRK tail", at: 250.154, look: dark}
+  - {name: "BRK tail", at: 250.154, look: dark-D}
   - {name: "CH3", at: 251.077, look: screen-A}
-  - {name: "CH3 tail", at: 257.539, look: dark}
+  - {name: "CH3 tail", at: 257.539, look: dark-A}
   - {name: "OUTRO", at: 258.462, look: screen-G}
-  - {name: "OUTRO tail", at: 288.923, look: dark}
+  - {name: "OUTRO tail", at: 288.923, look: dark-G}
 
 cues: []

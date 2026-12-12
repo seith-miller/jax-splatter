@@ -15,6 +15,14 @@ The rules:
   2b. A section marked `ups: quarters` trades the up lights on every quarter note: stage left on beat 1,
       stage right on beat 2, and so on. The T-bar still answers the hooks on top of that.
   3b. A section marked `ups: off` in the markers has no up lights at all (it plays dark).
+  5. The merch table (looks.yaml, merchTop / merchUnder) stays on and follows the number's colours, less busily
+     than the stage: where the stage goes dark - a section's tail, a section with `ups: off`, before the first
+     section - the look is `dark-<colour>`, the stage out and the table still in that section's two colours.
+     The table answers the hooks: every `-hook` look swaps its two colours and brings them up full.
+  6. A number whose markers say `plan: white` (Dead Souls; Jax, 2026-12-12) is lit in the one white and nothing
+     else, ONE light at a time: each verse one up light alone (stage left first), each chorus the T-bar alone,
+     everything else the fog machine's own light alone. From the section named by `build_from` to the end, the
+     lights come on in waves a half note apart - one, two, three, all four, and again. The merch table is white.
   4. Nothing pulses with the music. A section goes dark over its last TAIL beats and the next comes up at
      its bar line.
 """
@@ -38,13 +46,38 @@ def complement(letter, palette):
     return min((k for k in ACCENTS if k != letter), key=lambda k: min(abs(hue[k] - want), 360 - abs(hue[k] - want)))
 
 
+def build_white(m):
+    """Rule 6: white only, one light at a time, and the build in half-note waves."""
+    beat = 60.0 / float(m["bpm"]); secs = m["sections"]; out = [{"name": "top", "at": 0.0, "look": "dark-W"}]; verse = 0
+    names = [s["name"] for s in secs]; start = names.index(m["build_from"]) if m.get("build_from") in names else len(secs)
+    for i, s in enumerate(secs[:start]):
+        end = secs[i + 1]["at"] if i + 1 < len(secs) else float(m["duration"])
+        if s["kind"] == "verse":
+            look = "white-sl" if verse % 2 == 0 else "white-sr"; verse += 1
+        else:
+            look = "white-back" if s["kind"] == "chorus" else "white-fog"
+        out.append({"name": s["name"], "at": round(s["at"], 3), "look": look})
+        out.append({"name": f"{s['name']} tail", "at": round(end - TAIL * beat, 3), "look": "dark-W"})
+    if start < len(secs):
+        t, k, stop = secs[start]["at"], 0, float(m["duration"]) - TAIL * beat
+        while t < stop - 1e-6:
+            name = next(s["name"] for s in reversed(secs) if t >= s["at"] - 1e-6)
+            out.append({"name": f"{name} wave", "at": round(t, 3), "look": f"white-wave-{k % 4 + 1}"}); t += 2 * beat; k += 1
+        out.append({"name": "end", "at": round(stop, 3), "look": "dark-W"})
+    return out
+
+
 def build(track):
     m = yaml.safe_load((SHOW / "markers" / f"{track}.yaml").read_text())
+    if m.get("plan") == "white":
+        pal = json.loads((SHOW / "palettes" / "jax.json").read_text()); pal["name"] = f"{track}_lights"
+        (SHOW / "palettes" / f"{track}_lights.json").write_text(json.dumps(pal, indent=1) + "\n")
+        return m, build_white(m)
     looks = yaml.safe_load((SHOW / "looks.yaml").read_text())["looks"]
     palette = json.loads((SHOW / "palettes" / "jax.json").read_text())["colors"]
     beat = 60.0 / float(m["bpm"])
     secs, out, verse = m["sections"], [], 0
-    out.append({"name": "top", "at": 0.0, "look": "dark"})
+    out.append({"name": "top", "at": 0.0, "look": f"dark-{secs[0]['color']}"})                  # rule 5
     for i, s in enumerate(secs):
         end = secs[i + 1]["at"] if i + 1 < len(secs) else float(m["duration"])
         assert s.get("color"), f"{s['name']}: no colour chosen yet (color: in markers/{track}.yaml)"
@@ -54,7 +87,7 @@ def build(track):
             verse += 1
         if str(s.get("ups", "")).lower() in ("off", "false"):                                    # rule 3b
             assert not any(s["at"] <= h["at"] < end for h in m.get("hooks") or []), f"{s['name']}: dark, but has hooks"
-            out.append({"name": s["name"], "at": round(s["at"], 3), "look": "dark"})
+            out.append({"name": s["name"], "at": round(s["at"], 3), "look": f"dark-{s['color']}"})
             continue
         if str(s.get("ups", "")).lower() == "quarters":                                          # rule 2b
             hooks = [(h["at"], float(h.get("dur", HOOK_LEN))) for h in m.get("hooks") or [] if s["at"] <= h["at"] < end]
@@ -69,7 +102,7 @@ def build(track):
                 assert looks[look]["upSL" if side == "-sl" else "upSR"]["color"] == complement(s["color"], palette)
                 if look != last:
                     out.append({"name": s["name"], "at": t, "look": look}); last = look
-            out.append({"name": f"{s['name']} tail", "at": round(stop, 3), "look": "dark"})
+            out.append({"name": f"{s['name']} tail", "at": round(stop, 3), "look": f"dark-{s['color']}"})
             continue
         up = next(r for r in ("upSL", "upSR") if looks[base][r]["level"] > 0)
         assert looks[base][up]["color"] == complement(s["color"], palette), f"{base}: up lights are not the complement"   # rule 1
@@ -78,8 +111,10 @@ def build(track):
             assert f"{base}-hook" in looks, f"{base}-hook is not a look"
             out.append({"name": f"{s['name']} hook bar {h['bar']}", "at": round(h["at"], 3), "look": f"{base}-hook"})
             out.append({"name": s["name"], "at": round(h["at"] + float(h.get("dur", HOOK_LEN)), 3), "look": base})
-        out.append({"name": f"{s['name']} tail", "at": round(end - TAIL * beat, 3), "look": "dark"})   # rule 4
+        out.append({"name": f"{s['name']} tail", "at": round(end - TAIL * beat, 3), "look": f"dark-{s['color']}"})   # rule 4
     out.sort(key=lambda x: x["at"])
+    pal = json.loads((SHOW / "palettes" / "jax.json").read_text()); pal["name"] = f"{track}_lights"   # the console only accepts a track that has a palette
+    (SHOW / "palettes" / f"{track}_lights.json").write_text(json.dumps(pal, indent=1) + "\n")
     return m, out
 
 

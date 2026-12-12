@@ -7,26 +7,88 @@ bpm: 104
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
-  - {name: "INTRO", at: 18.462, look: screen-G}
-  - {name: "INTRO tail", at: 72.692, look: dark}
-  - {name: "INST1", at: 73.846, look: screen-D}
-  - {name: "INST1 tail", at: 91.154, look: dark}
-  - {name: "V1", at: 92.308, look: screen-F-sl}
-  - {name: "V1 tail", at: 109.615, look: dark}
-  - {name: "CH1", at: 110.769, look: screen-A}
-  - {name: "CH1 tail", at: 128.077, look: dark}
-  - {name: "INST2", at: 129.231, look: screen-D}
-  - {name: "INST2 tail", at: 137.308, look: dark}
-  - {name: "V2", at: 138.462, look: screen-F-sr}
-  - {name: "V2 tail", at: 155.769, look: dark}
-  - {name: "CH2", at: 156.923, look: screen-A}
-  - {name: "CH2 tail", at: 174.231, look: dark}
-  - {name: "BRK", at: 175.385, look: screen-D}
-  - {name: "BRK tail", at: 211.154, look: dark}
-  - {name: "CH3", at: 212.308, look: screen-A}
-  - {name: "CH3 tail", at: 248.077, look: dark}
-  - {name: "OUTRO", at: 249.231, look: screen-G}
-  - {name: "OUTRO tail", at: 285.0, look: dark}
+  - {name: "top", at: 0.0, look: dark-W}
+  - {name: "INTRO", at: 18.462, look: white-fog}
+  - {name: "INTRO tail", at: 72.692, look: dark-W}
+  - {name: "INST1", at: 73.846, look: white-fog}
+  - {name: "INST1 tail", at: 91.154, look: dark-W}
+  - {name: "V1", at: 92.308, look: white-sl}
+  - {name: "V1 tail", at: 109.615, look: dark-W}
+  - {name: "CH1", at: 110.769, look: white-back}
+  - {name: "CH1 tail", at: 128.077, look: dark-W}
+  - {name: "INST2", at: 129.231, look: white-fog}
+  - {name: "INST2 tail", at: 137.308, look: dark-W}
+  - {name: "V2", at: 138.462, look: white-sr}
+  - {name: "V2 tail", at: 155.769, look: dark-W}
+  - {name: "CH2", at: 156.923, look: white-back}
+  - {name: "CH2 tail", at: 174.231, look: dark-W}
+  - {name: "BRK", at: 175.385, look: white-fog}
+  - {name: "BRK tail", at: 211.154, look: dark-W}
+  - {name: "CH3 wave", at: 212.308, look: white-wave-1}
+  - {name: "CH3 wave", at: 213.462, look: white-wave-2}
+  - {name: "CH3 wave", at: 214.616, look: white-wave-3}
+  - {name: "CH3 wave", at: 215.77, look: white-wave-4}
+  - {name: "CH3 wave", at: 216.923, look: white-wave-1}
+  - {name: "CH3 wave", at: 218.077, look: white-wave-2}
+  - {name: "CH3 wave", at: 219.231, look: white-wave-3}
+  - {name: "CH3 wave", at: 220.385, look: white-wave-4}
+  - {name: "CH3 wave", at: 221.539, look: white-wave-1}
+  - {name: "CH3 wave", at: 222.693, look: white-wave-2}
+  - {name: "CH3 wave", at: 223.846, look: white-wave-3}
+  - {name: "CH3 wave", at: 225.0, look: white-wave-4}
+  - {name: "CH3 wave", at: 226.154, look: white-wave-1}
+  - {name: "CH3 wave", at: 227.308, look: white-wave-2}
+  - {name: "CH3 wave", at: 228.462, look: white-wave-3}
+  - {name: "CH3 wave", at: 229.616, look: white-wave-4}
+  - {name: "CH3 wave", at: 230.77, look: white-wave-1}
+  - {name: "CH3 wave", at: 231.923, look: white-wave-2}
+  - {name: "CH3 wave", at: 233.077, look: white-wave-3}
+  - {name: "CH3 wave", at: 234.231, look: white-wave-4}
+  - {name: "CH3 wave", at: 235.385, look: white-wave-1}
+  - {name: "CH3 wave", at: 236.539, look: white-wave-2}
+  - {name: "CH3 wave", at: 237.693, look: white-wave-3}
+  - {name: "CH3 wave", at: 238.846, look: white-wave-4}
+  - {name: "CH3 wave", at: 240.0, look: white-wave-1}
+  - {name: "CH3 wave", at: 241.154, look: white-wave-2}
+  - {name: "CH3 wave", at: 242.308, look: white-wave-3}
+  - {name: "CH3 wave", at: 243.462, look: white-wave-4}
+  - {name: "CH3 wave", at: 244.616, look: white-wave-1}
+  - {name: "CH3 wave", at: 245.77, look: white-wave-2}
+  - {name: "CH3 wave", at: 246.923, look: white-wave-3}
+  - {name: "CH3 wave", at: 248.077, look: white-wave-4}
+  - {name: "OUTRO wave", at: 249.231, look: white-wave-1}
+  - {name: "OUTRO wave", at: 250.385, look: white-wave-2}
+  - {name: "OUTRO wave", at: 251.539, look: white-wave-3}
+  - {name: "OUTRO wave", at: 252.693, look: white-wave-4}
+  - {name: "OUTRO wave", at: 253.846, look: white-wave-1}
+  - {name: "OUTRO wave", at: 255.0, look: white-wave-2}
+  - {name: "OUTRO wave", at: 256.154, look: white-wave-3}
+  - {name: "OUTRO wave", at: 257.308, look: white-wave-4}
+  - {name: "OUTRO wave", at: 258.462, look: white-wave-1}
+  - {name: "OUTRO wave", at: 259.616, look: white-wave-2}
+  - {name: "OUTRO wave", at: 260.77, look: white-wave-3}
+  - {name: "OUTRO wave", at: 261.923, look: white-wave-4}
+  - {name: "OUTRO wave", at: 263.077, look: white-wave-1}
+  - {name: "OUTRO wave", at: 264.231, look: white-wave-2}
+  - {name: "OUTRO wave", at: 265.385, look: white-wave-3}
+  - {name: "OUTRO wave", at: 266.539, look: white-wave-4}
+  - {name: "OUTRO wave", at: 267.693, look: white-wave-1}
+  - {name: "OUTRO wave", at: 268.846, look: white-wave-2}
+  - {name: "OUTRO wave", at: 270.0, look: white-wave-3}
+  - {name: "OUTRO wave", at: 271.154, look: white-wave-4}
+  - {name: "OUTRO wave", at: 272.308, look: white-wave-1}
+  - {name: "OUTRO wave", at: 273.462, look: white-wave-2}
+  - {name: "OUTRO wave", at: 274.616, look: white-wave-3}
+  - {name: "OUTRO wave", at: 275.77, look: white-wave-4}
+  - {name: "OUTRO wave", at: 276.923, look: white-wave-1}
+  - {name: "OUTRO wave", at: 278.077, look: white-wave-2}
+  - {name: "OUTRO wave", at: 279.231, look: white-wave-3}
+  - {name: "OUTRO wave", at: 280.385, look: white-wave-4}
+  - {name: "OUTRO wave", at: 281.539, look: white-wave-1}
+  - {name: "OUTRO wave", at: 282.693, look: white-wave-2}
+  - {name: "OUTRO wave", at: 283.846, look: white-wave-3}
+  - {name: "end", at: 285.0, look: dark-W}
 
-cues: []
+cues:
+  - {name: fog, at: 0.0, dur: 12.0}
+  - {name: fog, at: 200.769, dur: 6.0}

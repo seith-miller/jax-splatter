@@ -25,7 +25,9 @@ sections:
   - {name: CH4, kind: chorus, family: chorus, bar: 113, at: 224.0, color: A}
   - {name: FO, kind: outro, family: outro, bar: 129, at: 256.0, color: G}
 
-cues: []
+# FOG: the fade-out starts fogging for Dead Souls, which wants a lot of it (Jax, 2026-12-12). A guess at the length.
+cues:
+  - {name: fog, at: 256.0, dur: 8.0}        # FO, bar 129
 
 # Every title line, from the TITLE notes. Generated: move the notes, not these.
 hooks:

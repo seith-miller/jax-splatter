@@ -1,0 +1,158 @@
+# Piss On Me: reviewed shot list for the background video (adult men being athletic or washing; no titles, no crowds).
+# Made 2026-12-12 by Claude: contact sheets of every source film (a frame every 10-20 s, then every 1-4 s in the useful
+# parts), ffmpeg scene detection for the cuts, then each pick checked by eye from stills: the first, middle and last
+# frame of every span with its crop applied. The picks were NOT watched in motion, so a brief intrusion between the
+# checked frames is possible. Times are seconds into the file; crop is [x, y, w, h] in source pixels, 4:3.
+# The same span can appear more than once with a different crop (close-ups of the washing footage).
+# file is relative to ~/Movies/jax-splatter/piss-on-me/source/. boys-diving-honolulu-1901 is deliberately unused.
+shots:
+  # Jax, 2026-12-12: "a man having a shower in the bathroom" - cropped on his face and crushed to hard black and white
+  - {file: "pexels/pexels-4123929.mp4", in: 0.5, out: 6.5, crop: [1200, 936, 960, 720], kind: wash, crush: true, note: "modern, crushed: bearded face in profile under the stream"}
+  - {file: "pexels/pexels-4123929.mp4", in: 7.5, out: 13.5, crop: [1200, 936, 960, 720], kind: wash, crush: true, note: "modern, crushed: he washes his face, close"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 191, out: 198.3, crop: [130, 60, 373, 280], kind: wash, note: "man washing waist-deep in a pond"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 593.8, out: 596.9, crop: [0, 0, 640, 480], kind: wash, note: "two men soaping up under the shower, camera pans"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 597.2, out: 600.8, crop: [0, 0, 480, 360], kind: wash, note: "man soaping his chest under the shower"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 597.2, out: 600.8, crop: [10, 40, 280, 210], kind: wash, note: "close-up: face and wet hair"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 597.2, out: 600.8, crop: [0, 170, 320, 240], kind: wash, note: "close-up: chest and arms, soap"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 600.8, out: 604.8, crop: [0, 40, 480, 360], kind: wash, note: "soaping arms and shoulders under the shower"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 600.8, out: 604.8, crop: [80, 50, 240, 180], kind: wash, note: "close-up: face under the shower"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 600.8, out: 604.8, crop: [0, 150, 373, 280], kind: wash, note: "close-up: arms and torso, soap"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 605.4, out: 607.5, crop: [0, 0, 640, 480], kind: wash, note: "shaving at the mirror"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 605.4, out: 607.5, crop: [50, 10, 373, 280], kind: wash, note: "close-up: face in the mirror, razor"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 608.2, out: 612, crop: [0, 0, 640, 480], kind: wash, note: "soaping under the shower, a second man looks on"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 608.2, out: 612, crop: [40, 60, 240, 180], kind: wash, note: "close-up: face in profile, wet hair"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 608.2, out: 612, crop: [0, 180, 373, 280], kind: wash, note: "close-up: chest and arms, soaping"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 612.7, out: 615.4, crop: [0, 0, 640, 480], kind: wash, note: "face close-up behind a comb"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 618.5, out: 624, crop: [0, 0, 640, 480], kind: wash, note: "wet man fresh from the shower, joking with two others"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 618.5, out: 624, crop: [100, 50, 267, 200], kind: wash, note: "close-up: face, wet hair"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 618.5, out: 624, crop: [20, 200, 373, 280], kind: wash, note: "close-up: wet chest and shoulders"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 624, out: 628, crop: [0, 0, 640, 480], kind: wash, note: "wet man fresh from the shower, laughing"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 624, out: 628, crop: [110, 50, 267, 200], kind: wash, note: "close-up: laughing face"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 624, out: 628, crop: [40, 200, 373, 280], kind: wash, note: "close-up: wet chest"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 634.1, out: 637, crop: [0, 0, 640, 480], kind: wash, note: "men stepping in under the shower"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 637.3, out: 642.8, crop: [0, 0, 640, 480], kind: wash, note: "group shower, towel flicking"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 637.3, out: 642.8, crop: [60, 40, 373, 280], kind: wash, note: "close-up: bare back and shoulders"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 643, out: 649, crop: [0, 0, 640, 480], kind: wash, note: "group shower, three men scrubbing a fourth"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 643, out: 649, crop: [0, 40, 320, 240], kind: wash, note: "close-up: back and shoulders"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 643, out: 649, crop: [300, 200, 320, 240], kind: wash, note: "close-up: arms and soapy hands"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 649, out: 655, crop: [0, 0, 640, 480], kind: wash, note: "group shower, scrubbing"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 649, out: 655, crop: [220, 110, 240, 180], kind: wash, note: "close-up: face under the shower head"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 649, out: 655, crop: [0, 200, 320, 240], kind: wash, note: "close-up: back"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 655, out: 661, crop: [0, 0, 640, 480], kind: wash, note: "group shower, hands in his hair"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 655, out: 661, crop: [180, 60, 320, 240], kind: wash, note: "close-up: hands scrubbing hair under the spray"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 661, out: 667, crop: [0, 0, 640, 480], kind: wash, note: "group shower, lather"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 661, out: 667, crop: [220, 150, 320, 240], kind: wash, note: "close-up: soapy hands and faces"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 667, out: 671.4, crop: [0, 0, 640, 480], kind: wash, note: "group shower, scrubbing"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 667, out: 671.4, crop: [360, 60, 280, 210], kind: wash, note: "close-up: head and neck from behind"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 673.9, out: 677.3, crop: [0, 0, 640, 480], kind: wash, note: "hands rinsing a toothbrush at the basin"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 679.9, out: 688.8, crop: [0, 0, 640, 480], kind: wash, note: "brushing teeth at the mirror"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 682, out: 688.8, crop: [50, 40, 373, 280], kind: wash, note: "close-up: face in the mirror, toothbrush"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 713.6, out: 718.4, crop: [0, 0, 640, 480], kind: wash, note: "extreme close-up: mouth, brushing teeth"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 725.3, out: 729.8, crop: [0, 0, 640, 480], kind: wash, note: "face in the mirror, brushing teeth"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 788.5, out: 795, crop: [0, 0, 640, 480], kind: other, note: "legs and feet, pulling on a sock"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 796.2, out: 804.2, crop: [40, 100, 480, 360], kind: other, note: "seated in undershirt, tending his feet"}
+  - {file: "personal-hygiene-1950/Personal1950.mp4", in: 809.2, out: 812.2, crop: [0, 0, 640, 480], kind: other, note: "close-up: bare foot and hands"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 391, out: 395, crop: [200, 60, 320, 240], kind: wash, note: "athlete towelling his face and neck (empty stadium seats behind)"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 433.3, out: 437.3, crop: [0, 0, 640, 480], kind: wash, note: "young man checking his shave"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 433.3, out: 437.3, crop: [80, 20, 373, 280], kind: wash, note: "close-up: face, hand on jaw"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 439.3, out: 448.9, crop: [0, 0, 640, 480], kind: wash, note: "hands lathering soap at the basin"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 441, out: 448.9, crop: [240, 120, 373, 280], kind: wash, note: "close-up: hands and soap under the tap"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 449.6, out: 457.3, crop: [100, 40, 480, 360], kind: wash, note: "man washing his face at the basin"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 449.6, out: 457.3, crop: [200, 40, 320, 240], kind: wash, note: "close-up: head and arms, washing face"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 459, out: 464.3, crop: [0, 0, 640, 480], kind: wash, note: "drying his face with a towel"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 459, out: 464.3, crop: [160, 20, 373, 280], kind: wash, note: "close-up: face and towel"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 636, out: 645, crop: [0, 0, 640, 480], kind: wash, note: "hands scrubbing nails with a brush at the basin"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 636, out: 645, crop: [200, 100, 400, 300], kind: wash, note: "close-up: hands and nail brush"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 647, out: 652, crop: [0, 0, 640, 480], kind: wash, note: "hands drying with a towel"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 700.3, out: 705.2, crop: [280, 100, 320, 240], kind: wash, note: "man drying off at the shower stall"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 706, out: 708.6, crop: [0, 0, 640, 480], kind: wash, note: "bare legs, slippers on the tile floor"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 715.5, out: 719.5, crop: [0, 0, 640, 480], kind: wash, note: "bare back, towel at the waist, combing hair at the basin"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 715.5, out: 719.5, crop: [170, 30, 400, 300], kind: wash, note: "close-up: back and shoulders, arms raised"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 921.5, out: 927, crop: [0, 20, 480, 360], kind: wash, note: "brushing teeth at the mirror, pyjamas"}
+  - {file: "body-care-1948/BodyCare1948.mp4", in: 927, out: 933.3, crop: [0, 30, 373, 280], kind: wash, note: "close-up: face in the mirror, brushing teeth"}
+  - {file: "general-personal-hygiene-1924/general-personal-hygiene-1924.mp4", in: 245, out: 249.5, crop: [0, 16, 600, 450], kind: wash, note: "man bending to wash at the basin, from behind"}
+  - {file: "general-personal-hygiene-1924/general-personal-hygiene-1924.mp4", in: 254, out: 260, crop: [40, 16, 420, 315], kind: other, note: "man drinking a glass of water"}
+  - {file: "general-personal-hygiene-1924/general-personal-hygiene-1924.mp4", in: 289, out: 293.3, crop: [200, 30, 373, 280], kind: wash, note: "man peering out through the shower curtain (dark)"}
+  - {file: "general-personal-hygiene-1924/general-personal-hygiene-1924.mp4", in: 296.5, out: 305.3, crop: [20, 16, 600, 450], kind: wash, note: "man towelling his back after the shower"}
+  - {file: "general-personal-hygiene-1924/general-personal-hygiene-1924.mp4", in: 296.5, out: 305.3, crop: [60, 20, 440, 330], kind: wash, note: "close-up: back and shoulders, towel"}
+  - {file: "general-personal-hygiene-1924/general-personal-hygiene-1924.mp4", in: 437.2, out: 444.9, crop: [0, 50, 533, 400], kind: gym, note: "row of men doing push-ups on the grass"}
+  - {file: "athlete-with-wand-1894/athlete-with-wand-1894.mp4", in: 8.3, out: 13.8, crop: [200, 90, 1160, 870], kind: gym, note: "wand drill, light figure on black"}
+  - {file: "athlete-with-wand-1894/athlete-with-wand-1894.mp4", in: 14.2, out: 18.9, crop: [200, 90, 1160, 870], kind: gym, note: "wand drill, squats"}
+  - {file: "athlete-with-wand-1894/athlete-with-wand-1894.mp4", in: 20, out: 25, crop: [200, 90, 1160, 870], kind: gym, note: "wand drill"}
+  - {file: "athlete-with-wand-1894/athlete-with-wand-1894.mp4", in: 25.7, out: 30.5, crop: [200, 90, 1160, 870], kind: gym, note: "wand drill, squats"}
+  - {file: "pexels/pexels-4249234.mp4", in: 0.5, out: 8, crop: [240, 0, 1440, 1080], kind: wash, note: "modern: hands in wet hair, close"}
+  - {file: "pexels/pexels-4249234.mp4", in: 9, out: 17, crop: [200, 0, 1440, 1080], kind: wash, note: "modern: face under the spray, close"}
+  - {file: "pexels/pexels-4249234.mp4", in: 18, out: 25, crop: [0, 0, 1440, 1080], kind: wash, note: "modern: face tipped up under the spray"}
+  - {file: "pexels/pexels-9376125.mp4", in: 0.5, out: 6.5, crop: [900, 0, 2240, 1680], kind: wash, note: "modern: man soaping his shoulder in a shower"}
+  - {file: "pexels/pexels-9376125.mp4", in: 7, out: 13, crop: [900, 0, 2240, 1680], kind: wash, note: "modern: man in a shower, from behind"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 1193, out: 1197, crop: [0, 0, 640, 480], kind: track, note: "silhouette vignette of a shot putter (stylised, static)"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 2088, out: 2093.5, crop: [0, 0, 440, 330], kind: gym, note: "pommel horse from below, against the sky"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 2093.5, out: 2098.5, crop: [60, 0, 400, 300], kind: gym, note: "pommel horse from below, against the sky"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 2372.5, out: 2378, crop: [0, 0, 560, 420], kind: gym, note: "rings, close, against the sky"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 2384, out: 2390, crop: [80, 0, 480, 360], kind: gym, note: "rings, inverted"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 3677.25, out: 3679.4, crop: [0, 0, 640, 480], kind: dive, note: "silhouette: diver on the high tower takes off"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 3705.3, out: 3710.6, crop: [60, 0, 373, 280], kind: dive, note: "slow motion high dive against the clouds"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 3713.9, out: 3716.8, crop: [170, 0, 320, 240], kind: dive, note: "slow motion high dive, somersault"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 3852.8, out: 3856.3, crop: [106, 0, 533, 400], kind: dive, note: "silhouette: springboard diver stands, then goes"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 3870.6, out: 3874.2, crop: [106, 0, 533, 400], kind: dive, note: "silhouette: springboard diver stands, then goes"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 4240.5, out: 4246.5, crop: [40, 60, 560, 420], kind: swim, note: "breaststroke swimmer, close"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 4668, out: 4671, crop: [160, 160, 427, 320], kind: polo, note: "water polo, players close"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 4686, out: 4690.5, crop: [80, 200, 373, 280], kind: polo, note: "water polo scramble"}
+  - {file: "olympics-amsterdam-1928/olympics-amsterdam-1928.mp4", in: 4710, out: 4716, crop: [150, 170, 400, 300], kind: polo, note: "water polo, players at distance"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 827, out: 835, crop: [60, 20, 1120, 840], kind: other, note: "wrestling, standing grapple"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 836, out: 845.5, crop: [60, 20, 1120, 840], kind: other, note: "wrestling, standing grapple"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 859.5, out: 868, crop: [320, 100, 800, 600], kind: other, note: "wrestling on the mat, referee crouching"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 872.5, out: 877, crop: [120, 60, 800, 600], kind: other, note: "wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 878, out: 886.5, crop: [340, 100, 800, 600], kind: other, note: "wrestling, pin attempt"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 888, out: 894, crop: [160, 260, 900, 675], kind: other, note: "wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 894.5, out: 900.3, crop: [330, 230, 640, 480], kind: other, note: "wrestling, locked on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 901.5, out: 911, crop: [320, 250, 720, 540], kind: other, note: "wrestling, hold on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 912, out: 921.5, crop: [140, 220, 880, 660], kind: other, note: "wrestling, flat on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 926, out: 929.5, crop: [80, 180, 880, 660], kind: other, note: "wrestling, scramble"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 930, out: 936.8, crop: [160, 160, 800, 600], kind: other, note: "wrestling, scramble"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 938.5, out: 945, crop: [340, 150, 880, 660], kind: other, note: "wrestling, lift from the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 945.5, out: 952.2, crop: [280, 0, 1000, 750], kind: other, note: "wrestling, standing lift"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 953.2, out: 963.2, crop: [240, 120, 1160, 870], kind: other, note: "wrestling, takedown"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 966.5, out: 974, crop: [220, 250, 920, 690], kind: other, note: "wrestling, pinned flat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1010, out: 1019, crop: [400, 180, 960, 720], kind: other, note: "heavyweight wrestling, standing grapple"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1027, out: 1032, crop: [120, 240, 880, 660], kind: other, note: "heavyweight wrestling, standing grapple"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1034, out: 1043, crop: [560, 420, 760, 570], kind: other, note: "heavyweight wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1046, out: 1055, crop: [440, 400, 720, 540], kind: other, note: "heavyweight wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1058, out: 1067, crop: [320, 400, 680, 510], kind: other, note: "heavyweight wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1072, out: 1080, crop: [300, 330, 1000, 750], kind: other, note: "heavyweight wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1084, out: 1092, crop: [440, 420, 840, 630], kind: other, note: "heavyweight wrestling on the mat"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 1096, out: 1104, crop: [300, 400, 880, 660], kind: other, note: "heavyweight wrestling, pin"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3396, out: 3401.5, crop: [540, 0, 800, 600], kind: gym, note: "horizontal bar"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3414, out: 3419, crop: [700, 0, 720, 540], kind: gym, note: "handstand on the bars"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3440, out: 3448, crop: [420, 40, 560, 420], kind: gym, note: "parallel bars"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3476, out: 3486, crop: [520, 20, 640, 480], kind: gym, note: "parallel bars, swing"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3498, out: 3506, crop: [500, 40, 640, 480], kind: gym, note: "parallel bars, L-sit"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3611, out: 3619, crop: [280, 0, 740, 555], kind: gym, note: "slow motion giant swing on the bar"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3622, out: 3628, crop: [420, 0, 740, 555], kind: gym, note: "slow motion on the bar"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3692.5, out: 3697, crop: [380, 0, 960, 720], kind: gym, note: "rings against the sky, inverted"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3698, out: 3706, crop: [380, 40, 880, 660], kind: gym, note: "rings against the sky"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3709, out: 3715, crop: [380, 260, 800, 600], kind: gym, note: "rings, lever"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3716, out: 3724, crop: [420, 160, 880, 660], kind: gym, note: "rings"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3725, out: 3731, crop: [450, 120, 880, 660], kind: gym, note: "rings, inverted hang"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3752, out: 3761.5, crop: [240, 60, 720, 540], kind: gym, note: "rope climb against the sky"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3765, out: 3770, crop: [280, 60, 720, 540], kind: gym, note: "rope climb"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3931, out: 3940, crop: [240, 330, 1000, 750], kind: gym, note: "shirtless men, seated stretches on the grass"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3946.8, out: 3950.2, crop: [260, 330, 1000, 750], kind: gym, note: "shirtless man on his back, leg raises"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3969, out: 3977, crop: [0, 330, 1000, 750], kind: gym, note: "shirtless men in pairs, partner exercise"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3978, out: 3986, crop: [0, 330, 1000, 750], kind: gym, note: "shirtless men in pairs, partner stretch"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3987, out: 3993, crop: [0, 330, 1000, 750], kind: gym, note: "shirtless men in pairs, rowing pull"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 3999.5, out: 4006, crop: [200, 330, 1000, 750], kind: gym, note: "shirtless men in pairs, pressing down"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4010, out: 4019, crop: [0, 300, 1040, 780], kind: gym, note: "shirtless men in pairs, lifts"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4024, out: 4030, crop: [0, 500, 773, 580], kind: gym, note: "shirtless men lying in a row, lifts"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4059.4, out: 4066.3, crop: [200, 100, 1200, 900], kind: gym, note: "vault over the buck"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4067, out: 4074, crop: [180, 0, 1100, 825], kind: gym, note: "handsprings off the box"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4075, out: 4082.5, crop: [200, 0, 1100, 825], kind: gym, note: "handsprings off the box"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4083.3, out: 4090, crop: [300, 0, 1100, 825], kind: gym, note: "handstands and tumbling"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 4091, out: 4098.5, crop: [300, 0, 1100, 825], kind: gym, note: "handstands and tumbling"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 5587, out: 5593.5, crop: [120, 140, 880, 660], kind: other, note: "two men paddling a canoe, standing"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 5597, out: 5600.7, crop: [300, 0, 1040, 780], kind: other, note: "two men crouched on the canoe gunwale"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 5601.9, out: 5606.7, crop: [200, 120, 1040, 780], kind: swim, note: "canoe capsized, men swimming round it"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 5607.4, out: 5610.5, crop: [100, 60, 960, 720], kind: other, note: "two men climbing back into the canoe"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 2024, out: 2031, crop: [0, 100, 1200, 900], kind: swim, note: "race swimmers in the lanes, from above"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 2389, out: 2395, crop: [240, 180, 1000, 750], kind: polo, note: "water polo, play in front of goal"}
+  - {file: "olympics-paris-1924/olympics-paris-1924.mp4", in: 2395, out: 2402.5, crop: [200, 200, 1100, 825], kind: polo, note: "water polo, play in front of goal"}

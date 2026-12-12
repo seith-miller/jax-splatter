@@ -7,10 +7,10 @@ bpm: 90
 first_beat: 0.0
 
 sections:
-  - {name: "top", at: 0.0, look: dark}
-  - {name: "INTRO", at: 5.333, look: dark}
+  - {name: "top", at: 0.0, look: dark-G}
+  - {name: "INTRO", at: 5.333, look: dark-G}
   - {name: "RIFF", at: 21.333, look: screen-C}
-  - {name: "RIFF tail", at: 30.667, look: dark}
+  - {name: "RIFF tail", at: 30.667, look: dark-C}
   - {name: "V1", at: 32.0, look: screen-F-sl}
   - {name: "V1 hook bar 15", at: 37.333, look: screen-F-sl-hook}
   - {name: "V1", at: 38.333, look: screen-F-sl}
@@ -24,7 +24,7 @@ sections:
   - {name: "V1", at: 59.667, look: screen-F-sl}
   - {name: "V1 hook bar 24", at: 61.333, look: screen-F-sl-hook}
   - {name: "V1", at: 62.333, look: screen-F-sl}
-  - {name: "V1 tail", at: 62.667, look: dark}
+  - {name: "V1 tail", at: 62.667, look: dark-F}
   - {name: "CH1", at: 64.0, look: screen-A-sl}
   - {name: "CH1", at: 64.667, look: screen-A-sr}
   - {name: "CH1", at: 65.333, look: screen-A-sl}
@@ -59,8 +59,8 @@ sections:
   - {name: "CH1", at: 82.667, look: screen-A-sl-hook}
   - {name: "CH1", at: 83.333, look: screen-A-sr-hook}
   - {name: "CH1", at: 83.667, look: screen-A-sr}
-  - {name: "CH1 tail", at: 84.0, look: dark}
-  - {name: "CHANT", at: 85.333, look: dark}
+  - {name: "CH1 tail", at: 84.0, look: dark-A}
+  - {name: "CHANT", at: 85.333, look: dark-D}
   - {name: "V2", at: 117.333, look: screen-F-sr}
   - {name: "V2 hook bar 47", at: 122.667, look: screen-F-sr-hook}
   - {name: "V2", at: 123.667, look: screen-F-sr}
@@ -74,7 +74,7 @@ sections:
   - {name: "V2", at: 145.0, look: screen-F-sr}
   - {name: "V2 hook bar 56", at: 146.667, look: screen-F-sr-hook}
   - {name: "V2", at: 147.667, look: screen-F-sr}
-  - {name: "V2 tail", at: 148.0, look: dark}
+  - {name: "V2 tail", at: 148.0, look: dark-F}
   - {name: "CH2", at: 149.333, look: screen-A-sl}
   - {name: "CH2", at: 150.0, look: screen-A-sr}
   - {name: "CH2", at: 150.666, look: screen-A-sl}
@@ -129,15 +129,15 @@ sections:
   - {name: "CH2", at: 178.667, look: screen-A-sl-hook}
   - {name: "CH2", at: 179.333, look: screen-A-sr-hook}
   - {name: "CH2", at: 179.667, look: screen-A-sr}
-  - {name: "CH2 tail", at: 180.0, look: dark}
+  - {name: "CH2 tail", at: 180.0, look: dark-A}
   - {name: "OUTRO", at: 181.333, look: screen-G}
-  - {name: "OUTRO tail", at: 217.334, look: dark}
+  - {name: "OUTRO tail", at: 217.334, look: dark-G}
   - {name: "TAG", at: 218.667, look: screen-A}
   - {name: "TAG hook bar 84", at: 221.333, look: screen-A-hook}
   - {name: "TAG", at: 222.333, look: screen-A}
   - {name: "TAG hook bar 85", at: 224.0, look: screen-A-hook}
   - {name: "TAG", at: 225.0, look: screen-A}
-  - {name: "TAG tail", at: 225.334, look: dark}
+  - {name: "TAG tail", at: 225.334, look: dark-A}
 
 cues:
   - {name: fog, at: 0.0, dur: 3.0}
