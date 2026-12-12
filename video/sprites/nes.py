@@ -153,10 +153,11 @@ def wolf_body(d, a, hx, hy, wounds=()):
     g = lambda pts: [(x + hx - 30, y + hy - 22) for x, y in pts]
     # the far arm and far leg first, in shadow
     fsh, fel, fha = (44, 62), (60 - sw, 84), (80 - sw * 2, 80)
-    d.line(o([fsh, fel]), fill=C["I"], width=7); d.line(o([fel, fha]), fill=C["I"], width=5)
+    d.line(o([fsh, fel]), fill=C["G"], width=7); d.line(o([fel, fha]), fill=C["G"], width=5)      # dark blue, not black: black limbs vanish on a dark road
     for k in (-4, -1, 2, 5): d.line(o([fha, (fha[0] + 9, fha[1] + k)]), fill=C["Y"])
     hip = (14, 94); kn = (30 - st, 104); hk = (18 - st, 110); toe = (32 - st, 116)
-    d.line(g([hip, kn]), fill=C["I"], width=8); d.line(g([kn, hk]), fill=C["I"], width=5); d.line(g([hk, toe]), fill=C["I"], width=4)
+    d.line(g([hip, kn]), fill=C["G"], width=8); d.line(g([kn, hk]), fill=C["G"], width=5); d.line(g([hk, toe]), fill=C["G"], width=4)
+    for k in (0, 3, 6): d.line(g([(toe[0] + k - 2, toe[1] - 1), (toe[0] + k + 2, toe[1] + 1)]), fill=C["Y"])
     # the back: a hump of shoulder behind the head, ragged with fur
     back = [(-12, 42), (-2, 32), (12, 26), (28, 26), (42, 34), (50, 52), (46, 72), (30, 86), (8, 90), (-12, 88)]
     d.polygon(o(back), fill=C["Y"])
